@@ -204,5 +204,33 @@ class ScheduleTests(unittest.TestCase):
             self.assertEqual(json.loads(body),{'text':'Result'})
             self.assertTrue(self.desk.target(chat,m['mid'])['handled'])
 
+    @patch('transport.verify')
+    @patch('transport.invoke')
+    def test_reply_to_newer_daily_report_leaves_older_report_open(self, invoke, verify):
+        chat = 'oc_group'
+        self.save(cadence='daily', end='2026-12-18T09:00')
+        self.tick('2026-12-17T09:00')
+        first, = self.messages(chat)
+        older = first['mid']
+        with self.desk.db() as db:
+            db.execute("UPDATE messages SET notice='sent' WHERE mid=?", (older,))
+        self.tick('2026-12-18T09:00')
+        ids = {m['mid'] for m in self.messages(chat)}
+        self.assertIn(older, ids)
+        newer, = ids - {older}
+        for mid in (older, newer):
+            self.assertFalse(self.desk.target(chat, mid)['handled'])
+
+        invoke.return_value = {'data': {'message_id': 'om_reply_today'}}
+        self.desk.action(dict(op='send', chat=chat, mid=newer, kind='text',
+                              text='Today only', key='b'*32))
+
+        invoke.assert_called_once()
+        args, body = invoke.call_args.args
+        self.assertEqual(args[:6], ['im', '+messages-send', '--as', 'bot', '--chat-id', chat])
+        self.assertEqual(json.loads(body), {'text': 'Today only'})
+        self.assertTrue(self.desk.target(chat, newer)['handled'])
+        self.assertFalse(self.desk.target(chat, older)['handled'])
+
     def test_external_kind_is_not_a_schedule(self):
         self.assertFalse(schedules.is_run(dict(kind='schedule',mid='om_123')))
