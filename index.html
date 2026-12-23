@@ -6,6 +6,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Take a shift with skydive_worker · Octer</title>
 <meta name="description" content="Try a bilingual, scripted simulation of the open-source Skydive workspace. Handle two teammates’ requests, revise an edit and save a lesson. No account or download.">
+<link rel="canonical" href="https://octer-ai.github.io/skydive_worker/">
+<link rel="icon" href="media/mark.svg">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta property="og:title" content="Two chats. One deadline change. Which file do you send?">
 <meta property="og:description" content="Play a shift at Octer’s skydive_worker desk. Try the simulated workflow in your browser.">
@@ -153,7 +155,7 @@ header .wordmark{color:var(--ink);font-weight:700;text-decoration:none}
 <section><div class="heading"><h2 id="who"></h2><span id="mode" class="sub push"></span></div>
 <div id="stream" role="log"></div><div id="actions"></div></section>
 <aside><div class="heading"><h2 id="log"></h2><span class="push sub" id="count"></span></div>
-<div id="entries"></div><div id="memory"></div><div id="more"></div></aside>
+<div id="entries"></div><div id="memory"></div><div id="more"><a href="watch/">Watch the 30-second demo</a> · <a href="watch/zh/">观看中文演示</a></div></aside>
 </main>
 <noscript>This exercise needs JavaScript. 本演练需要启用 JavaScript。</noscript>
 <script>
@@ -270,6 +272,9 @@ function render(){
  if(done===2)mem.append(feedback);else actions.append(feedback)
  const links=node('div','row')
  links.append(out(tr('GitHub ↗','项目主页 ↗'),''),out(tr('Mac recording ↗','Mac 实录 ↗'),'/blob/main/docs/DEMO.md'))
+ const watch=node('a','',tr('Watch this step · 30s','观看这一步 · 30 秒'))
+ watch.href=(en?'watch/':'watch/zh/')+'?t='+(done===2?19:changed?9:0)
+ links.prepend(watch)
  const jump=node('a','',tr('Start at the interruption ↗','直接从改需求开始 ↗'))
  jump.href='?start=handoff&lang='+tr('en','zh')
  if(!started)links.append(jump)
@@ -283,7 +288,14 @@ function out(label,path,cls=''){
 }
 $('language').onclick=()=>{en=!en;render()}
 $('reset').onclick=reset
-if(params.get('start')==='handoff'){
+if(params.get('start')==='memory'){
+ started=logged=changed=sent=quoted=true
+ saved=false
+ quoteTime='09:06'
+ chat='Ben'
+ render()
+ if(matchMedia('(max-width:820px)').matches)$('memory').scrollIntoView({block:'center'})
+}else if(params.get('start')==='handoff'){
  started=logged=changed=true
  sent=quoted=saved=false
  chat='Mia'
