@@ -1,0 +1,12 @@
+{
+  "$schema": "https://schemas.agentskills.io/discovery/0.2.0/schema.json",
+  "skills": [
+    {
+      "name": "skydive-worker-check",
+      "description": "Check a target Mac for Octer's skydive_worker before installation. Use when someone wants to check macOS, developer tools, Skydive and Feishu CLI prerequisites without installing the workspace or accessing private messages.",
+      "type": "archive",
+      "url": "./skydive-worker-check-e4ffdfc3e70d.tar.gz",
+      "digest": "sha256:e4ffdfc3e70d17f40c9b8a3a8a79382312db527f884f69bc55272bbc8cdc0d05"
+    }
+  ]
+}
