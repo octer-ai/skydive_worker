@@ -10,6 +10,12 @@ $skill-installer Install the check from https://github.com/octer-ai/skydive_work
 
 On the next turn, ask `$skydive-worker-check Check this Mac`. The check runs offline, leaves the workspace uninstalled and skips private messages. Confirm Skydive access in your account separately.
 
+If GitHub cloning times out and you already have npx, install the check from the project site. Run this inside a trusted project directory and confirm the skill name when prompted.
+
+```bash
+npx skills@1.12.2 add https://octer-ai.github.io/skydive_worker/ --agent codex --skill skydive-worker-check --copy
+```
+
 ## Guided install
 
 Paste this into Codex on the target Mac. In a fresh checkout, run `bash setup.sh` directly.

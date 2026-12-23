@@ -10,6 +10,12 @@ $skill-installer 请从 https://github.com/octer-ai/skydive_worker/tree/main/ski
 
 下一轮输入 `$skydive-worker-check 检查这台 Mac`。检查在本机离线运行，不安装工作台、不读取会话。仍需本人确认账号能打开 Skydive。
 
+如果 GitHub 克隆超时且本机已有 npx，可以从项目站安装这个检查技能到当前项目。先在可信的项目目录中运行，确认提示中的技能名。
+
+```bash
+npx skills@1.12.2 add https://octer-ai.github.io/skydive_worker/ --agent codex --skill skydive-worker-check --copy
+```
+
 ## 一次安装
 
 在目标 Mac 上把下面这段发给 Codex。已有最新源码时直接执行 `bash setup.sh`。
