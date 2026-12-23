@@ -8,13 +8,26 @@ You can check how a monthly reminder moves through February or spot a confusing 
 
 ## Run a small check
 
-With Git and Python 3 with SQLite (tested on Python 3.9.6), run these commands from a fresh directory. If you have a fork, clone that instead.
+From a fresh directory with Git and Python 3.9+ installed, clone the project or your fork.
 
 ```sh
 git clone --depth 1 --single-branch https://github.com/octer-ai/skydive_worker.git
 cd skydive_worker
-python3 -B -m unittest -v test_language test_schedules
 ```
+
+**Windows · PowerShell** — start with the English labels and instruction templates. UTF-8 mode lets Python read the Chinese source text regardless of the system locale. If you use `python` instead of `py`, replace `py -3` with `python`.
+
+```powershell
+py -3 -X utf8 -B -m unittest -v test_language
+```
+
+**macOS or Linux (including WSL)** — with SQLite enabled in Python, run both suites from the repository root.
+
+```sh
+python3 -X utf8 -B -m unittest -v test_language test_schedules
+```
+
+If you see `No module named 'fcntl'`, the scheduler tests have imported the Unix lock used by the bot. Run them inside a Linux shell such as WSL or on macOS. Leave the lock intact. The [notebook](docs/schedule-lab.ipynb) also lets you inspect recurrence rules without starting the bot. The desktop app itself requires macOS 26+.
 
 | If you want to check… | Start here | Look for |
 | --- | --- | --- |
@@ -34,7 +47,12 @@ For a live end-to-end test, follow the [installation guide](INSTALL.en.md). The 
 
 [选一个新手任务](https://github.com/octer-ai/skydive_worker/labels/good%20first%20issue) · [用示例会话体验一次改需求](https://octer-ai.github.io/skydive_worker/?start=handoff&lang=zh)
 
-先看任务下面有没有人接手，再用中文或英文留言说明思路，遇到问题也可以直接问。上面的三行命令只需 Git 和带 SQLite 的 Python 3，无需登录飞书、安装工作台或授权桌面操作。它们不会发送消息，也不能验证真实投递。
+先看任务下面有没有人接手，再用中文或英文留言说明思路，遇到问题也可以直接问。上面的离线测试无需登录飞书、安装工作台或授权桌面操作。它们不会发送消息，也不能验证真实投递。
+
+在项目根目录选择一条命令，使用 Python 3.9 或更高版本。
+
+- **Windows PowerShell** 运行 `py -3 -X utf8 -B -m unittest -v test_language`，可核对界面翻译和指令模板。没有 `py` 启动器时，把 `py -3` 换成 `python`。
+- **macOS 或带 SQLite 的 Linux 环境（包括 WSL）** 运行 `python3 -X utf8 -B -m unittest -v test_language test_schedules`。如果报 `No module named 'fcntl'`，请切换到这些环境。日程测试会导入机器人使用的 Unix 文件锁，请保留真实锁实现。工作台本身仍需要 macOS 26 以上系统。
 
 [在 Colab 运行调度实验](https://colab.research.google.com/github/octer-ai/skydive_worker/blob/main/docs/schedule-lab.ipynb)，改动年份或提醒状态再运行全部单元格。Colab 可能需要登录 Google，也可以直接[阅读保存的结果](docs/schedule-lab.ipynb)。
 
