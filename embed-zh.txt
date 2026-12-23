@@ -1,0 +1,14 @@
+<figure lang="zh-CN" style="margin:1.5em 0">
+  <video controls playsinline preload="none" width="1920" height="1080"
+    style="display:block;width:100%;height:auto;aspect-ratio:16/9"
+    aria-label="Skydive Worker 在 Mac 上的工作流程" poster="https://octer-ai.github.io/skydive_worker/media/zh.jpg"
+    src="https://octer-ai.github.io/skydive_worker/media/worker-zh.mp4">
+    <a href="https://octer-ai.github.io/skydive_worker/watch/zh/">Skydive Worker 在 Mac 上的工作流程</a>
+  </video>
+  <figcaption style="margin-top:0.6em;line-height:1.65">
+    <a href="https://octer-ai.github.io/skydive_worker/watch/zh/">Skydive Worker 在 Mac 上的工作流程</a> · Octer · Mac 实录剪辑，模拟会话，AI 配音。<br>
+    <a href="https://octer-ai.github.io/skydive_worker/?start=handoff&amp;lang=zh">试做临时改需求</a> ·
+    <a href="https://octer-ai.github.io/skydive_worker/?start=memory&amp;lang=zh">试做自进化记忆</a> ·
+    <a href="https://github.com/octer-ai/skydive_worker">GitHub</a>
+  </figcaption>
+</figure>
