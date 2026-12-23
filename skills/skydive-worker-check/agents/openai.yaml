@@ -1,0 +1,4 @@
+interface:
+  display_name: "Skydive Worker Check"
+  short_description: "Check a Mac before installing skydive_worker"
+  default_prompt: "Use $skydive-worker-check to check this Mac for skydive_worker without installing anything."

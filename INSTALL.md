@@ -2,6 +2,14 @@
 
 [English installation guide](INSTALL.en.md) · [返回首页](README.zh-CN.md)
 
+**想先确认这台 Mac 能用吗？** 打开[环境检查](skills/skydive-worker-check/SKILL.md)，可直接把其中的 Bash 代码粘贴到终端。也可以把下面这句话发给 Codex，只安装检查技能。
+
+```text
+$skill-installer 请从 https://github.com/octer-ai/skydive_worker/tree/main/skills/skydive-worker-check 安装检查技能。
+```
+
+下一轮输入 `$skydive-worker-check 检查这台 Mac`。检查在本机离线运行，不安装工作台、不读取会话。仍需本人确认账号能打开 Skydive。
+
 ## 一次安装
 
 在目标 Mac 上把下面这段发给 Codex。已有最新源码时直接执行 `bash setup.sh`。

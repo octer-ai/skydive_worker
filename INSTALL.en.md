@@ -2,6 +2,14 @@
 
 [中文](INSTALL.md) · [English overview](README.md)
 
+**Can this Mac run it?** Paste the Bash block from the [local check](skills/skydive-worker-check/SKILL.md) into Terminal or send this to Codex to install just the check.
+
+```text
+$skill-installer Install the check from https://github.com/octer-ai/skydive_worker/tree/main/skills/skydive-worker-check
+```
+
+On the next turn, ask `$skydive-worker-check Check this Mac`. The check runs offline, leaves the workspace uninstalled and skips private messages. Confirm Skydive access in your account separately.
+
 ## Guided install
 
 Paste this into Codex on the target Mac. In a fresh checkout, run `bash setup.sh` directly.
