@@ -5,7 +5,7 @@
   <p>An open-source Mac workspace for Skydive, with a shared inbox, a work queue, a log, and Self-Evolving Memory.</p>
   <p>Change the brief mid-task. Skydive can pick up the new request, resume unfinished work, and reply to each teammate where they asked.</p>
   <p><strong><a href="https://octer-ai.github.io/skydive_worker/?start=handoff&amp;lang=en">Try it in your browser →</a></strong><br>Two requests are open. One deadline has changed. Pick what to send in this scripted demo. No login or download.</p>
-  <p><a href="README.zh-CN.md">简体中文</a> · <a href="#install">Install with Codex</a> · <a href="INSTALL.en.md">Setup guide</a> · <a href="docs/DEMO.md">Demo timeline</a> · <a href="LICENSE">MIT</a></p>
+  <p><a href="README.zh-CN.md">简体中文</a> · <a href="https://github.com/octer-ai/skydive_worker/releases/tag/community-preview-2026-12-23">Preview downloads</a> · <a href="#install">Install with Codex</a> · <a href="INSTALL.en.md">Setup guide</a> · <a href="docs/DEMO.md">Demo timeline</a> · <a href="LICENSE">MIT</a></p>
 </div>
 
 > [!TIP]
@@ -102,6 +102,8 @@ The work log tracks open tasks separately from completed work. Instructions and 
 - [ ] WeChat and Slack channels
 
 ## Contribute
+
+**Contributing from Windows?** [Download the offline lab](https://github.com/octer-ai/skydive_worker/releases/download/community-preview-2026-12-23/02-Worker-Offline-Lab.zip) and open `START.txt` to try five language checks. See [the contributor guide](CONTRIBUTING.md) for platform-specific commands.
 
 Writing about the project? [Download the media kit (ZIP, 43 MB)](https://codeload.github.com/octer-ai/skydive_worker/zip/refs/heads/media-kit) for English and Chinese clips in landscape and portrait, subtitles, screenshots and a short description. Unzip and open `index.html` to preview offline.
 

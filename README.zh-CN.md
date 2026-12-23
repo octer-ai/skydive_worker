@@ -5,7 +5,7 @@
   <p>为 Skydive 打造的开源办公软件，把同事的消息、工作队列、工作日志和自进化记忆放在同一张办公桌上。</p>
   <p>同事随时能追加任务、修改要求。Skydive 可以接下新活，回头继续没做完的事，再把结果交回各自的会话。</p>
   <p><strong><a href="https://octer-ai.github.io/skydive_worker/?start=handoff&amp;lang=zh">打开网页，接手两条待办 →</a></strong><br>一位同事改了日期，另一位还在等报价。试试先交付哪一份。模拟演练，无需登录或下载。</p>
-  <p><a href="README.md">English</a> · <a href="#安装">交给 Codex 安装</a> · <a href="INSTALL.md">独立安装指南</a> · <a href="docs/USAGE.md">使用手册</a> · <a href="#路线图">路线图</a> · <a href="LICENSE">MIT</a></p>
+  <p><a href="README.md">English</a> · <a href="https://github.com/octer-ai/skydive_worker/releases/tag/community-preview-2026-12-23">预览版下载</a> · <a href="#安装">交给 Codex 安装</a> · <a href="INSTALL.md">独立安装指南</a> · <a href="docs/USAGE.md">使用手册</a> · <a href="#路线图">路线图</a> · <a href="LICENSE">MIT</a></p>
 </div>
 
 > [!TIP]
@@ -123,6 +123,6 @@ bash install.sh --check && bash install.sh
 
 如果它帮你省下了回到电脑前处理事情的时间，欢迎点个 Star。也欢迎分享你交给它的第一件事，尤其是没做成的那件。
 
-欢迎提交 [Issue](https://github.com/octer-ai/skydive_worker/issues) 或 Pull Request。请用虚构会话复现问题，别把运行目录、聊天原文或私人截图带进仓库。提交前运行 `/usr/bin/python3 -m unittest -v`。[代码结构与运维](docs/USAGE.md#运维与开发)
+欢迎提交 [Issue](https://github.com/octer-ai/skydive_worker/issues) 或 Pull Request。请用虚构会话复现问题，别把运行目录、聊天原文或私人截图带进仓库。按[贡献指南](CONTRIBUTING.md#首次贡献)选择适合你系统的测试。Windows 用户也可以先[下载离线练习包](https://github.com/octer-ai/skydive_worker/releases/download/community-preview-2026-12-23/02-Worker-Offline-Lab.zip)，从解压目录中的 START.txt 开始。[代码结构与运维](docs/USAGE.md#运维与开发)
 
 [MIT License](LICENSE) · 社区独立项目，与 OpenAI 和飞书没有隶属关系。
