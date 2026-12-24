@@ -6,6 +6,8 @@ You can check how a monthly reminder moves through February or spot a confusing 
 
 [Run the scheduler in Colab](https://colab.research.google.com/github/octer-ai/skydive_worker/blob/main/docs/schedule-lab.ipynb) or [read the saved results](docs/schedule-lab.ipynb). Change the year or reminder state and run all cells. Colab may require Google sign-in.
 
+[Reproduce a routing bug without real chats](docs/routing.md). Copy the replay link and describe the step where the pending count differed from what you expected. Keep private messages and logs out of public reports.
+
 ## Run a small check
 
 From a fresh directory with Git and Python 3.9+ installed, clone the project or your fork.
@@ -48,6 +50,8 @@ For a live end-to-end test, follow the [installation guide](INSTALL.en.md). The 
 [选一个新手任务](https://github.com/octer-ai/skydive_worker/labels/good%20first%20issue) · [用示例会话体验一次改需求](https://octer-ai.github.io/skydive_worker/?start=handoff&lang=zh)
 
 先看任务下面有没有人接手，再用中文或英文留言说明思路，遇到问题也可以直接问。上面的离线测试无需登录飞书、安装工作台或授权桌面操作。它们不会发送消息，也不能验证真实投递。
+
+[用虚构消息复现会话问题](docs/routing.md#离线验证会话处理)。可以复制复现链接，在反馈中写清哪一步的待回复数量和预期不同。请勿公开真实对话或日志。
 
 在项目根目录选择一条命令，使用 Python 3.9 或更高版本。
 

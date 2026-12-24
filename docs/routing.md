@@ -4,6 +4,8 @@
 
 Can a message stay visible without waking Skydive? If a file fails midway, does the request disappear? Run five checks against the actual Worker message store before connecting a bot.
 
+**[Replay five events in your browser](https://octer-ai.github.io/skydive_worker/lab/?lang=en#xdfrb)** or [download the Python archive](https://octer-ai.github.io/skydive_worker/lab/worker.pyz) and run `python3 -I worker.pyz xdfrb` in the download folder with Python 3.9+ and SQLite. Both use [the same snapshot](https://github.com/octer-ai/skydive_worker/tree/gh-pages/lab). A cross-chat reply, duplicate and timeout leave both requests pending. A recall clears only the group request. A simulated reply clears the private one. Use the tests below for your current checkout.
+
 From a clean checkout of this repository, run the command below with Python 3 on macOS. The tests use temporary databases, fictional senders and simulated notifications and delivery. No Feishu credentials, Mac accessibility grants or running Skydive session are needed.
 
 ```sh
@@ -32,6 +34,8 @@ These checks cover the local bridge. To test how an agent interprets a change or
 [体验一次值班](shift.zh-CN.md) · [用两个真实会话测试](three-messages.md#三条消息挑战)
 
 普通群消息能不能保留上下文，又不打断工作？附件发到一半失败，请求还在不在？连接机器人前，可以先用项目自带的五项测试检查工作台的消息处理逻辑。
+
+**[在浏览器复现五步](https://octer-ai.github.io/skydive_worker/lab/?lang=zh#xdfrb)**，或[下载 Python 包](https://octer-ai.github.io/skydive_worker/lab/worker.pyz)，在下载目录用带 SQLite 的 Python 3.9 或更高版本运行 `python3 -I worker.pyz xdfrb`。两端使用[同一份代码快照](https://github.com/octer-ai/skydive_worker/tree/gh-pages/lab)。跨会话回复、重复推送和发送超时后，两条请求都还在。撤回群请求后，只剩私聊。模拟回复私聊后，待回复清零。验证当前源码请用上方测试命令。
 
 在 Mac 上用 Python 3，从刚下载的项目根目录执行上方命令。测试使用临时数据库和虚构的发件人，模拟提醒和投递。无需飞书凭证、辅助功能授权或启动 Skydive。
 
