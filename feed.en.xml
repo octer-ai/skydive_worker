@@ -1,0 +1,31 @@
+<?xml version='1.0' encoding='utf-8'?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Octer skydive_worker field tests</title>
+    <link>https://octer-ai.github.io/skydive_worker/?lang=en</link>
+    <description>Hands-on tasks and demos from the skydive_worker project.</description>
+    <language>en</language>
+    <atom:link href="https://octer-ai.github.io/skydive_worker/feed.en.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Will your agent remember a packing rule?</title>
+      <link>https://octer-ai.github.io/skydive_worker/memory/?lang=en</link>
+      <guid isPermaLink="true">https://octer-ai.github.io/skydive_worker/memory/?lang=en</guid>
+      <description>Teach the rule in one chat and send a fresh spreadsheet in another. Try two fictional events and check the badge counts locally.</description>
+      <pubDate>Thu, 24 Dec 2026 14:07:46 +0800</pubDate>
+    </item>
+    <item>
+      <title>What happens when a reply times out?</title>
+      <link>https://octer-ai.github.io/skydive_worker/lab/?lang=en#xdfrb</link>
+      <guid isPermaLink="true">https://octer-ai.github.io/skydive_worker/lab/?lang=en#xdfrb</guid>
+      <description>Replay five events using Worker’s Python and SQLite store. The chat messages and delivery are simulated.</description>
+      <pubDate>Thu, 24 Dec 2026 10:04:17 +0800</pubDate>
+    </item>
+    <item>
+      <title>Two requests and a change of plan</title>
+      <link>https://octer-ai.github.io/skydive_worker/watch/</link>
+      <guid isPermaLink="true">https://octer-ai.github.io/skydive_worker/watch/</guid>
+      <description>Watch a 30-second Mac demonstration with staged chats. Jump from the memory chapter to a hands-on example.</description>
+      <pubDate>Thu, 24 Dec 2026 02:01:29 +0800</pubDate>
+    </item>
+  </channel>
+</rss>

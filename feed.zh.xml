@@ -1,0 +1,31 @@
+<?xml version='1.0' encoding='utf-8'?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Octer 数字员工实测</title>
+    <link>https://octer-ai.github.io/skydive_worker/?lang=zh</link>
+    <description>skydive_worker 项目发布的任务样例和实操演示。</description>
+    <language>zh-cn</language>
+    <atom:link href="https://octer-ai.github.io/skydive_worker/feed.zh.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>数字员工能记住备料规则吗？</title>
+      <link>https://octer-ai.github.io/skydive_worker/memory/?lang=zh</link>
+      <guid isPermaLink="true">https://octer-ai.github.io/skydive_worker/memory/?lang=zh</guid>
+      <description>先在一个会话讲清备料规则，再换个会话发送另一场活动的清单。两份虚构表格，答案在浏览器本地核对。</description>
+      <pubDate>Thu, 24 Dec 2026 14:07:46 +0800</pubDate>
+    </item>
+    <item>
+      <title>回复超时后，任务还在吗？</title>
+      <link>https://octer-ai.github.io/skydive_worker/lab/?lang=zh#xdfrb</link>
+      <guid isPermaLink="true">https://octer-ai.github.io/skydive_worker/lab/?lang=zh#xdfrb</guid>
+      <description>用工作台的 Python 代码和 SQLite 消息库，复现重复推送、投递超时和撤回。使用虚构会话和模拟投递。</description>
+      <pubDate>Thu, 24 Dec 2026 10:04:17 +0800</pubDate>
+    </item>
+    <item>
+      <title>两位同事派活，中途改了需求</title>
+      <link>https://octer-ai.github.io/skydive_worker/watch/zh/</link>
+      <guid isPermaLink="true">https://octer-ai.github.io/skydive_worker/watch/zh/</guid>
+      <description>看一段 30 秒的 Mac 演示，了解数字员工如何处理模拟会话里的临时改动。从记忆章节进入动手体验。</description>
+      <pubDate>Thu, 24 Dec 2026 02:01:29 +0800</pubDate>
+    </item>
+  </channel>
+</rss>
