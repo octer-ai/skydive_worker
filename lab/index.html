@@ -53,8 +53,10 @@ input{width:100%;padding:8px}footer{border-top:1px solid #d2dcd4;padding-top:14p
 <div class="actions"><button id="share"></button><button id="undo"></button><button id="reset"></button><span id="info" role="status"></span></div>
 <input id="url" readonly hidden aria-label="Replay URL">
 <ol id="log"></ol>
+<details id="agent"><summary id="ask"></summary><p id="askinfo"></p><code id="prompt"></code><p id="fallback"></p></details>
 <details><summary id="how"></summary><p id="explain"></p><a id="download" download="worker.pyz" href="worker.pyz"></a><p id="local"></p><code id="cmd"></code><p id="keys"></p></details>
 <footer><span id="note"></span> <a href="https://github.com/octer-ai/skydive_worker/blob/2386230d8ec95dcc0ccf6038ebae05a73644ff31/workbench.py">Desk · 2386230</a> · <a href="replay.py">replay.py</a> · <a href="https://pyodide.org/">Pyodide</a></footer>
 </main>
-<script src="ui.js"></script>
+<script src="ui.js?v=2"></script>
+<script src="agent.js"></script>
 </html>

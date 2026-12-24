@@ -7,6 +7,13 @@
     <language>zh-cn</language>
     <atom:link href="https://octer-ai.github.io/skydive_worker/feed.zh.xml" rel="self" type="application/rss+xml" />
     <item>
+      <title>让浏览器助手查明哪一步清掉了待回复</title>
+      <link>https://octer-ai.github.io/skydive_worker/lab/?lang=zh#agent</link>
+      <guid isPermaLink="true">https://octer-ai.github.io/skydive_worker/lab/?lang=zh#agent</guid>
+      <description>在支持 WebMCP 的浏览器里，用一句话复现发错群、超时和撤回。助手会拿到逐步结果和复现链接，可以手动复核。全程模拟投递。</description>
+      <pubDate>Thu, 24 Dec 2026 18:05:44 +0800</pubDate>
+    </item>
+    <item>
       <title>数字员工能记住备料规则吗？</title>
       <link>https://octer-ai.github.io/skydive_worker/memory/?lang=zh</link>
       <guid isPermaLink="true">https://octer-ai.github.io/skydive_worker/memory/?lang=zh</guid>

@@ -98,3 +98,8 @@ text('counter','Python + SQLite','Python + SQLite')
 $('start').textContent=seq?tr('Replay '+seq.length+' steps →','复现 '+seq.length+' 步 →'):tr('Start the lab →','开始实测 →')
 text('result','Loads Python from jsDelivr on start. No account required. Only event codes go into the replay link.','点击开始后从 jsDelivr 加载 Python。无需登录，复现链接只记录操作代号。')
 controls()
+text('ask','Try this with a WebMCP browser assistant','让支持 WebMCP 的浏览器助手实测')
+text('askinfo','Open this page in a compatible browser and ask its assistant:','用支持 WebMCP 的浏览器打开本页，把这句话发给浏览器助手。')
+text('prompt','Run replay_worker_queue with events xdfrb. When does each request leave the queue? Show the pending counts after every step and give me the replay link.','用 replay_worker_queue 运行 xdfrb。两条请求分别在什么时候不再待回复？列出每一步的待回复数量，并给我复现链接。')
+text('fallback','Uses a separate temporary database without changing your run. If the tool is unavailable, use the buttons above in the order x, d, f, r, b. The key is below.','工具使用单独的临时数据库，不影响当前演练。若助手找不到工具，可按下方说明依次操作 x、d、f、r、b。')
+if(location.hash==='#agent') $('agent').open=true
