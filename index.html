@@ -275,6 +275,9 @@ function render(){
  const watch=node('a','',tr('Watch this step · 30s','观看这一步 · 30 秒'))
  watch.href=(en?'watch/':'watch/zh/')+'?t='+(done===2?19:changed?9:0)
  links.prepend(watch)
+ const lab=node('a','',tr('Test real routing ↗','实测消息路由 ↗'))
+ lab.href='lab/?lang='+tr('en','zh')+'#xdfrb'
+ links.append(lab)
  const jump=node('a','',tr('Start at the interruption ↗','直接从改需求开始 ↗'))
  jump.href='?start=handoff&lang='+tr('en','zh')
  if(!started)links.append(jump)
