@@ -174,7 +174,7 @@ def run():
     setup.handle(dict(op='check'))
     last = 0
     state = 'checking'
-    with subprocess.Popen([str(Path('数字员工工作台').resolve()), '--setup'], text=True,
+    with subprocess.Popen([str(fs.DESK), '--setup'], text=True,
                           stdin=subprocess.PIPE, stdout=subprocess.PIPE) as gui:
         try:
             for line in gui.stdout:

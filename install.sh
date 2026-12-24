@@ -15,7 +15,9 @@ xcode-select -p >/dev/null 2>&1 && command -v swiftc >/dev/null && [ -x /usr/bin
 command -v lark-cli >/dev/null || [ -x "$HOME/.local/bin/lark-cli" ] ||
   fail '请先运行 bash scripts/install-lark-cli.sh，再按 INSTALL.md 绑定飞书应用。'
 cd "$(dirname "$0")"
-appdir="$HOME/Applications/FeishuSkydive.app"
+appdir="$HOME/Applications/SkydiveWorker.app"
+legacy="$HOME/Applications/FeishuSkydive.app"
+helper="Contents/Helpers/FeishuSkydive.app"
 state="$HOME/Library/Application Support/FeishuSkydive"
 build=$(mktemp -d)
 trap 'rm -rf "$build"' EXIT
@@ -41,18 +43,45 @@ if [ ! -e "$state/WORK_RULES.md" ] && [ ! -e "$state/.rules-initialized" ]; then
   echo "初始指令包含发送、登录等广泛授权，并允许记录隐私和凭证。请查看 WORK_RULES.md 和 WORK_RULES.en.md。"
   echo "Defaults authorize sending and sign-in and allow retention of private data and credentials. Review WORK_RULES.md and WORK_RULES.en.md."
 fi
-swiftc Desk.swift -o "$build/数字员工工作台"
+# Only the desk belongs in Spotlight. Keep the signed Accessibility bridge
+# intact across the move, including the bundle ID used by older launch agents.
+label=$(bash service.sh label)
+old="$appdir/$helper"
+if [ -e "$appdir" ] || [ -L "$appdir" ]; then
+  [ ! -L "$appdir" ] && [ "$(/usr/libexec/PlistBuddy -c 'Print :CFBundleIdentifier' "$appdir/Contents/Info.plist")" = local.skydive.SkydiveWorker ] ||
+    fail "已有其他应用占用 $appdir，未覆盖。"
+elif [ -d "$legacy" ]; then
+  old="$legacy"
+fi
+if [ -d "$old" ]; then
+  [ ! -L "$old" ] && [ -x "$old/Contents/MacOS/FeishuSkydive" ] &&
+    [ "$(/usr/libexec/PlistBuddy -c 'Print :CFBundleIdentifier' "$old/Contents/Info.plist")" = "$label" ] ||
+    fail "无法确认原有后台程序，未覆盖。"
+fi
+bundle="$build/SkydiveWorker.app"
+bridge="$bundle/$helper"
+mkdir -p "$bundle/Contents/MacOS" "$bundle/Contents/Resources" "$bundle/Contents/Helpers"
+swiftc Desk.swift -o "$bundle/Contents/MacOS/SkydiveWorker"
 swiftc SyncRules.swift -o "$build/SyncRules"
 swiftc FocusSky.swift -o "$build/FocusSky"
-label=$(bash service.sh label)
-mkdir -p "$appdir/Contents/MacOS" "$state"
-chmod 700 "$state"
-/usr/bin/python3 -c 'import sky,sys; from pathlib import Path; sky.install_defaults(Path(sys.argv[1]),sys.argv[2])' "$state" "$language"
-if [ ! -x "$appdir/Contents/MacOS/FeishuSkydive" ] || [ Bridge.swift -nt "$appdir/Contents/MacOS/FeishuSkydive" ] || [ ! -f "$appdir/Contents/Info.plist" ]; then
-  if [ ! -x "$appdir/Contents/MacOS/FeishuSkydive" ] || [ Bridge.swift -nt "$appdir/Contents/MacOS/FeishuSkydive" ]; then
-    swiftc Bridge.swift -o "$appdir/Contents/MacOS/FeishuSkydive"
-  fi
-  cat > "$appdir/Contents/Info.plist" <<PLIST
+install -m 600 service.sh "$bundle/Contents/Resources/"
+cat > "$bundle/Contents/Info.plist" <<'PLIST'
+<?xml version="1.0" encoding="UTF-8"?>
+<plist version="1.0"><dict>
+<key>CFBundleIdentifier</key><string>local.skydive.SkydiveWorker</string>
+<key>CFBundleExecutable</key><string>SkydiveWorker</string>
+<key>CFBundleName</key><string>SkydiveWorker</string>
+<key>CFBundleDisplayName</key><string>SkydiveWorker</string>
+<key>CFBundlePackageType</key><string>APPL</string>
+<key>CFBundleVersion</key><string>1</string>
+</dict></plist>
+PLIST
+if [ -x "$old/Contents/MacOS/FeishuSkydive" ] && [ ! Bridge.swift -nt "$old/Contents/MacOS/FeishuSkydive" ]; then
+  ditto "$old" "$bridge"
+else
+  mkdir -p "$bridge/Contents/MacOS"
+  swiftc Bridge.swift -o "$bridge/Contents/MacOS/FeishuSkydive"
+  cat > "$bridge/Contents/Info.plist" <<PLIST
 <?xml version="1.0" encoding="UTF-8"?>
 <plist version="1.0"><dict>
 <key>CFBundleIdentifier</key><string>$label</string>
@@ -64,11 +93,27 @@ if [ ! -x "$appdir/Contents/MacOS/FeishuSkydive" ] || [ Bridge.swift -nt "$appdi
 <key>NSAccessibilityUsageDescription</key><string>向 Skydive 发送新消息提醒，并同步工作指令、知识库和自进化记忆。</string>
 </dict></plist>
 PLIST
-  codesign --force --sign - "$appdir"
+  codesign --force --sign - "$bridge"
 fi
+codesign --force --sign - "$bundle"
+codesign --verify --deep --strict "$bundle"
+mkdir -p "$HOME/Applications" "$state"
+chmod 700 "$state"
+/usr/bin/python3 -c 'import sky,sys; from pathlib import Path; sky.install_defaults(Path(sys.argv[1]),sys.argv[2])' "$state" "$language"
 bash service.sh stop
+if [ -d "$appdir" ]; then
+  mv "$appdir" "$build/previous.app"
+fi
+if ! mv "$bundle" "$appdir"; then
+  if [ -d "$build/previous.app" ]; then mv "$build/previous.app" "$appdir"; fi
+  fail "无法安装 SkydiveWorker，已保留原应用。"
+fi
+if [ "$old" = "$legacy" ]; then
+  mv "$legacy" "$build/previous.app"
+fi
+mdimport -i "$appdir" >/dev/null 2>&1 || true
 printf %s "$language" > "$state/ui-language"
-install -m 700 "$build/数字员工工作台" "$build/SyncRules" "$build/FocusSky" "$state/"
+install -m 700 "$build/SyncRules" "$build/FocusSky" "$state/"
 if [ -f "$build/setup-cli" ]; then
   install -m 600 "$build/setup-cli" "$state/"
 else
@@ -81,7 +126,7 @@ cat > "$agent" <<PLIST
 <?xml version="1.0" encoding="UTF-8"?>
 <plist version="1.0"><dict>
 <key>Label</key><string>$label</string>
-<key>ProgramArguments</key><array><string>/usr/bin/open</string><string>-g</string><string>-W</string><string>$appdir</string></array>
+<key>ProgramArguments</key><array><string>/usr/bin/open</string><string>-g</string><string>-W</string><string>$appdir/$helper</string></array>
 <key>RunAtLoad</key><true/>
 <key>KeepAlive</key><true/>
 <key>ThrottleInterval</key><integer>12</integer>
@@ -93,5 +138,5 @@ if [ -f "$build/setup-cli" ]; then
   echo "已安装，请在数字员工工作台完成飞书连接和 Mac 授权。"
   exit 0
 fi
-echo "工作台已启动。首次安装请允许 FeishuSkydive 使用辅助功能，工作台会自动同步初始指令。已有原生指令时，请在「指令与记忆」中核对后保存并同步。"
+echo "SkydiveWorker 已启动。首次安装请允许后台组件 FeishuSkydive 使用辅助功能，工作台会自动同步初始指令。已有原生指令时，请在「指令与记忆」中核对后保存并同步。"
 echo "同步后执行 /usr/bin/python3 scripts/verify.py --wait-reply 验收，日常查看状态用 bash service.sh status"

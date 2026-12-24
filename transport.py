@@ -11,6 +11,7 @@ import time
 from pathlib import Path
 
 CONFIG = Path('config.json')
+DESK = Path.home() / 'Applications/SkydiveWorker.app/Contents/MacOS/SkydiveWorker'
 CLI = shutil.which('lark-cli') or str(Path.home()/'.local/bin/lark-cli')
 status = {'feishu': 'starting', 'skydive': 'checking'}
 MID = re.compile(r'om_[A-Za-z0-9_-]+')

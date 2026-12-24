@@ -80,7 +80,7 @@ class Window:
             while os.getppid()>1:
                 self.ready.clear()
                 try:
-                    self.proc = subprocess.Popen([os.path.abspath('数字员工工作台')],
+                    self.proc = subprocess.Popen([str(fs.DESK), '--desk'],
                         stdin=subprocess.PIPE,stdout=subprocess.PIPE,text=True)
                     for line in self.proc.stdout:
                         pool.submit(self.respond,self.proc,json.loads(line))

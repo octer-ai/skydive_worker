@@ -173,7 +173,7 @@ bash service.sh status
 
 **这一步需要本人在 Mac 上操作。** 下面两处授权分别属于工作台和 Skydive。
 
-1. 打开 **System Settings → Privacy & Security → Accessibility**（系统设置 → 隐私与安全性 → 辅助功能）。为 **FeishuSkydive** 打开开关。若列表中没有它，点 **+**，用 **⌘⇧G** 输入 `~/Applications/FeishuSkydive.app` 添加。只给 ChatGPT 或终端授权不能完成这一步。
+1. 打开 **System Settings → Privacy & Security → Accessibility**（系统设置 → 隐私与安全性 → 辅助功能）。为后台组件 **FeishuSkydive** 打开开关。若列表中没有它，点 **+**，用 **⌘⇧G** 输入 `~/Applications/SkydiveWorker.app/Contents/Helpers/FeishuSkydive.app` 添加。只给 ChatGPT 或终端授权不能完成这一步。
 2. 保持 ChatGPT 主窗口可用，展开 Skydive 文字输入框并保持空白。首次安装时，工作台会自动将选定语言的初始指令写入空白的 Skydive 自定义指令并回读核对。等待顶部显示已就绪。若未能退出设置，点击 ChatGPT 中的 Back to app。
 3. 已有不同的原生指令或正在编辑时，自动同步会保留原文。需要手动同步时，先将要保留的内容整合到**数字员工工作台 → 指令与记忆**。核对三项内容后，点**保存并同步**会覆盖 Skydive 原生指令，包括编辑框里未保存的修改。任何能操作已解锁桌面的人都能执行这个操作。
 4. 后续可随时修改「工作指令」。点「查看初始工作指令」，在只读弹窗中选择中文或 English，再点「复制」即可复制全文。需要使用时自行粘贴、编辑，点「保存并同步」后生效。
@@ -209,6 +209,6 @@ bash service.sh status
 
 ## 日常使用
 
-- 工作台装在 `~/Applications/FeishuSkydive.app`，关闭窗口只会隐藏它。运行 `bash service.sh stop` 停止接收，`bash service.sh start` 恢复。已交给 Skydive 的工作需在 Skydive 中单独停止。
+- 按 ⌘ 空格搜索 **SkydiveWorker** 即可打开 `~/Applications/SkydiveWorker.app`。升级后仍沿用原数据目录和后台组件 FeishuSkydive。关闭窗口只会隐藏它。运行 `bash service.sh stop` 停止接收，`bash service.sh start` 恢复。已交给 Skydive 的工作需在 Skydive 中单独停止。
 - 第一次安装默认只允许所有者。请在确认账号和数据边界后，再按[使用范围](docs/USAGE.md#使用范围)开放给同事。群聊里只有明确 @ 机器人才会提醒。
 - [使用手册](docs/USAGE.md)涵盖升级、截图和附件、指令、记忆与聊天记录。仓库中的 `WORK_RULES.md` 是公共模板，实际使用的配置在本机运行目录。

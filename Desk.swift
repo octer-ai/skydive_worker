@@ -15,6 +15,7 @@ final class Desk: NSObject, WKScriptMessageHandler, WKNavigationDelegate, WKUIDe
 
     let writeQueue = DispatchQueue(label: "desk.pipe")
     func show() {
+        if window.isMiniaturized { window.deminiaturize(nil) }
         NSApp.unhide(nil)
         NSApp.activate(ignoringOtherApps: true)
         window.makeKeyAndOrderFront(nil)
@@ -191,6 +192,19 @@ final class Desk: NSObject, WKScriptMessageHandler, WKNavigationDelegate, WKUIDe
             exit(0)
         }
     }
+}
+
+// Spotlight launches the app without the pipes supplied by the bot. Start
+// the service in that case. It opens the connected window, including setup.
+if Bundle.main.bundleIdentifier == "local.skydive.SkydiveWorker",
+   !CommandLine.arguments.contains("--desk"), !CommandLine.arguments.contains("--setup") {
+    guard let service = Bundle.main.url(forResource: "service", withExtension: "sh") else { exit(1) }
+    let start = Process()
+    start.executableURL = URL(fileURLWithPath: "/bin/bash")
+    start.arguments = [service.path, "start"]
+    try start.run()
+    start.waitUntilExit()
+    exit(start.terminationStatus)
 }
 
 let app = NSApplication.shared

@@ -121,6 +121,30 @@ class TestSetup(unittest.TestCase):
 
 
 class TestBootstrap(unittest.TestCase):
+    @unittest.skipUnless(Path('/usr/libexec/PlistBuddy').is_file(), 'macOS service')
+    def test_service_identity_survives_app_migration(self):
+        import os
+        import plistlib
+        root = Path(__file__).parent
+        with tempfile.TemporaryDirectory() as home:
+            apps = Path(home) / 'Applications'
+            old = apps / 'FeishuSkydive.app'
+            helper = apps / 'SkydiveWorker.app/Contents/Helpers/FeishuSkydive.app'
+
+            def label():
+                return subprocess.check_output(
+                    ['/bin/bash', str(root/'service.sh'), 'label'],
+                    env=dict(os.environ, HOME=home), text=True).strip()
+
+            self.assertEqual(label(), 'local.skydive.FeishuSkydive')
+            (old/'Contents').mkdir(parents=True)
+            identity = 'local.previous.FeishuSkydive'
+            (old/'Contents/Info.plist').write_bytes(plistlib.dumps(dict(CFBundleIdentifier=identity)))
+            self.assertEqual(label(), identity)
+            helper.parent.mkdir(parents=True)
+            old.rename(helper)
+            self.assertEqual(label(), identity)
+
     def test_prompt_parity(self):
         base = Path(__file__).parent
         commands = set()

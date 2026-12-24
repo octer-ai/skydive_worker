@@ -7,6 +7,9 @@ fail() { printf '%s\n' "$1" >&2; exit 1; }
 version=$(sw_vers -productVersion)
 [ "${version%%.*}" -ge 26 ] || fail "Skydive 需要 macOS 26 或更新版本。"
 state="$HOME/Library/Application Support/FeishuSkydive"
+window="$HOME/Applications/SkydiveWorker.app/Contents/MacOS/SkydiveWorker"
+# Older installs stay in place until the owner requests --upgrade.
+[ -x "$window" ] || window="$state/数字员工工作台"
 bin="$HOME/.local/bin"
 export PATH="$PATH:$bin"
 root=$(cd "$(dirname "$0")" && pwd)
@@ -26,7 +29,7 @@ fi
 # An unbound GUI consumes this request on its next heartbeat. Reopen it
 # without downloading another checkout or disturbing an in-progress scan.
 if [ -z "${1:-}" ] && [ -f "$state/setup-cli" ] && [ ! -f "$state/config.json" ] &&
-   [ -x "$state/数字员工工作台" ] && [ -f "$state/status.json" ]; then
+   [ -x "$window" ] && [ -f "$state/status.json" ]; then
   touch "$state/show-setup"
   for i in {1..8}; do
     sleep 1
@@ -66,7 +69,7 @@ cd "$root"
 echo "WORKER_SOURCE=$PWD"
 bash scripts/install-chatgpt.sh "${1:-}"
 label=$(bash service.sh label)
-if [ "${1:-}" != --upgrade ] && [ -x "$state/数字员工工作台" ] &&
+if [ "${1:-}" != --upgrade ] && [ -x "$window" ] &&
    { [ -f "$state/config.json" ] || [ -f "$state/setup-cli" ]; }; then
   if ! launchctl print "gui/$(id -u)/$label" >/dev/null 2>&1 && [ "${1:-}" != --check ]; then
     bash service.sh start

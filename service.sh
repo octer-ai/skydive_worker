@@ -3,7 +3,8 @@ set -eu
 state="$HOME/Library/Application Support/FeishuSkydive"
 # Preserve the bundle identity and Accessibility grant on existing Macs.
 label=local.skydive.FeishuSkydive
-info="$HOME/Applications/FeishuSkydive.app/Contents/Info.plist"
+info="$HOME/Applications/SkydiveWorker.app/Contents/Helpers/FeishuSkydive.app/Contents/Info.plist"
+[ -f "$info" ] || info="$HOME/Applications/FeishuSkydive.app/Contents/Info.plist"
 if [ -f "$info" ]; then
   existing=$(/usr/libexec/PlistBuddy -c 'Print :CFBundleIdentifier' "$info")
   if [[ "$existing" =~ ^local\.[a-zA-Z0-9_-]+\.FeishuSkydive$ ]]; then label="$existing"; fi

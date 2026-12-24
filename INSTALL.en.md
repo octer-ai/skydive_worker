@@ -137,7 +137,7 @@ Use the **English** or **中文** button at the top right of Worker Desk to swit
 
 ## 5. Authorize and sync
 
-1. In **System Settings → Privacy & Security → Accessibility**, enable **FeishuSkydive**. If missing, click **+** and use ⌘⇧G to add `~/Applications/FeishuSkydive.app`. Re-add it after a signing change if necessary.
+1. In **System Settings → Privacy & Security → Accessibility**, enable the **FeishuSkydive** background helper. If missing, click **+** and use ⌘⇧G to add `~/Applications/SkydiveWorker.app/Contents/Helpers/FeishuSkydive.app`. Re-add it after a signing change if necessary.
 2. Keep ChatGPT open with the Skydive text input expanded and empty. On first install, Worker Desk automatically fills empty Skydive custom instructions in the selected language and verifies the saved text. Wait for the ready status. If Settings stays open, choose **Back to app**.
 3. Automatic setup leaves different existing instructions and open drafts alone. If manual sync is needed, copy anything you want to keep into **Worker Desk → Instructions & Memory** and review all three sections. **Save and sync** replaces native Skydive instructions, including unsaved edits. Anyone using the unlocked desktop can do this.
 4. Edit **Instructions** at any time. Choose **View default instructions**, select Chinese or English and click **Copy**. The viewer is read-only. Paste any text you want into the editor, then choose **Save and sync** to apply your edits.
@@ -174,4 +174,5 @@ Check both numbers in the Worker Desk chat. The **Pending** label alone does not
 - For binding failures check `lark-cli auth status`. For event failures check `lark-cli event consume im.message.receive_v1 --as bot --dry-run`, long connection mode and the published version. If the console needs a live connection, temporarily run `lark-cli event consume im.message.receive_v1 --as bot --timeout 2m >/dev/null` during configuration. Stop it before installing.
 - For a missing window or stale status run `bash service.sh start` and `bash service.sh status`. Keep service logs private. Run `/usr/bin/python3 scripts/verify.py` to check readiness without a message.
 - For missing replies, check the owner, original message, ToDo, Skydive input and any permission prompts. Resolve the issue and repeat step 6 with a fresh ID.
+- Press ⌘ Space and search for **SkydiveWorker** to open `~/Applications/SkydiveWorker.app`. Upgrades keep the existing data directory and the FeishuSkydive background helper.
 - Stop with `bash service.sh stop`. This stops message reception. Stop an already active task in Skydive itself. All authorized users share one desktop, one work log and one Skydive session.
