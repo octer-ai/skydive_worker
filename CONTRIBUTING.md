@@ -8,6 +8,16 @@ You can check how a monthly reminder moves through February or spot a confusing 
 
 [Reproduce a routing bug without real chats](docs/routing.md). Copy the replay link and describe the step where the pending count differed from what you expected. Keep private messages and logs out of public reports.
 
+## Check a change from GitHub
+
+[See a passing run on Windows and Ubuntu](https://github.com/octer-ai/skydive_worker/actions/runs/51639890018) · [Review the workflow](.github/workflows/try-worker.yml)
+
+1. Use a current public fork. Under **Actions**, review the workflows before enabling them if prompted. You need write access in the fork. This exercise uses standard GitHub-hosted runners.
+2. Edit a file on a branch in your fork, or use the unchanged branch for a first run. Choose **Actions → Try Worker → Run workflow**, select your branch and run it. If your fork predates this check, make sure the workflow exists on its default branch too.
+3. Open the two jobs. Both check English labels and deliberately change one label in a temporary copy. The test must reject the change for the exercise to pass. Your files stay intact. Ubuntu also checks reminders and recalls. You can share the run link in your PR.
+
+To try the label exercise locally, run `python3 -X utf8 -B scripts/try-label.py` (Windows: `py -3 -X utf8 -B scripts/try-label.py`). No Mac, bot or desktop permissions are required for the exercise.
+
 ## Run a small check
 
 From a fresh directory with Git and Python 3.9+ installed, clone the project or your fork.
@@ -52,6 +62,12 @@ For a live end-to-end test, follow the [installation guide](INSTALL.en.md). The 
 先看任务下面有没有人接手，再用中文或英文留言说明思路，遇到问题也可以直接问。上面的离线测试无需登录飞书、安装工作台或授权桌面操作。它们不会发送消息，也不能验证真实投递。
 
 [用虚构消息复现会话问题](docs/routing.md#离线验证会话处理)。可以复制复现链接，在反馈中写清哪一步的待回复数量和预期不同。请勿公开真实对话或日志。
+
+**直接在 GitHub 上验证改动**　[查看 Windows 与 Ubuntu 的通过记录](https://github.com/octer-ai/skydive_worker/actions/runs/51639890018) · [工作流源码](.github/workflows/try-worker.yml)
+
+1. 使用包含此工作流的最新公开 Fork。你需要该 Fork 的写入权限。如有提示，先检查工作流再启用 Actions。练习使用 GitHub 标准托管环境。
+2. 在自己的分支上改文件，也可以先不改。打开 **Actions → Try Worker → Run workflow**，选中分支并运行。旧 Fork 的默认分支也要包含该工作流。
+3. 打开两个任务查看结果。Windows 和 Ubuntu 都会验证英文标签，再故意改错临时副本里的一个名称。测试能抓住这个错误才算通过，原文件不变。Ubuntu 还会验证日程和消息撤回。可以把运行链接附在 PR 里。
 
 在项目根目录选择一条命令，使用 Python 3.9 或更高版本。
 
