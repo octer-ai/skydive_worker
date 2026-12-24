@@ -10,6 +10,12 @@ https://github.com/user-attachments/assets/1747b48d-72d7-4c16-9e68-9cac5db12da8
 
 [Media kit · 中英文媒体素材包（ZIP）](https://codeload.github.com/octer-ai/skydive_worker/zip/refs/heads/media-kit) · 16∶9 / 9∶16 · MP4 + SRT
 
+### Try the edit yourself
+
+[Download the practice clip and check your export](https://octer-ai.github.io/skydive_worker/cut/). We added a repeat to the narrated 30-second overview. Remove it in your editor, then check six frames in your browser. The file stays on your device. The page also has a two-chat exercise for testing a change of brief with Worker.
+
+### Full session
+
 [Watch the full recording](https://raw.githubusercontent.com/octer-ai/skydive_worker/demo/late-set-2k.mp4) · 02:47 · 2K (2560 × 1440) · English · No audio
 
 | Time | What happens |
@@ -29,6 +35,12 @@ https://github.com/user-attachments/assets/1747b48d-72d7-4c16-9e68-9cac5db12da8
 The Mac recording runs continuously at normal speed. Some local file details are masked. We staged the Feishu messages locally and provided workflow instructions. Skydive operated the apps. Replies, files and memory stayed in the demo environment.
 
 # skydive_worker · 两个会话，一台 Mac
+
+### 动手剪一次
+
+[下载练习片，在本机验片](https://octer-ai.github.io/skydive_worker/cut/zh.html)。我们在 30 秒解说短片里故意重复了一句旁白和对应画面。剪掉多余部分，导出后可在浏览器抽查六帧，文件留在本机。页面还给了两位同事的分工，接好 Worker 后可以试试剪到一半临时改需求。
+
+### 完整实录
 
 [观看完整录屏](https://raw.githubusercontent.com/octer-ai/skydive_worker/demo/late-set-2k.mp4) · 02:47 · 2K (2560 × 1440) · 英文界面 · 无音轨
 
