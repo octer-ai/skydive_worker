@@ -1,0 +1,47 @@
+name: Try Worker
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/try-worker.yml
+      - scripts/try-label.py
+
+permissions:
+  contents: read
+
+jobs:
+  practice:
+    if: github.event.repository.private == false
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, ubuntu-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6.3.0
+        with:
+          python-version: '3.12'
+      - name: Check English labels and instruction sizes
+        run: python -X utf8 -B -m unittest -v test_language
+      - name: Catch a deliberately broken label in a temporary copy
+        run: python -X utf8 -B scripts/try-label.py
+      - name: Replay schedules and message recalls
+        if: runner.os == 'Linux'
+        run: python -X utf8 -B -m unittest -v test_schedules test_recalls
+      - name: Explain the result
+        shell: bash
+        run: |
+          {
+            echo '### The label check caught a real change in a disposable copy'
+            echo 'The original English label passed. The test rejected a deliberately renamed memory tab.'
+            if [[ "$RUNNER_OS" == Linux ]]; then
+              echo 'The scheduler and recall tests also passed using local fixtures and a temporary database.'
+            fi
+            echo 'These are source checks. No live Feishu delivery or macOS control was tested.'
+            echo '[Try the next contribution](https://github.com/octer-ai/skydive_worker/contribute)'
+          } >> "$GITHUB_STEP_SUMMARY"
