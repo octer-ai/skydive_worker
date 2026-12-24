@@ -1,0 +1,18 @@
+Octer / skydive_worker     42     First-reply pilot · 首次私聊验收 · 初回の返信テスト
+Source  https://github.com/octer-ai/skydive_worker/tree/9cbed3307da83ea2bbb84d7ce0a586c60115c751
+Guide   https://octer-ai.github.io/skydive_worker/pilot/
+
+EN
+Use a new, isolated Mac user with no previous Worker install, empty Skydive instructions and a new Feishu bot that only the owner can reach. No groups. Requirements: macOS 26+, Skydive access and a Feishu account. Keep the pilot supervised. Review both WORK_RULES files and the permissions in INSTALL.en.md. This copy replaces only the two instruction templates and adds this note. The standard installer warning describes the normal defaults. These prompts request one quoted reply only. They do not restrict the app, system permissions or network access. The real service runs at login and stores messages locally.
+
+In Terminal, from this extracted folder, run bash setup.sh. Do not use the one-line download from the README. Complete setup as owner and check the active instructions on both sides before sending anything. Stop if they differ. Run /usr/bin/python3 scripts/verify.py --wait-reply and privately send the generated line to the test bot within three minutes. Expect a quoted 42 and a successful terminal check. Run bash service.sh stop afterwards, including on failure. Stop any active Skydive task separately. Stopping does not uninstall, erase data, undo instructions or revoke permissions. Keep the test account separate.
+
+中文
+限全新的独立 Mac 用户、空白 Skydive 指令和仅应用所有者可访问的新飞书测试机器人。不要加群。需要 macOS 26 及以上、Skydive 使用资格和飞书账号。请在场监督。阅读两份 WORK_RULES 和 INSTALL.md 的权限说明。本包只替换两份指令模板并附本文，安装器仍会显示常规默认授权提示。指令只要求引用回复一次，不限制应用、系统权限或联网。工作台会随登录启动并在本机保存消息。
+
+在解压目录用终端运行 bash setup.sh。勿用 README 的远程安装命令。本人完成绑定与授权。发送前确认工作台和 Skydive 已显示同一份验收指令，有差异就停止。运行 /usr/bin/python3 scripts/verify.py --wait-reply，三分钟内把生成的整行私聊发给测试机器人。确认原消息下回复 42 且终端通过。无论成败都运行 bash service.sh stop，并单独停止已交给 Skydive 的任务。这不会卸载、删除数据、还原指令或撤销权限。继续隔离测试账号。
+
+日本語
+macOS 26 以降、Skydive を利用できるアカウント、中国版の飛書（Feishu）が必要です。Worker を使ったことのない専用の Mac ユーザ、空のカスタム指示、所有者だけが使える新規のテスト用ボットで試してください。グループには参加させません。必ず立ち会い、両方の WORK_RULES と INSTALL.en.md の権限を確認してください。通常版との違いは指示テンプレート２点とこの案内だけです。インストーラには通常版の注意書きも表示されます。返信を一度に限定するのは指示文だけで、OS の権限や通信は制限されません。ログイン時にサービスが起動し、メッセージが Mac に保存されます。
+
+展開したフォルダで bash setup.sh を実行します。README のダウンロード用コマンドは使いません。所有者が連携と許可を行い、両方の画面でテスト用の指示が有効なことを確認します。一致しなければ中止します。/usr/bin/python3 scripts/verify.py --wait-reply を実行し、表示された中国語の一行を３分以内にボットとの個別チャットへそのまま送ります。引用返信の 42 とターミナルの成功表示を確認します。成否にかかわらず bash service.sh stop を実行し、実行中の Skydive の作業も別途停止してください。データ、権限、指示は残るので、テスト用アカウントは引き続き分けてください。

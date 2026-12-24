@@ -280,6 +280,9 @@ function render(){
  const lab=node('a','',tr('Test real routing ↗','实测消息路由 ↗'))
  lab.href='lab/?lang='+tr('en','zh')+'#xdfrb'
  links.append(lab)
+ const pilot=node('a','',tr('Try one real Feishu reply ↗','用飞书验收一次真实回复 ↗'))
+ pilot.href='pilot/'+tr('','zh.html')
+ links.append(pilot)
  if(saved||done===2){
   const drill=node('a','',tr('Test memory with two spreadsheets ↗','用两份表格实测记忆 ↗'))
   drill.href='memory/?lang='+tr('en','zh')

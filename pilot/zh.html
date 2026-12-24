@@ -1,0 +1,17 @@
+<!doctype html><html lang="zh"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>先让 Mac 回一条 42。 · Octer skydive_worker</title><meta name="description" content="给飞书机器人发一条私聊。Skydive 能找到正确的原消息、引用它，并且只回复 42 吗？这份源码包把工作指令限定在这一次验收。"><link rel="alternate" hreflang="en" href="https://octer-ai.github.io/skydive_worker/pilot/"><link rel="alternate" hreflang="zh" href="https://octer-ai.github.io/skydive_worker/pilot/zh.html"><link rel="alternate" hreflang="ja" href="https://octer-ai.github.io/skydive_worker/pilot/ja.html">
+<link rel="icon" href="../media/mark.svg"><style>
+*{box-sizing:border-box}body{font:17px/1.65 system-ui;color:#19362d;background:#f8f8f3;margin:auto;max-width:790px;padding:24px clamp(18px,4vw,38px) 65px}
+nav,footer,header{display:flex;gap:17px;flex-wrap:wrap;align-items:center}header{justify-content:space-between;border-bottom:1px solid #b9c9bb;padding-bottom:20px;font-size:15px}
+a{color:#046149;text-underline-offset:4px}h1{font-size:clamp(36px,6vw,59px);line-height:1.15;letter-spacing:-.04em;text-wrap:balance;margin:48px 0 20px}h2{font-size:22px;line-height:1.35;margin:32px 0 10px}p{margin:10px 0}aside{border-left:4px solid #ba662c;background:#f8eedc;padding:15px 18px;font-size:16px;margin:20px 0}
+code{display:block;font-size:15px;overflow-wrap:anywhere;background:#e0ebe4;padding:13px;border-radius:8px}.kit{padding:13px 20px;background:#164436;color:white;border-radius:10px;font-weight:bold;text-decoration:none}footer{border-top:1px solid #b9c9bb;padding-top:20px;margin-top:34px;font-size:15px}small{color:#57675e}
+</style>
+<header><a href="https://github.com/octer-ai/skydive_worker">Octer / skydive_worker</a><nav><a lang="en" href="./">English</a><b>简体中文</b><a lang="ja" href="ja.html">日本語</a></nav></header>
+<main><h1>先让 Mac 回一条 42。</h1><p style="font-size:21px">给飞书机器人发一条私聊。Skydive 能找到正确的原消息、引用它，并且只回复 42 吗？这份源码包把工作指令限定在这一次验收。</p><h2>下载前先确认</h2><p>使用 macOS 26 及以上版本，在全新的独立 Mac 用户中确认能打开 Skydive，自定义指令为空，未安装过工作台。新建仅应用所有者可用的飞书测试机器人，不加群。全程在场监督。</p><aside>会安装真实的登录服务，保存本地消息，并需要电脑操作权限。指令不能限制系统权限或保证模型行为。安装器仍会提示常规版的广泛授权。程序文件没有改动。</aside>
+<p>核对两份模板 · <a href="WORK_RULES.en.md">English</a> · <a href="WORK_RULES.md">中文</a></p>
+<nav><a class="kit" href="worker-42.zip" download>下载试用源码 ↓</a><small>ZIP · 1.9 MiB · <a href="SHA256SUMS">SHA-256</a> · <a href="https://github.com/octer-ai/skydive_worker/tree/9cbed3307da83ea2bbb84d7ce0a586c60115c751">9cbed33</a></small></nav>
+<h2>01　在测试账号下安装</h2><p>阅读 START.txt。在终端进入解压后的 worker-42 目录，运行下方命令。勿使用 README 的远程下载命令，它会取回常规版指令。</p><code>bash setup.sh</code><p>本人完成登录、绑定与授权。发送前核对工作台与 Skydive 都已显示验收指令。若不一致，请停止。</p>
+<h2>02　核对原消息</h2><code>/usr/bin/python3 scripts/verify.py --wait-reply</code><p>保持验收程序运行。三分钟内由飞书应用所有者将生成的整行原样私聊发给机器人。确认收到原消息下的引用回复 42，且终端显示通过。请勿公开验收编号。</p>
+<h2>03　无论成败都停止服务</h2><code>bash service.sh stop</code><p>另行停止已交给 Skydive 的任务。停服不会撤销权限、还原指令或清除数据。请保持测试账号隔离。</p>
+<h2>常规版还能做什么？</h2><p>常规版让 Skydive 跟进多位同事的任务，把可复用的经验存进自进化记忆。试用指令要求保持记忆不变。计划接入 Octer RSI。 <a href="https://octer.ai/rsi-lab">Octer RSI ↗</a></p></main>
+<footer><a href="https://github.com/octer-ai/skydive_worker/blob/9cbed33/INSTALL.md">安装指南</a><a href="https://github.com/octer-ai/skydive_worker/issues/new?template=first-run.yml">安装求助</a><a href="../?lang=zh">先在浏览器里体验</a></footer></html>
