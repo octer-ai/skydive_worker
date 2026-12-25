@@ -1,11 +1,18 @@
 <?xml version='1.0' encoding='utf-8'?>
-<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+<rss xmlns:atom="http://www.w3.org/2005/Atom" version="2.0">
   <channel>
     <title>Octer skydive_worker field tests</title>
     <link>https://octer-ai.github.io/skydive_worker/?lang=en</link>
     <description>Hands-on tasks and demos from the skydive_worker project.</description>
     <language>en</language>
     <atom:link href="https://octer-ai.github.io/skydive_worker/feed.en.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Change one brief without moving the other deadline</title>
+      <link>https://octer-ai.github.io/skydive_worker/briefs/</link>
+      <guid isPermaLink="true">https://octer-ai.github.io/skydive_worker/briefs/</guid>
+      <description>Turn five short forms into editable drafts, in English or Chinese. Use them in a browser or take them into your own chat with Espanso.</description>
+      <pubDate>Fri, 25 Dec 2026 22:15:24 +0800</pubDate>
+    </item>
     <item>
       <title>Same video, wrong file? Try a real handoff.</title>
       <link>https://octer-ai.github.io/skydive_worker/watch/#handoff</link>

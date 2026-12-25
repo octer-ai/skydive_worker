@@ -1,0 +1,58 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="浏览器里即可起草任务变更、暂停、交接和复盘消息。支持用 Espanso 在聊天输入框调出中英模板。">
+<title>两份工作，只改一个截止日期 · skydive_worker</title>
+<link rel="alternate" type="application/rss+xml" href="../feed.zh.xml">
+<style>*{box-sizing:border-box}body{max-width:930px;margin:auto;padding:20px clamp(18px,4vw,42px);background:#faf9f5;color:#172b28;font:16px/1.6 system-ui,sans-serif}header,nav{display:flex;justify-content:space-between;gap:6px;flex-wrap:wrap}header{padding:4px 0 16px;border-bottom:1px solid #c8d2ca;margin-bottom:40px}a{color:#076759;text-underline-offset:4px}header a{text-decoration:none;font-weight:650}small,label{font-size:14px;font-weight:600;color:#43655e}small{letter-spacing:.05em}h1{line-height:1.14;font-size:clamp(30px,5vw,48px);letter-spacing:-.045em;margin:.25em 0}p{margin:.6em 0 1em}nav{justify-content:flex-start;margin:24px 0 16px}button,input{font:inherit;border:1px solid #c6d2cd;background:#fff;border-radius:10px;color:inherit;padding:9px 15px}button{font-size:15px;font-weight:550;cursor:pointer}button:hover{border-color:#147665}nav [aria-pressed=true],#copy{background:#00685c;color:white;border-color:#00685c}section{display:grid;grid-template-columns:2fr 3fr;gap:20px;background:white;border:1px solid #d7ded7;border-radius:20px;padding:20px}input{display:block;width:100%;font-size:16px;margin:4px 0 12px}#reset{border:0;padding:4px 0;color:#076759}article{padding:22px;background:#e6f4ed;border-radius:14px;align-content:center;overflow-wrap:anywhere}output{display:block;font-size:clamp(18px,2.2vw,22px);margin:12px 0 22px;white-space:pre-wrap}#status{font-size:14px;margin-left:10px}button:disabled{opacity:.5;cursor:default}aside{border-top:1px solid #c8d2ca;margin-top:26px}h2{font-size:22px;margin-bottom:0}code{background:#f6eccf;padding:3px 8px;border-radius:4px}.note{font-size:14px;color:#466159}footer{padding:30px 0} @media(max-width:650px){section{grid-template-columns:1fr;gap:12px;padding:12px}header{margin-bottom:22px}nav button{padding:8px 11px}article{padding:15px}}
+</style></head>
+<body><header><a href="https://github.com/octer-ai/skydive_worker">Octer / skydive_worker</a><a href="./">English</a></header>
+<main><small>任务简报</small><h1 id="title">只改一项要求</h1><p>海报和邀请函原本都要在周四交付。试试只把海报改到周五，让邀请函照常交付。</p>
+<nav><button type="button">派活</button><button type="button">改需求</button><button type="button">暂停</button><button type="button">交接</button><button type="button">复盘</button></nav>
+<section><div><div id="fields"></div><button id="reset">重置样例</button></div>
+<article><small>消息草稿 · 发送前请核对</small><output id="draft"></output><button id="copy">复制草稿</button><span id="status" role="status"></span></article></section>
+<p class="note">内容仅在当前标签页处理，请用虚构资料。此页不会发消息、暂停实际任务或写入记忆。</p>
+<aside><h2>在聊天里也能用</h2><p>在已启用 Espanso 的笔记里输入 <code id="trigger"></code></p><p>已安装 Espanso？先查看源码，将下载的 task-briefs.yml 放到 Espanso 的 match 目录，再到空白笔记里输入短语。移除这个文件即可卸载短语。</p>
+<a download href="task-briefs.yml">下载 10 个模板 ↓</a> · <a href="https://github.com/octer-ai/skydive_worker/blob/gh-pages/briefs/task-briefs.yml">查看源码</a></aside>
+<footer><a href="../?lang=zh&amp;start=handoff">试试双会话演练 →</a></footer></main>
+<script>const data={"t": ["任务简报", "派活", "改需求", "暂停", "交接", "复盘", "起草一条工作请求", "只改一项要求", "暂停一件工作", "把工作交给同事", "留下一条经验", "海报和邀请函原本都要在周四交付。试试只把海报改到周五，让邀请函照常交付。", "消息草稿 · 发送前请核对", "复制草稿", "已复制", "请选中草稿复制", "在已启用 Espanso 的笔记里输入", "简体中文", "重置样例", "在聊天里也能用", "已安装 Espanso？先查看源码，将下载的 task-briefs.yml 放到 Espanso 的 match 目录，再到空白笔记里输入短语。移除这个文件即可卸载短语。", "下载 10 个模板", "查看源码", "内容仅在当前标签页处理，请用虚构资料。此页不会发消息、暂停实际任务或写入记忆。", "试试双会话演练", "复制不会发送消息。"], "forms": [{"triggers": [":jianbao-xin"], "replace": "关于「{{form1.task}}」，请在{{form1.deadline}}前准备好{{form1.deliverable}}。先在这里给我看草稿，等我确认后再对外发送。", "label": null}, {"triggers": [":jianbao-gai"], "replace": "只改「{{form1.task}}」这一项，把「{{form1.previous}}」改成「{{form1.replacement}}」，其他要求照旧。如果已经交付，先告诉我发的是哪一版，暂时别重发。", "label": null}, {"triggers": [":jianbao-ting"], "replace": "请先暂停「{{form1.task}}」，告诉我哪些步骤已经做了、哪些还没做，等我确认再继续。", "label": null}, {"triggers": [":jianbao-jie"], "replace": "「{{form1.task}}」交给{{form1.owner}}接手。我已经完成了{{form1.done}}，接下来要做的是{{form1.next}}。请在这里确认接手，避免重复做。", "label": null}, {"triggers": [":jianbao-ji"], "replace": "复盘「{{form1.task}}」时，哪一步检查能提前发现「{{form1.mistake}}」？请给出一条能复用的做法和适用场景，省略姓名和私密细节。", "label": null}], "fields": {"task": ["任务", "海报"], "deliverable": ["交付物", "印刷版 PDF"], "deadline": ["截止时间", "周四"], "previous": ["原要求", "周四"], "replacement": ["新要求", "周五"], "owner": ["接手人", "小周"], "done": ["已完成", "排版"], "next": ["下一步", "打印样张"], "mistake": ["要避免的错误", "日期未更新"]}}
+const $=id=>document.getElementById(id), buttons=[...document.querySelectorAll('nav button')]
+const {t,forms,fields}=data
+const hints=document.documentElement.lang==='en'?
+ ['Name the deliverable, the deadline and who should review the draft.',t[11],'Ask for a status check before anyone resumes work.','Say who takes over and exactly where to pick up.','Turn one mistake into a reusable check without naming people.']:
+ ['写清要交什么、何时交、由谁先看草稿。',t[11],'先问清哪些步骤已经执行，再决定是否继续。','写清接手人、已完成的步骤和下一步。','把一次疏漏提炼成下次能用的检查，省略个人信息。']
+let values={},current=1
+const fieldPattern=/\{\{form1\.(\w+)\}\}/g
+function draw(){
+ const contents=forms[current].replace.replace(fieldPattern,(_,k)=>values[k].trim()||'…')
+ $('draft').textContent=contents
+ $('copy').disabled=[...$('fields').querySelectorAll('input')].some(e=>!e.value.trim())
+ $('status').textContent=''
+}
+function select(i){
+ current=i
+ document.querySelector("main>p").textContent=hints[i]
+ buttons.forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)))
+ $('title').textContent=t[i+6]
+ $('trigger').textContent=forms[i].triggers[0]
+ $('fields').replaceChildren()
+ for(const [,k] of forms[i].replace.matchAll(fieldPattern)){
+  const [name,value]=fields[k],label=document.createElement('label'),input=document.createElement('input')
+  label.textContent=name
+  input.value=values[k]??=value
+  input.autocomplete='off'
+  input.maxLength=120
+  input.addEventListener('input',()=>{values[k]=input.value;draw()})
+  label.append(input)
+  $('fields').append(label)
+ }
+ draw()
+}
+buttons.forEach((b,i)=>b.onclick=()=>select(i))
+$('reset').onclick=()=>{values={};select(current)}
+$('copy').onclick=async()=>{
+ const draft=$('draft').textContent
+ try{await navigator.clipboard.writeText(draft);if(draft===$('draft').textContent)$('status').textContent=t[14]}
+ catch{$('status').textContent=t[15]}
+}
+select(1)
+</script></body></html>

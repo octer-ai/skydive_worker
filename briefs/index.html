@@ -1,0 +1,58 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Turn five short forms into editable drafts, in English or Chinese. Use them in a browser or take them into your own chat with Espanso.">
+<title>Change one brief without moving the other deadline · skydive_worker</title>
+<link rel="alternate" type="application/rss+xml" href="../feed.en.xml">
+<style>*{box-sizing:border-box}body{max-width:930px;margin:auto;padding:20px clamp(18px,4vw,42px);background:#faf9f5;color:#172b28;font:16px/1.6 system-ui,sans-serif}header,nav{display:flex;justify-content:space-between;gap:6px;flex-wrap:wrap}header{padding:4px 0 16px;border-bottom:1px solid #c8d2ca;margin-bottom:40px}a{color:#076759;text-underline-offset:4px}header a{text-decoration:none;font-weight:650}small,label{font-size:14px;font-weight:600;color:#43655e}small{letter-spacing:.05em}h1{line-height:1.14;font-size:clamp(30px,5vw,48px);letter-spacing:-.045em;margin:.25em 0}p{margin:.6em 0 1em}nav{justify-content:flex-start;margin:24px 0 16px}button,input{font:inherit;border:1px solid #c6d2cd;background:#fff;border-radius:10px;color:inherit;padding:9px 15px}button{font-size:15px;font-weight:550;cursor:pointer}button:hover{border-color:#147665}nav [aria-pressed=true],#copy{background:#00685c;color:white;border-color:#00685c}section{display:grid;grid-template-columns:2fr 3fr;gap:20px;background:white;border:1px solid #d7ded7;border-radius:20px;padding:20px}input{display:block;width:100%;font-size:16px;margin:4px 0 12px}#reset{border:0;padding:4px 0;color:#076759}article{padding:22px;background:#e6f4ed;border-radius:14px;align-content:center;overflow-wrap:anywhere}output{display:block;font-size:clamp(18px,2.2vw,22px);margin:12px 0 22px;white-space:pre-wrap}#status{font-size:14px;margin-left:10px}button:disabled{opacity:.5;cursor:default}aside{border-top:1px solid #c8d2ca;margin-top:26px}h2{font-size:22px;margin-bottom:0}code{background:#f6eccf;padding:3px 8px;border-radius:4px}.note{font-size:14px;color:#466159}footer{padding:30px 0} @media(max-width:650px){section{grid-template-columns:1fr;gap:12px;padding:12px}header{margin-bottom:22px}nav button{padding:8px 11px}article{padding:15px}}
+</style></head>
+<body><header><a href="https://github.com/octer-ai/skydive_worker">Octer / skydive_worker</a><a href="zh.html">简体中文</a></header>
+<main><small>Task briefs</small><h1 id="title">Change one thing</h1><p>Try this with two tasks open. Move the poster to Friday. Leave the event invitation due on Thursday.</p>
+<nav><button type="button">Write a draft</button><button type="button">Change one thing</button><button type="button">Pause</button><button type="button">Hand over</button><button type="button">Review</button></nav>
+<section><div><div id="fields"></div><button id="reset">Reset examples</button></div>
+<article><small>Draft · check before sending</small><output id="draft"></output><button id="copy">Copy draft</button><span id="status" role="status"></span></article></section>
+<p class="note">Drafts stay in this tab. Use made-up details. This page cannot send messages, stop work or update memory.</p>
+<aside><h2>In your own chat</h2><p>Type in a notes app with Espanso <code id="trigger"></code></p><p>Already use Espanso? Review the YAML, save it as task-briefs.yml in your Espanso match folder, then type the shortcut in a blank note. Remove the file to uninstall.</p>
+<a download href="task-briefs.yml">Get the 10 forms ↓</a> · <a href="https://github.com/octer-ai/skydive_worker/blob/gh-pages/briefs/task-briefs.yml">View source</a></aside>
+<footer><a href="../?lang=en&amp;start=handoff">Try the two-chat demo →</a></footer></main>
+<script>const data={"t": ["Task briefs", "Write a draft", "Change one thing", "Pause", "Hand over", "Review", "Draft a request", "Change one thing", "Pause a task", "Hand over a task", "Keep a lesson", "Try this with two tasks open. Move the poster to Friday. Leave the event invitation due on Thursday.", "Draft · check before sending", "Copy draft", "Copied", "Select the draft to copy", "Type in a notes app with Espanso", "English", "Reset examples", "In your own chat", "Already use Espanso? Review the YAML, save it as task-briefs.yml in your Espanso match folder, then type the shortcut in a blank note. Remove the file to uninstall.", "Get the 10 forms", "View source", "Drafts stay in this tab. Use made-up details. This page cannot send messages, stop work or update memory.", "Try the two-chat demo", "Copying does not send anything."], "forms": [{"triggers": [":brief-new"], "replace": "For {{form1.task}}, please prepare {{form1.deliverable}} by {{form1.deadline}}. Share the draft here for review before sending it elsewhere.", "label": null}, {"triggers": [":brief-change"], "replace": "For {{form1.task}} only, change {{form1.previous}} to {{form1.replacement}}. Keep the other requirements. If you already delivered it, tell me which version went out before sending another.", "label": null}, {"triggers": [":brief-pause"], "replace": "Please pause {{form1.task}}. Tell me what has already happened and what is still pending. Wait for my go-ahead before resuming.", "label": null}, {"triggers": [":brief-pass"], "replace": "I’m handing {{form1.task}} to {{form1.owner}}. I’ve finished {{form1.done}}. Next up is {{form1.next}}. Please acknowledge here so we don’t duplicate effort.", "label": null}, {"triggers": [":brief-learn"], "replace": "For {{form1.task}}, which check would have caught {{form1.mistake}}? Suggest one reusable step and when to use it. Leave out names and private details.", "label": null}], "fields": {"task": ["Task", "the poster"], "deliverable": ["Deliverable", "a print-ready PDF"], "deadline": ["Due", "Thursday"], "previous": ["Before", "Thursday"], "replacement": ["After", "Friday"], "owner": ["New owner", "Alex"], "done": ["Completed", "the layout"], "next": ["Next step", "a proof print"], "mistake": ["Mistake", "a stale date"]}}
+const $=id=>document.getElementById(id), buttons=[...document.querySelectorAll('nav button')]
+const {t,forms,fields}=data
+const hints=document.documentElement.lang==='en'?
+ ['Name the deliverable, the deadline and who should review the draft.',t[11],'Ask for a status check before anyone resumes work.','Say who takes over and exactly where to pick up.','Turn one mistake into a reusable check without naming people.']:
+ ['写清要交什么、何时交、由谁先看草稿。',t[11],'先问清哪些步骤已经执行，再决定是否继续。','写清接手人、已完成的步骤和下一步。','把一次疏漏提炼成下次能用的检查，省略个人信息。']
+let values={},current=1
+const fieldPattern=/\{\{form1\.(\w+)\}\}/g
+function draw(){
+ const contents=forms[current].replace.replace(fieldPattern,(_,k)=>values[k].trim()||'…')
+ $('draft').textContent=contents
+ $('copy').disabled=[...$('fields').querySelectorAll('input')].some(e=>!e.value.trim())
+ $('status').textContent=''
+}
+function select(i){
+ current=i
+ document.querySelector("main>p").textContent=hints[i]
+ buttons.forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)))
+ $('title').textContent=t[i+6]
+ $('trigger').textContent=forms[i].triggers[0]
+ $('fields').replaceChildren()
+ for(const [,k] of forms[i].replace.matchAll(fieldPattern)){
+  const [name,value]=fields[k],label=document.createElement('label'),input=document.createElement('input')
+  label.textContent=name
+  input.value=values[k]??=value
+  input.autocomplete='off'
+  input.maxLength=120
+  input.addEventListener('input',()=>{values[k]=input.value;draw()})
+  label.append(input)
+  $('fields').append(label)
+ }
+ draw()
+}
+buttons.forEach((b,i)=>b.onclick=()=>select(i))
+$('reset').onclick=()=>{values={};select(current)}
+$('copy').onclick=async()=>{
+ const draft=$('draft').textContent
+ try{await navigator.clipboard.writeText(draft);if(draft===$('draft').textContent)$('status').textContent=t[14]}
+ catch{$('status').textContent=t[15]}
+}
+select(1)
+</script></body></html>

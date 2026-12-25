@@ -287,6 +287,11 @@ function render(){
  const help=node('a','',tr('First reply help ↗','首次回复排障 ↗'))
  help.href='help/'
  links.append(help)
+ if(changed){
+  const brief=node('a','',tr('Draft a change request ↗','试写一条需求变更 ↗'))
+  brief.href='briefs/'+tr('','zh.html')
+  links.prepend(brief)
+ }
  if(saved||done===2){
   const drill=node('a','',tr('Test memory with two spreadsheets ↗','用两份表格实测记忆 ↗'))
   drill.href='memory/?lang='+tr('en','zh')
