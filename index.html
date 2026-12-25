@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="en">
 <meta charset="utf-8">
+<link rel="alternate" type="text/plain" href="llms.txt" title="AI documentation index">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data: blob:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
 
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -283,6 +284,9 @@ function render(){
  const pilot=node('a','',tr('Try one real Feishu reply ↗','用飞书验收一次真实回复 ↗'))
  pilot.href='pilot/'+tr('','zh.html')
  links.append(pilot)
+ const help=node('a','',tr('First reply help ↗','首次回复排障 ↗'))
+ help.href='help/'
+ links.append(help)
  if(saved||done===2){
   const drill=node('a','',tr('Test memory with two spreadsheets ↗','用两份表格实测记忆 ↗'))
   drill.href='memory/?lang='+tr('en','zh')

@@ -1,0 +1,17 @@
+# Octer skydive_worker
+
+> MIT-licensed Mac workspace for ChatGPT Skydive. It keeps Feishu conversations, a queue, a work log, schedules and Self-Evolving Memory together.
+
+A live run requires macOS 26+, access to Skydive and a configured Feishu bot. The browser demo uses fictional messages. WeChat, Slack and Octer RSI integration are planned. Memory is shared across conversations. Keep private details and credentials out.
+
+## First reply
+
+- [Status codes and delivery checks / 首次私聊验收排障](https://octer-ai.github.io/skydive_worker/help/guide.md): Local readiness, Feishu binding, alert delivery, matching the exact reply and using group mentions.
+
+## Optional
+
+- [Install on macOS](https://raw.githubusercontent.com/octer-ai/skydive_worker/main/INSTALL.en.md): Review permissions and default instructions before setup.
+- [中文安装指南](https://raw.githubusercontent.com/octer-ai/skydive_worker/main/INSTALL.md): 运行条件、飞书绑定和验收。
+- [Full Mac recording](https://raw.githubusercontent.com/octer-ai/skydive_worker/main/docs/DEMO.md): Guided example with simulated messages.
+- [Three messages](https://raw.githubusercontent.com/octer-ai/skydive_worker/main/docs/three-messages.md): Practice with two consenting testers.
+- [Test routing](https://raw.githubusercontent.com/octer-ai/skydive_worker/main/docs/routing.md): Reproduce message state changes offline.
