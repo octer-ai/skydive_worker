@@ -1,0 +1,12 @@
+#handoff{margin-top:28px;scroll-margin-top:20px;border:1px solid var(--rule);border-radius:16px;background:#112e28;padding:18px clamp(16px,2.3vw,32px)}
+#handoff summary{cursor:pointer;color:var(--lime);font-size:clamp(18px,1.8vw,24px);font-weight:640;line-height:1.35}
+#handoff .pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,3vw,50px)}
+#handoff h2{font-size:18px;margin:20px 0 6px}
+#handoff p{font-size:16px;line-height:1.55;color:#c2d6ce;margin:8px 0}
+#handoff blockquote{margin:14px 0 10px;background:#0b201d;border-left:3px solid var(--lime);padding:14px 18px;overflow-wrap:anywhere;user-select:all}
+#handoff a,#handoff button{color:var(--lime);margin-right:12px}
+#handoff input{width:100%;max-width:100%;margin:12px 0;color:var(--paper);font-size:15px}
+#handoff input::file-selector-button{cursor:pointer;border:0;border-radius:8px;padding:10px 14px;background:var(--lime);color:var(--bg);font-weight:650}
+#handoff output,#handoff small{display:block;font-size:15px;overflow-wrap:anywhere;color:#d9e7e1;min-height:1em}
+#handoff output:not(:empty){border:1px solid #547a70;border-radius:10px;padding:16px}
+@media(max-width:770px){#handoff .pair{grid-template-columns:1fr;gap:6px}}
