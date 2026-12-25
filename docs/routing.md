@@ -1,5 +1,7 @@
 # Check routing offline
 
+[Try a two-tab recall](https://octer-ai.github.io/skydive_worker/lab/?lang=en#pair). Start the lab, open the teammate tab on the same device and recall A there. Return to the desk and reply to B. The two tabs share only fictional events and status, with no live account.
+
 [简体中文](#离线验证会话处理) · [Play a shift](shift.md) · [Try two live chats](three-messages.md)
 
 Can a message stay visible without waking Skydive? If a file fails midway, does the request disappear? Run five checks against the actual Worker message store before connecting a bot.
@@ -30,6 +32,8 @@ Look for **Ran 5 tests** and **OK**. [Inspect the test cases](../test_bridge.py)
 These checks cover the local bridge. To test how an agent interprets a change or whether a reply arrives in Feishu, [set up the Mac](../INSTALL.en.md) and [try three messages](three-messages.md).
 
 ## 离线验证会话处理
+
+[试试双标签页撤回](https://octer-ai.github.io/skydive_worker/lab/?lang=zh#pair)。启动演练后，在同一浏览器打开同事页并撤回 A，回到工作台回复 B。两页仅交换模拟事件和状态，不访问真实账号。
 
 [体验一次值班](shift.zh-CN.md) · [用两个真实会话测试](three-messages.md#三条消息挑战)
 
