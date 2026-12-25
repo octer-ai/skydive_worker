@@ -56,10 +56,10 @@ function render(rows){
  if(!rows)return failed()
  ready=true;busy=false
  const last=rows[rows.length-1]
- controls(last)
  const pending=last.queue[0]+last.queue[1]
  $('counter').textContent=tr(pending+' pending · SQLite',pending+' 条待回复 · SQLite')
  for(const k of ['a','b']){$(k).textContent=states[last[k]];$(k).dataset.state=last[k]}
+ controls(last)
  const detail={x:tr('The source message belongs to a different chat.','原消息属于另一个会话。'),t:tr('The group note “Doors open at 9” has no mention. It stays visible as context.','群里的“9 点开门”没有 @ 数字员工，只作上下文。'),d:tr('The same ID was already recorded.','相同消息 ID 已经入库。')}
  $('result').textContent=outcomes[last.outcome]+(detail[last.action]?' · '+detail[last.action]:'')
  $('log').replaceChildren(...rows.slice(1).map((item,i)=>{
