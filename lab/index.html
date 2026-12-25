@@ -37,6 +37,8 @@ li b{font-weight:550;text-align:right}details{margin:22px 0}summary{cursor:point
 code{display:block;padding:12px;background:#e4ebe5;overflow-wrap:anywhere;border-radius:8px}
 input{width:100%;padding:8px}footer{border-top:1px solid #d2dcd4;padding-top:14px}
 @media(max-width:670px){main{padding:0 16px 26px}header{padding:15px 0;gap:12px}nav{gap:13px}h1{margin-top:24px}.grid{grid-template-columns:1fr}.room+div{border-left:none}.room,.top,#tests,#result{padding:14px}button{padding:10px;font-size:14px}.room strong{font-size:16px}.top{gap:10px}#intro{font-size:16px}section{margin-top:18px}li{gap:9px}}
+#orders{padding:16px;border:1px solid #a6bfae;border-radius:14px;background:#fcfffa}
+#orders summary{font-size:17px;color:#164534}#orders select{padding:10px;color:inherit;background:white;border:1px solid #8fa697;border-radius:8px;font:inherit}#orders a{display:inline-block;margin:5px 15px 4px 0}#orders label{margin-right:8px}#report{font-weight:650;color:#123e32}
 </style>
 <main>
 <header><a href="https://github.com/octer-ai/skydive_worker"><img src="../media/mark.svg" alt="">Octer / skydive_worker</a><nav><a id="demo" href="../"></a><a href="https://github.com/octer-ai/skydive_worker/tree/gh-pages/lab">GitHub ↗</a><a id="lang"></a></nav></header>
@@ -53,10 +55,17 @@ input{width:100%;padding:8px}footer{border-top:1px solid #d2dcd4;padding-top:14p
 <div class="actions"><button id="share"></button><button id="undo"></button><button id="reset"></button><span id="info" role="status"></span></div>
 <input id="url" readonly hidden aria-label="Replay URL">
 <ol id="log"></ol>
+<details id="orders"><summary id="question"></summary><p id="setup"></p>
+<label for="predicted" id="guess"></label><select id="predicted"><option value="">—</option></select>
+<button id="sweep" class="primary" disabled></button>
+<p id="report" role="status"></p><p hidden id="compare"><a id="first" target="_blank" rel="noopener"></a><a id="second" target="_blank" rel="noopener"></a></p>
+<p><small id="scope"></small></p>
+<a id="dataset" href="orders.db" download></a><a id="explore" target="_blank" rel="noopener"></a><a id="method" href="https://github.com/octer-ai/skydive_worker/tree/gh-pages/lab#120-orders"></a></details>
 <details id="agent"><summary id="ask"></summary><p id="askinfo"></p><code id="prompt"></code><p id="fallback"></p></details>
 <details><summary id="how"></summary><p id="explain"></p><a id="download" download="worker.pyz" href="worker.pyz"></a><p id="local"></p><code id="cmd"></code><p id="keys"></p></details>
 <footer><span id="note"></span> <a href="https://github.com/octer-ai/skydive_worker/blob/2386230d8ec95dcc0ccf6038ebae05a73644ff31/workbench.py">Desk · 2386230</a> · <a href="replay.py">replay.py</a> · <a href="https://pyodide.org/">Pyodide</a></footer>
 </main>
 <script src="ui.js?v=2"></script>
+<script src="orders.js"></script>
 <script src="agent.js"></script>
 </html>

@@ -7,6 +7,13 @@
     <language>zh-cn</language>
     <atom:link href="https://octer-ai.github.io/skydive_worker/feed.zh.xml" rel="self" type="application/rss+xml" />
     <item>
+      <title>待回复清零，两位同事都收到了回复吗？</title>
+      <link>https://octer-ai.github.io/skydive_worker/lab/?lang=zh#orders</link>
+      <guid isPermaLink="true">https://octer-ai.github.io/skydive_worker/lab/?lang=zh#orders</guid>
+      <description>先猜一个数字，再用 Python 和 SQLite 跑完五个事件的 120 种顺序，查清哪条发过回复，哪条先被撤回。</description>
+      <pubDate>Fri, 25 Dec 2026 14:11:48 +0800</pubDate>
+    </item>
+    <item>
       <title>哪一句旁白说了两遍？</title>
       <link>https://octer-ai.github.io/skydive_worker/cut/zh.html</link>
       <guid isPermaLink="true">https://octer-ai.github.io/skydive_worker/cut/zh.html</guid>

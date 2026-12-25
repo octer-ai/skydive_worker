@@ -7,6 +7,13 @@
     <language>en</language>
     <atom:link href="https://octer-ai.github.io/skydive_worker/feed.en.xml" rel="self" type="application/rss+xml" />
     <item>
+      <title>An empty queue. Did both people get a reply?</title>
+      <link>https://octer-ai.github.io/skydive_worker/lab/?lang=en#orders</link>
+      <guid isPermaLink="true">https://octer-ai.github.io/skydive_worker/lab/?lang=en#orders</guid>
+      <description>Predict the result and run 120 orders against a fresh SQLite store. Compare a recalled message with a successful simulated delivery.</description>
+      <pubDate>Fri, 25 Dec 2026 14:11:48 +0800</pubDate>
+    </item>
+    <item>
       <title>Can you catch the repeat?</title>
       <link>https://octer-ai.github.io/skydive_worker/cut/</link>
       <guid isPermaLink="true">https://octer-ai.github.io/skydive_worker/cut/</guid>

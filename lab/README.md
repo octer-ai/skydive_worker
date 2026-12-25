@@ -33,3 +33,26 @@ The [web worker](engine.js) downloads Pyodide and SQLite from jsDelivr on demand
 Open [the WebMCP example](https://octer-ai.github.io/skydive_worker/lab/?lang=en#agent) with an assistant that can use page tools. Ask it to run `replay_worker_queue` with `{"events":"xdfrb"}` and report which step cleared each pending request. Compare its trace with the table above or the offline archive.
 
 The tool accepts only the seven synthetic event codes, in sequences of 1–16 letters. Each call creates a fresh web worker, loads Pyodide and SQLite from jsDelivr, runs the same local archive and discards its database. It does not read your replay, touch the Mac app or send messages. The tool returns a JSON string with the trace, queue order and a replay link. The manual controls work without WebMCP.
+
+## 120 orders
+
+[Predict and run in your browser](https://octer-ai.github.io/skydive_worker/lab/?lang=en#orders) · [先猜再测](https://octer-ai.github.io/skydive_worker/lab/?lang=zh#orders) · [SQLite](https://octer-ai.github.io/skydive_worker/lab/orders.db)
+
+A zero count can hide two different histories. Try [reply before recall](https://octer-ai.github.io/skydive_worker/lab/?lang=en#adrfb) and [recall before reply](https://octer-ai.github.io/skydive_worker/lab/?lang=en#rdafb). Click **Replay 5 steps** in each. Inspect the event log, including skipped attempts.
+
+The browser enumerates all permutations of a group reply attempt, a duplicate delivery event, a simulated timeout, a recall and a private reply. Each run starts with a fresh local database. The adapter skips attempts to reply to an already answered or recalled group request. These are ordered simulations, with no real network or concurrency. The event orders have equal weight by design. The counts cannot estimate production failure rates.
+
+**Explore the records** in a SQLite client. Each run contributes one starting row and five subsequent rows to `steps`. In `runs`, `sent_a` and `sent_b` record whether the simulated transport returned success at any step. `legend` describes the event codes.
+
+```sql
+SELECT final_pending, sent_a, sent_b, COUNT(*) AS runs
+FROM runs GROUP BY 1, 2, 3;
+
+SELECT sequence, step, event, outcome, pending_a, pending_b
+FROM steps WHERE sequence IN ('adrfb', 'rdafb')
+ORDER BY sequence, step;
+```
+
+All 120 end with zero pending. Only 60 have both replies. In 40 orders the timeout attempt happens while A is still pending. To regenerate, copy [orders.py](orders.py) and [worker.pyz](worker.pyz) to an empty directory and run `python3 -I orders.py` with Python 3.9+ and SQLite. The script checks the pending counts at every step.
+
+**中文**　群里先回复再撤回，和先撤回再尝试回复，最后待回复数都是零。区别在于第二种情况下，模拟器会跳过发送。用上面的 SQL 查 120 组顺序，60 组两边都发过模拟回复，40 组真正执行了超时模拟。每种顺序只跑一次，不能把这些数字当成线上送达率。每组有一个起始状态和五个事件状态。数据全为虚构，不含真实会话。
