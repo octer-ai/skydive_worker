@@ -1,0 +1,1423 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data: blob:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>数字员工工作台</title>
+<style>
+:root{--ink:#1d2d37;--sub:#556877;--line:#dde4e8;--accent:#006d65;--mist:#e0f2ee;--paper:#f5f8f9;--warm:#946023}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);font:14px/1.5 -apple-system,"PingFang SC",sans-serif;caret-color:var(--accent);display:grid;grid-template-rows:62px minmax(0,1fr);height:100vh}
+main{display:grid;grid-template-columns:clamp(190px,20%,310px) minmax(0,1fr) clamp(282px,32%,560px)}
+button,textarea{font:inherit;color:inherit;border:none;background:none}
+button{cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:6px 9px;border-radius:7px;min-height:30px;flex-shrink:0}
+button:hover{background:#eaf0f3}
+button:disabled{opacity:.48;cursor:default}
+button:focus-visible,textarea:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+textarea{resize:none;display:block;width:100%;padding:10px;line-height:1.7}
+textarea::placeholder{color:#627380}
+textarea:focus-visible{outline:none}
+::selection{background:#b8e8dd}
+[hidden]{display:none!important}
+svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linejoin:round;stroke-linecap:round;flex-shrink:0}
+header,.row,.heading,footer{display:flex;align-items:center;gap:10px}
+header{border-bottom:1px solid var(--line);padding:0 20px;gap:15px}
+h1,h2,p{margin:0}h1{font-size:17px;font-weight:630}h2{font-size:15px;font-weight:600}
+.push{margin-left:auto} .cut{overflow:hidden;white-space:nowrap;text-overflow:ellipsis;min-width:0}
+small,.sub,time,.mini{color:var(--sub);font-size:12px}
+time{font-variant-numeric:tabular-nums;white-space:nowrap}
+.brand{width:34px;height:34px;color:white;background:var(--accent);border-radius:10px;display:grid;place-items:center}
+.brand svg{height:26px;width:26px}
+.dot{display:inline-block;width:7px;height:7px;border-radius:100%;margin-right:6px;background:#138359}
+.warn{color:#915407}.warn .dot{background:#c8862f}
+nav,section,aside{min-width:0;display:flex;flex-direction:column;min-height:0}
+nav{background:var(--paper);border-right:1px solid var(--line)}
+aside{border-left:1px solid var(--line);background:#fcfcf9}
+.heading{padding:0 18px;min-height:52px;border-bottom:1px solid var(--line)}
+nav .heading{border:none}#rooms{padding:0 9px;overflow:auto}
+#clearHistory{margin:auto 10px 10px;justify-content:flex-start;min-height:38px;font-size:13px;color:var(--sub)}
+#clearHistory:enabled:hover{color:#a22d27;background:#faeae8}
+#clearDialog{width:min(418px,86vw)}
+#clearDialog h2{font-size:17px}
+#clearDialog p{margin-top:10px;line-height:1.65}
+#clearDialog .row{justify-content:flex-end;margin-top:20px}
+#clearConfirm{background:#af332d;color:white;padding:7px 15px}
+#clearConfirm:hover{background:#90251f}
+.room{display:flex;gap:10px;width:100%;padding:13px 10px;text-align:left;margin-bottom:3px;border-radius:9px}
+.room.active{background:#d9eee9}.room.active b{color:#005850}
+.room b{font-size:14px;font-weight:560}
+.room .info{min-width:0;flex:1;display:grid;grid-template-columns:minmax(0,1fr);gap:4px}
+.room .row{gap:5px;min-width:0}.room .row time{flex-shrink:0}
+.face{width:37px;height:37px;flex-shrink:0;background:#dfebf8;color:#345a7d;display:grid;place-items:center;font-size:15px;font-weight:550;border-radius:50%}
+.group{border-radius:11px;background:#eee7fa;color:#715491}
+.badge{background:var(--accent);border-radius:14px;min-width:18px;line-height:18px;text-align:center;color:white;font-size:11px;padding:0 5px}
+#stream{overflow:auto;flex:1;padding:16px 20px 8px;overflow-anchor:none}
+.messageText{user-select:text;-webkit-user-select:text;cursor:text}
+#stream button,.meta,.commands{-webkit-user-select:none;user-select:none}
+.copy{font-size:12px;padding:1px 5px;min-height:22px;color:var(--sub)}
+.copy:hover{color:var(--accent);background:var(--mist)}
+.msg{margin-bottom:19px;display:flex;flex-direction:column;align-items:flex-start;gap:5px}
+.meta{gap:8px;color:var(--sub);font-size:12px;max-width:100%}
+.meta strong{font-weight:550;color:var(--ink)}
+.msg.mine{align-items:flex-end}
+.bubble{background:#f0f3f6;padding:10px 14px;white-space:pre-wrap;overflow-wrap:anywhere;max-width:91%;border-radius:3px 13px 13px 13px;font-size:15px;line-height:1.6}
+.mine .bubble{background:var(--mist);border-radius:13px 3px 13px 13px}
+.bubble button{background:#ffffffa0;max-width:100%;word-break:break-all;text-align:left}
+.bubble button:hover{background:white}
+.postFiles{margin-top:8px;white-space:normal;font-size:14px}
+.postFiles summary{color:var(--accent);cursor:pointer;padding:5px 0;font-weight:550}
+.postFiles button{width:100%;justify-content:flex-start;gap:8px;margin-top:4px;min-height:36px}
+.postFiles svg{color:var(--accent);flex:none}
+.postFiles .fileList{overflow:auto;max-height:220px;overscroll-behavior:contain}
+.quote{display:block;margin-bottom:6px;color:var(--sub);font-size:12px}
+.commands{gap:4px;color:var(--accent);font-size:13px}
+.commands button{min-height:26px;padding:2px 8px}
+.commands button:first-child{font-weight:550}
+.pending{color:var(--warm);font-size:12px;font-weight:550;flex-shrink:0}
+#composer{flex-shrink:0;margin:10px 16px 16px;border:1px solid #cdd7dd;border-radius:12px;overflow:hidden;box-shadow:0 2px 5px #233c4910}
+#composer:focus-within{border-color:var(--accent)}
+#target{padding:3px 8px 3px 12px;background:var(--paper);font-size:12px;color:var(--sub)}
+#cancelTarget{color:var(--accent)}
+#compose{padding:10px 14px;height:82px}
+footer{gap:4px;padding:4px 8px 9px}
+footer button{font-size:13px;color:var(--sub)}
+.primary{padding:7px 16px;background:var(--accent);color:white;font-weight:550;font-size:14px}
+.primary:hover{background:#005951}
+.primary:disabled{background:#829298}
+#picked{margin:0 10px 6px;display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:6px;max-height:106px;overflow:auto}
+.attachment{display:flex;align-items:center;gap:6px;min-width:0;padding:5px 6px;background:var(--paper);border-radius:7px;font-size:12px}
+.attachment img,.attachment>svg{flex:none;width:38px;height:38px;border-radius:4px;object-fit:contain}
+.attachment>svg{padding:8px;background:#e7f1f1;color:var(--accent)}
+.attachment button{font-size:18px;color:var(--sub);min-height:24px;padding:1px 6px}
+.attachment button:hover{color:#9a352e;background:#fbe8e6}
+#members{color:var(--accent);white-space:nowrap}
+#scheduleDialog{width:min(530px,92vw);padding:18px 20px;max-height:94vh;overflow:auto}
+#scheduleDialog:has(#scheduleList:not([hidden])){width:min(734px,94vw)}
+#scheduleList{margin-top:12px;max-height:62vh;overflow:auto;overscroll-behavior:contain}
+.scheduleRow{display:grid;grid-template-columns:minmax(0,1fr) 204px 154px;align-items:center;gap:14px;width:100%;text-align:left;padding:10px 12px}
+.scheduleHead{position:sticky;top:0;background:var(--paper);border-radius:6px;padding-block:7px;font-size:12px;color:var(--sub);font-weight:550}
+#scheduleList button{border-radius:0;border-bottom:1px solid var(--line)}
+#scheduleList button:last-child{border-bottom:none}
+#scheduleList button:focus-visible{outline-offset:-2px}
+.scheduleRow .subject{overflow-wrap:anywhere;font-weight:550}
+.scheduleRow .timing,.scheduleRow time{font-size:13px;font-variant-numeric:tabular-nums}
+.scheduleRow .timing{color:var(--sub)}
+.scheduleRow time{color:var(--accent);font-weight:550}
+#scheduleList .empty{padding:32px}
+#scheduleEditor{display:grid;gap:11px;margin-top:10px}
+#scheduleEditor label{display:grid;gap:4px;min-width:0;font-size:13px;font-weight:550}
+#scheduleEditor :is(input,select,textarea){width:100%;min-width:0;font:400 14px/1.5 -apple-system,"PingFang SC",sans-serif;border:1px solid #bccbd1;border-radius:7px;padding:6px 9px;color:var(--ink);background:white;min-height:34px}
+#scheduleEditor :is(input,select,textarea):focus{border-color:var(--accent);outline:1px solid var(--accent)}
+#scheduleEditor textarea{height:clamp(76px,14vh,132px);resize:vertical}
+#scheduleEditor .row label{flex:1}
+#scheduleError,#scheduleRemove{color:#ad3029}
+#scheduleError:not(:empty){margin-top:8px}
+#scheduleConfirm{color:white;background:#ad3029}
+#scheduleConfirmText{overflow-wrap:anywhere;margin:16px 0}
+#memberDialog{width:min(610px,92vw);padding:15px 18px}
+#memberStatus{margin:1px 0 9px}
+#memberList{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:18px;list-style:none;overflow:auto;overscroll-behavior:contain;max-height:round(down,min(68vh,608px),32px);margin:0;padding:0}
+#memberList li{min-width:0;height:32px;padding:4px 3px;border-top:1px solid var(--line);gap:7px;font-size:13px}
+#memberList .face{width:22px;height:22px;font-size:11px}
+#memberList .mini{color:var(--accent);flex:none;font-size:11px}
+#memberList button{font-size:15px;color:var(--accent);min-height:24px;padding:0 6px}
+#logTabs{margin:8px 12px 4px;background:#edf1f2;flex:none}
+#logTabs button{flex:1;font-size:13px;padding:4px 8px}
+#journal{min-height:0;flex:1;overflow:auto;padding:0 11px 10px;font-size:13px}
+#entries:empty::after{display:block;content:'暂无待办';padding:24px 0;text-align:center;color:var(--sub);font-size:13px}
+#entries.done:empty::after{content:'暂无已完成的工作'}
+:lang(en) #entries:empty::after{content:'No open tasks'}
+:lang(en) #entries.done:empty::after{content:'No completed tasks'}
+.task{display:flex;align-items:flex-start;gap:6px;padding:7px 2px;border-bottom:1px solid #e5eaeb}
+.task input{accent-color:var(--accent);width:16px;height:16px;flex:none;margin:2px 0 0;cursor:pointer}
+.task textarea,.task p{flex:1;min-width:0;font:inherit;line-height:1.45;white-space:pre-wrap;overflow-wrap:anywhere}
+.task textarea{padding:0 3px;border-radius:4px;background:transparent;overflow:hidden}
+.task textarea:focus{background:white;box-shadow:0 0 0 2px #8bbcb4}
+.task p{color:#52616b;padding:0 3px}
+#logTabs button{padding-inline:4px}
+.task time{position:absolute;top:0;left:3px;font-size:11px;line-height:19px;color:var(--sub);cursor:default;user-select:none}
+.task time:empty{display:none}
+.task :is(textarea,p){text-indent:var(--stamp,0px)}
+.taskBody{position:relative;flex:1;min-width:0}.stale{display:flex;align-items:center;gap:6px;color:var(--warm);font-size:11px;font-weight:550;padding:2px 3px;flex-wrap:wrap}
+.stale button{font-size:12px;color:var(--accent);padding:0;min-height:20px}
+#archiveStart{margin:0 12px 7px;background:var(--mist);color:var(--accent);font-size:13px;font-weight:550}
+#archiveStart:hover{background:#cdeae4}
+#summaryPanel{grid-column:1/3;display:flex;flex-direction:column;min-height:0;padding:18px 20px;gap:14px}
+#summaryText{flex:1;min-height:0;border:1px solid #bdcbd1;border-radius:10px;padding:14px}
+#summaryText:focus{border-color:var(--accent)}
+#summaryError{color:#944121}
+.archiveLink{width:100%;text-align:left;justify-content:flex-start;border-bottom:1px solid var(--line);padding:12px 6px;line-height:1.6;overflow-wrap:anywhere}
+#archiveDialog{max-height:85vh;overflow:hidden;padding:0}
+#archiveDialog>.row{padding:14px 20px;border-bottom:1px solid var(--line)}
+#archiveContents{max-height:calc(85vh - 72px);overflow:auto;padding:0 22px 22px;user-select:text}
+#archiveContents h3{font-size:14px;margin:20px 0 8px;color:var(--accent)}
+#archiveContents p{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.65;min-width:0}
+#archiveDays p{margin-top:7px}
+#archiveDays time{margin-right:8px}
+#archiveBody{padding:12px 14px;background:var(--paper);border-radius:9px}
+#addTask{color:var(--accent);width:100%;justify-content:flex-start;padding:8px 4px;gap:9px;margin-top:5px}
+#addTask::before{content:'+';font-size:19px;width:17px}
+#saved{font-size:12px;color:var(--sub)}
+.empty{display:flex;flex-direction:column;align-items:center;text-align:center;justify-content:center;color:var(--sub);gap:10px;min-height:80%;padding:16px;line-height:1.7}
+.empty svg{width:42px;height:42px;color:#61908c;stroke-width:1.2}
+.empty strong{color:var(--ink);font-size:16px}
+dialog{color:inherit;width:min(720px,85vw);border:1px solid var(--line);border-radius:16px;box-shadow:0 20px 60px #0c182533;padding:22px}
+dialog::backdrop{background:#18293245}
+.tabs{display:flex;padding:3px;background:var(--paper);border-radius:9px}
+.tabs button[aria-pressed=true]{background:white;box-shadow:0 1px 4px #193a4726;color:var(--accent);font-weight:600}
+#preferences .sub{margin:12px 0 0}
+#preferences .editor{border:1px solid #bdcbd1;border-radius:9px;margin:14px 0;height:clamp(170px,40vh,380px);padding:14px}
+#preferences .editor:focus{border-color:var(--accent)}
+#usage{white-space:nowrap;font-variant-numeric:tabular-nums}
+#accounts{margin-bottom:12px}
+#passwords{color:var(--accent);padding:0 5px;min-height:24px}
+#preferences .foot{flex-wrap:wrap}
+#viewDefaults{color:var(--accent);font-size:13px}
+#defaultsDialog{width:min(680px,82vw)}
+#defaultText{height:clamp(170px,48vh,470px);margin:14px 0;border:1px solid var(--line);border-radius:9px;background:var(--paper);padding:14px;user-select:text;-webkit-user-select:text}
+#defaultText:focus{border-color:var(--accent)}
+#copyStatus{color:var(--accent)}
+#err{min-width:100px;font-size:13px}
+#preview{max-width:100%;max-height:68vh;object-fit:contain;display:block;margin:12px auto}
+#alert{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);border-radius:9px;background:#283c48;color:white;padding:12px 18px;max-width:75%;box-shadow:0 3px 12px #14334224}
+#err{color:#944121;flex:1}.highlight{animation:mark 1.7s ease-out}
+@keyframes mark{from{background:#ffecc0}to{background:transparent}}
+@media(max-width:990px){.heading{padding:0 12px}header{gap:10px;padding:0 14px}#stream{padding:14px}#composer{margin:9px}.room{gap:7px;padding-inline:7px}}
+#feishu,#sky,#ruleTab,#memoryTab,#accounts,#clearHistory,#file,#image,#viewDefaults,#history,#language{display:none!important}
+#revise{background:#fff1c9;color:#704200;font-weight:600}
+#practice{color:#006d65;font-weight:650}
+</style>
+<header>
+<div class="brand"><svg viewBox="0 0 28 28"><path d="M4 14a10 10 0 1 1 5 8.66L4 24l1.3-5"/><path d="M9 14l3 3 7-7" stroke-width="2.4"/></svg></div>
+<h1 id="name" class="cut">数字员工工作台</h1>
+<span class="push sub" id="feishu"></span><span id="sky" class="sub"></span>
+<span id="practice">仅限模拟 · 关闭即重置</span>
+<button id="revise">让 Mia 改期</button>
+<button id="schedule" data-icon="calendar">日程预览</button>
+<button id="settings" data-icon="settings">试用记忆</button>
+<button id="language" class="mini"></button>
+</header>
+<main>
+<nav><div class="heading"><h2>会话</h2><span class="push sub" id="total"></span></div><div id="rooms"></div>
+<button id="clearHistory" data-icon="trash" disabled>清空聊天记录</button></nav>
+<section>
+<div class="heading"><h2 id="title" class="cut">消息</h2><span class="push"></span>
+<button id="members" class="mini" data-icon="group" hidden>群成员</button>
+<button id="history" class="mini" data-icon="history" hidden>查看历史</button></div>
+<div id="stream" aria-label="聊天记录" tabindex="0"></div>
+<div id="composer" hidden>
+<div id="target" class="row" hidden><span id="to" class="cut"></span><button id="cancelTarget" class="push">取消引用</button></div>
+<textarea id="compose" maxlength="4000" placeholder="输入消息，⌘ Enter 发送" aria-label="输入消息"></textarea>
+<input id="picker" type="file" multiple hidden>
+<div id="picked" role="list" aria-label="待发送的图片和附件" hidden></div>
+<footer><button id="image" data-icon="image">图片</button><button id="file" data-icon="clip">附件</button>
+<button id="send" class="primary push" data-icon="send">发送</button></footer>
+</div>
+</section>
+<div id="summaryPanel" hidden>
+<div class="row"><h2>工作总结</h2><span class="sub push" id="summaryRange"></span></div>
+<textarea id="summaryText" placeholder="对照右侧已完成的工作，写下总结和经验。" aria-label="工作总结"></textarea>
+<p id="summaryError" role="alert" class="sub"></p>
+<div class="row"><button id="summaryCancel" class="push">取消</button><button id="archiveCommit" class="primary" disabled>总结并归档</button></div>
+</div>
+<aside><div class="heading"><span data-icon="note"></span><h2>工作日志</h2><span class="push" id="saved">自动保存</span></div>
+<div id="logTabs" class="tabs" role="group" aria-label="工作日志">
+<button id="todoTab" aria-pressed="true" aria-controls="entries">ToDo</button>
+<button id="doneTab" aria-pressed="false" aria-controls="entries">已完成</button>
+<button id="archiveTab" aria-pressed="false" aria-controls="entries">已归档</button></div>
+<button id="archiveStart" hidden>总结归档</button>
+<div id="journal"><div id="entries" role="list" aria-label="ToDo"></div>
+<button id="addTask" disabled>添加待办</button></div></aside>
+</main>
+<dialog id="archiveDialog" aria-labelledby="archiveHeading">
+<div class="row"><h2 id="archiveHeading"></h2><button class="push" id="archiveClose">关闭</button></div>
+<div id="archiveContents"><h3>工作总结</h3><p id="archiveBody"></p><div id="archiveDays"></div></div>
+</dialog>
+<dialog id="scheduleDialog" aria-labelledby="scheduleHeading">
+<div class="row"><h2 id="scheduleHeading">日程</h2><button class="primary push" id="scheduleAdd">添加日程</button><button id="scheduleClose">关闭</button></div>
+<div id="scheduleList"></div>
+<div id="scheduleEditor" hidden>
+<label>标题<input id="scheduleTitle" maxlength="120" required></label>
+<label>提示词<textarea id="schedulePrompt" maxlength="4000" placeholder="仅预览，不会执行或发送" required></textarea></label>
+<label>反馈会话<select id="scheduleChat" required></select></label>
+<div class="row">
+<label>重复<select id="scheduleMode"><option value="once">单次</option><option value="daily">每天</option><option value="weekly">每周</option><option value="monthly">每月</option></select></label>
+<label id="scheduleDayLabel" hidden>星期<select id="scheduleDay">
+<option value="0">周一</option><option value="1">周二</option><option value="2">周三</option><option value="3">周四</option><option value="4">周五</option><option value="5">周六</option><option value="6">周日</option>
+</select></label>
+</div>
+<div class="row">
+<label><span id="scheduleStartLabel">执行时间</span><input id="scheduleStart" type="datetime-local" required></label>
+<label id="scheduleEndLabel" hidden>结束时间<input id="scheduleEnd" type="datetime-local"></label>
+</div>
+<div class="sub" id="scheduleZone"></div>
+<div class="row"><button id="scheduleRemove">删除日程</button><button id="scheduleCancel" class="push">取消</button><button id="scheduleSave" class="primary">保存日程</button></div>
+</div>
+<div id="scheduleDelete" hidden><p id="scheduleConfirmText"></p>
+<div class="row"><button id="scheduleBack" class="push">取消</button><button id="scheduleConfirm">确认删除</button></div></div>
+<p id="scheduleError" role="alert" class="sub"></p>
+</dialog>
+<dialog id="memberDialog" aria-labelledby="memberTitle">
+<div class="row"><h2 id="memberTitle" class="cut"></h2><button id="closeMembers" class="push" autofocus>关闭</button></div>
+<p id="memberStatus" role="status" class="sub"></p>
+<ul id="memberList"></ul></dialog>
+<dialog id="clearDialog" aria-labelledby="clearTitle" aria-describedby="clearSummary clearPending clearNote">
+<h2 id="clearTitle">清空所有会话的本地记录？</h2>
+<p id="clearSummary"></p>
+<p id="clearPending" class="warn" hidden></p>
+<p id="clearNote" class="sub">工作台无法恢复清空的消息。飞书原消息、会话列表、工作日志和记忆会保留。</p>
+<div class="row"><button id="clearCancel" autofocus>取消</button><button id="clearConfirm">确认清空</button></div>
+</dialog>
+<dialog id="preferences" aria-label="试用记忆">
+<div class="row">
+<div class="tabs" role="group" aria-label="编辑内容">
+<button id="ruleTab" aria-controls="rules" aria-pressed="true">工作指令</button>
+<button id="memoryTab" aria-controls="memory" aria-pressed="false">知识库</button>
+<button id="evolutionTab" aria-controls="evolution" aria-pressed="false">自进化记忆</button>
+</div><button class="push" id="cancel">关闭</button></div>
+<p class="sub" id="editorHint"></p>
+<textarea id="rules" class="editor" aria-label="工作指令" spellcheck="false"></textarea>
+<textarea id="memory" class="editor" aria-label="知识库" spellcheck="false" placeholder="记录公司背景、项目简称、仓库位置、账号用途等。&#10;&#10;例如，官网项目使用已登录的团队 GitHub 账号。" hidden></textarea>
+<textarea id="evolution" class="editor" aria-label="自进化记忆" spellcheck="false" placeholder="记录值得复用的经验，写明适用场景、遇到的问题、有效做法和验证方法。&#10;&#10;更新已有条目时，保留其他有效经验。" hidden></textarea>
+<div class="row" id="accounts" hidden><span class="mini">账号密码请保存在系统中，知识库里只写账号别名。</span><button id="passwords" class="push">打开「密码」</button></div>
+<div class="row foot">
+<button id="viewDefaults">查看初始工作指令</button>
+<span id="err" role="status"></span><small id="usage"></small>
+<button id="save" class="primary">保存并同步</button></div></dialog>
+<dialog id="defaultsDialog" aria-labelledby="defaultsTitle">
+<div class="row"><h2 id="defaultsTitle">初始工作指令</h2>
+<div class="tabs push" role="group" aria-label="初始指令语言">
+<button id="defaultZh" aria-controls="defaultText">中文</button>
+<button id="defaultEn" aria-controls="defaultText">English</button>
+</div><button id="closeDefaults">关闭</button></div>
+<textarea id="defaultText" aria-label="初始工作指令" readonly spellcheck="false"></textarea>
+<div class="row"><span class="sub" id="copyStatus" role="status"></span>
+<button id="copyDefault" class="primary push">复制</button></div>
+</dialog>
+<dialog id="viewer"><div class="row"><h2 class="cut" id="filename"></h2><button id="close" class="push">关闭</button></div><img id="preview" alt="图片预览"><button id="download" class="primary">另存为</button></dialog>
+<div id="alert" role="alert" hidden></div>
+<script>
+'use strict'
+const $=id=>document.getElementById(id)
+// Keep references to the empty template only. Never translate chat or editor content.
+const translations = window.workerTranslations || {}
+let english = !!window.workerEnglish
+const uiText = key => english && Object.hasOwn(translations, key) ? translations[key] : key
+const templateLabels = []
+for (const el of document.querySelectorAll('body *:not(script)')) {
+ for (const text of el.childNodes) {
+  const key = text.nodeValue
+  if (text.nodeType === Node.TEXT_NODE && Object.hasOwn(translations,key)) {
+   templateLabels.push(() => { text.nodeValue = uiText(key) })
+  }
+ }
+ for (const attr of ['aria-label','placeholder']) {
+  const key = el.getAttribute(attr)
+  if (key) templateLabels.push(() => el.setAttribute(attr,uiText(key)))
+ }
+}
+function translateTemplate(){
+ document.documentElement.lang = english ? 'en' : 'zh-CN'
+ document.title = uiText('数字员工工作台')
+ for (const apply of templateLabels) apply()
+ $('language').textContent = english ? '中文' : 'English'
+}
+translateTemplate()
+$('language').onclick=async()=>{
+ $('language').disabled=true
+ try {
+  english=(await rpc('language',{code:english?'zh':'en'}))==='en'
+  translateTemplate()
+  for (const task of tasks) task.localize()
+  localizeJournal()
+  logStatus()
+  lastRooms=lastMessages=null
+  for (const row of $('stream').children) row.messageKey=null
+  await refresh()
+ }finally{ $('language').disabled=false }
+}
+const paths={
+ trash:'M3 6h18M9 6V3h6v3M5 6l1 15h12l1-15M10 10v7M14 10v7',
+ calendar:'M5 5h14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2ZM7 3v4M17 3v4M3 10h18M8 15h2M14 15h2',
+ settings:'M10 3h4l.6 2.2 2 .95 2-.9 2.1 3.6-1.7 1.5v3.3l1.7 1.5-2.1 3.6-2-.9-2 .95L14 21h-4l-.6-2.2-2-.95-2 .9-2.1-3.6 1.7-1.5v-3.3l-1.7-1.5 2.1-3.6 2 .9 2-.95z M15.2 12a3.2 3.2 0 1 1-6.4 0 3.2 3.2 0 1 1 6.4 0',
+ note:'M5 3h14v18H5zM3 7h4M3 12h4M3 17h4M10 9h5M10 13h4',
+ send:'M3 10 21 3l-7 18-3-8-8-3zM11 13 21 3',
+ clip:'M20 11 11 20A6 6 0 0 1 3 12l10-10a4 4 0 0 1 6 6L9 18a2 2 0 0 1-3-3l9-9',
+ image:'M4 4h16v16H4zM4 16l5-5 4 4 2-2 5 5M16 8a1 1 0 1 1-2 0 1 1 0 1 1 2 0',
+ history:'M3 5v5h5M3 10a9 9 0 1 1 2 8 M12 7v5l3 2',
+ chat:'M4 4h16v13H9l-5 4zM8 9h8M8 13h5',
+ group:'M14 8a4 4 0 1 1-8 0 4 4 0 1 1 8 0M3 19q0-5 7-5t7 5M17 5q5 3 0 6M18 14q4 1 4 5'
+}
+function icon(name){
+ const svg=document.createElementNS('http://www.w3.org/2000/svg','svg')
+ svg.setAttribute('viewBox','0 0 24 24')
+ svg.setAttribute('aria-hidden','true')
+ const p=document.createElementNS(svg.namespaceURI,'path')
+ p.setAttribute('d',paths[name]);svg.append(p);return svg
+}
+document.querySelectorAll('[data-icon]').forEach(e=>e.prepend(icon(e.dataset.icon)))
+function node(tag,cls,text){
+ const e=document.createElement(tag);e.className=cls
+ if(text!=null)e.textContent=text
+ return e
+}
+function button(text,fn,cls=''){
+ const e=node('button',cls,text);e.onclick=fn;return e
+}
+let seq=0, timer, returnNotified=false
+const calls=new Map()
+function rpc(op,args={}){
+ return new Promise((resolve,reject)=>{
+  const id=++seq;calls.set(id,{resolve,reject})
+  window.webkit.messageHandlers.desk.postMessage({...args,op,id})
+ })
+}
+window.receive=packet=>{
+ const c=calls.get(packet.id);if(!c)return
+ calls.delete(packet.id)
+ if(packet.error)c.reject(Error(uiText(packet.error)));else c.resolve(packet.value)
+}
+function toast(text){
+ $('alert').textContent=text;$('alert').hidden=false
+ clearTimeout(timer);timer=setTimeout(()=>$('alert').hidden=true,5500)
+}
+function clock(t){
+ if(!t)return ''
+ const d=new Date(t),today=d.toDateString()===new Date().toDateString()
+ return (today?'':(d.getMonth()+1)+'/'+d.getDate()+' ')+d.toTimeString().slice(0,5)
+}
+const drafts=new Map()
+let chat='',count=50,state,inflight=false,lastRooms,lastMessages
+let clearToken=null,clearing=false,historyRevision=0
+function draft(){
+ if(!drafts.has(chat))drafts.set(chat,{mid:'',pending:'',text:'',files:[]})
+ return drafts.get(chat)
+}
+function change(id){
+ if(id===chat)return
+ chat=id;count=50;lastRooms=lastMessages=null
+ $('stream').replaceChildren();$('composer').hidden=true
+ $('compose').value=draft().text
+ refresh()
+}
+function drawRooms(s){
+ const signature=JSON.stringify([chat,s.rooms])
+ if(signature===lastRooms)return
+ lastRooms=signature
+ const list=$('rooms');list.replaceChildren()
+ const unread=s.rooms.reduce((n,r)=>n+(r.unread||0),0)
+ $('total').textContent=unread?unread+uiText(' 条待处理'):''
+ for(const r of s.rooms){
+  const b=button('',()=>change(r.chat),'room'+(chat===r.chat?' active':''))
+  const avatar=node('div','face')
+  if(r.kind==='group'){avatar.classList.add('group');avatar.append(icon('group'))}
+  else avatar.textContent=Array.from(r.title)[0]
+  const info=node('div','info'),top=node('div','row'),bottom=node('div','row')
+  top.append(node('b','cut',r.title),node('time','push',clock(r.stamp)))
+  bottom.append(node('span','sub cut',r.preview||(r.more?uiText('查看历史消息'):uiText('暂无消息'))))
+  if(r.unread)bottom.append(node('span','badge push',r.unread))
+  info.append(top,bottom);b.append(avatar,info);list.append(b)
+ }
+ if(!s.rooms.length)list.append(node('p','empty',uiText('暂无会话')))
+}
+function choose(m,direct=false){
+ const d=draft()
+ if(d.sending)return
+ const mid=direct?'':m?.mid||'',pending=direct?m.mid:''
+ if(d.mid!==mid||d.pending!==pending)resetKeys(d)
+ d.mid=mid;d.pending=pending;d.selected=true
+ composer();$('compose').focus()
+}
+$('cancelTarget').onclick=()=>{
+ const d=draft()
+ const request=state.messages.find(m=>m.mid===d.mid&&m.mid.startsWith('om_')&&m.canreply&&m.notice&&!m.handled)
+ // Removing a quote keeps the pending request linked until explicitly unlinked.
+ choose(request,!!request)
+}
+function author(m){return m.kind==='schedule'&&m.mid.startsWith('sched-')?uiText('日程'):m.author}
+function updateSend(d){
+ $('send').disabled=!!d.sending||d.invalid||(!d.files.length&&!d.text.trim())
+}
+function composer(){
+ const d=draft(),source=d.mid||d.pending
+ const room=state?.chat===chat&&state.rooms.find(r=>r.chat===chat)
+ $('composer').hidden=!room
+ if(!room)return
+ const m=state.messages.find(i=>i.mid===source&&i.canreply&&(!d.pending||!i.handled))
+ // A recalled or paged-out target must never silently become a new chat message.
+ d.invalid=!!source&&!m
+ $('target').hidden=!source
+ const quoted=d.mid.startsWith('om_')
+ const label=quoted?uiText('引用回复 '):d.pending?uiText('直发并处理 '):uiText('回复 ')
+ $('to').textContent=m?label+author(m)+' · '+m.text:uiText('原消息不可用，请重新选择或取消关联。')
+ $('cancelTarget').textContent=quoted?uiText('取消引用'):uiText('取消关联')
+ $('cancelTarget').disabled=!!d.sending
+ updateSend(d)
+ $('send').lastChild.textContent=d.sending?uiText('发送中 ')+d.progress:d.files.length?uiText('发送 (')+d.files.length+')':uiText('发送')
+ for(const key of ['image','file','compose'])$(key).disabled=!!d.sending
+ const picked=$('picked')
+ picked.hidden=!d.files.length
+ picked.replaceChildren()
+ for(const item of d.files){
+  const chip=node('div','attachment'),name=item.filename
+  chip.setAttribute('role','listitem')
+  chip.title=name
+  if(item.preview){
+   const img=node('img','');img.loading='lazy';img.src=item.preview;img.alt='';chip.append(img)
+  }else chip.append(icon('clip'))
+  const remove=button('×',()=>{
+   if(d.sending)return
+   discard(d,item)
+   composer()
+  },'push')
+  remove.setAttribute('aria-label',uiText('移除 ')+name)
+  remove.disabled=!!d.sending
+  chip.append(node('span','cut',name),remove)
+  picked.append(chip)
+ }
+}
+async function copyText(text){
+ await rpc('copy',{text})
+ toast(uiText('已复制'))
+ clearTimeout(timer);timer=setTimeout(()=>$('alert').hidden=true,1300)
+}
+// Scope the shortcut to chat text. Editable fields retain native shortcuts.
+$('stream').addEventListener('keydown',e=>{
+ if(!e.metaKey||e.altKey||e.shiftKey||e.key.toLowerCase()!=='c')return
+ const selection=window.getSelection()
+ if(selection.isCollapsed||!$('stream').contains(selection.anchorNode))return
+ e.preventDefault()
+ copyText(selection.toString())
+})
+function showPostFiles(bubble,m){
+ const previous=bubble.querySelector('.postFiles')
+ const key=JSON.stringify([english,m.needsPost,m.attachments])
+ if(previous?.filesKey===key)return
+ previous?.remove()
+ if(m.needsPost){
+  const retry=button(uiText('加载原消息附件'),async()=>{
+   retry.disabled=true
+   try{await rpc('load_post',{chat,mid:m.mid});await refresh()}
+   catch(e){toast(e.message)}
+   finally{retry.disabled=false}
+  },'postFiles')
+  retry.filesKey=key;bubble.append(retry)
+  return
+ }
+ if(!m.attachments?.length)return
+ const files=node('details','postFiles'),list=node('div','fileList')
+ files.filesKey=key
+ files.open=previous?.open??m.attachments.length<=3
+ files.append(node('summary','',uiText('图片与附件')+' ('+m.attachments.length+')'),list)
+ let images=0
+ for(const part of m.attachments){
+  const image=part.kind==='image'
+  const b=button('',async()=>{
+   b.disabled=true
+   try{await openMedia(m,part)}finally{b.disabled=false}
+  })
+  const label=image?uiText('查看图片')+' '+(++images):part.name
+  b.title=label
+  b.append(icon(image?'image':'clip'),node('span','cut',label))
+  list.append(b)
+ }
+ bubble.append(files)
+}
+function drawMessages(s){
+ const r=s.rooms.find(i=>i.chat===chat)
+ $('title').textContent=r?r.title:uiText('消息')
+ $('members').hidden=r?.kind!=='group'
+ $('compose').placeholder=r?.kind==='group'?uiText('输入消息，用 @成员全名 提醒对方，⌘ Enter 发送'):uiText('输入消息，⌘ Enter 发送')
+ $('history').hidden=!r||(!r.more&&!s.more)
+ $('history').lastChild.textContent=s.more||count>50?uiText('更早消息'):uiText('查看历史')
+ const signature=JSON.stringify([s.chat,r?.more,r?.unread,s.messages])
+ if(signature===lastMessages)return
+ const stream=$('stream'),bottom=!lastMessages||stream.scrollHeight-stream.scrollTop-stream.clientHeight<55
+ lastMessages=signature
+ // Keep text nodes mounted across polls, including late author and delivery updates.
+ const visible=new Set(s.messages.map(m=>'msg-'+m.mid))
+ for(const row of [...stream.children])if(!visible.has(row.id))row.remove()
+ let cursor=stream.firstElementChild
+ if(!s.messages.length){
+  const e=node('div','empty');e.append(icon('chat'),node('strong','',r?uiText('暂无消息'):uiText('等待飞书消息')),
+   node('span','',r?.more?uiText('点击「查看历史」读取飞书记录。'):uiText('新消息会显示在这里。')))
+  stream.append(e)
+ }
+ for(const m of s.messages){
+  const id='msg-'+m.mid
+  const item=$(id)||node('article','msg'+(m.own?' mine':''))
+  item.id=id
+  if(item!==cursor)stream.insertBefore(item,cursor)
+  cursor=item.nextElementSibling
+  const key=JSON.stringify([english,m])
+  if(item.messageKey===key)continue
+  item.messageKey=key
+  const meta=node('div','row meta')
+  meta.append(node('strong','cut',author(m)),node('time','',clock(m.stamp)))
+  if(m.notice&&!m.handled)meta.append(node('span','pending',m.notice==='uncertain'?uiText('待处理 · 提醒未确认'):uiText('待处理')))
+  const oldText=item.querySelector('.messageText')
+  const bubble=node('div','bubble')
+  if(m.parent)bubble.append(button('↳ '+(m.quoted||uiText('查看引用原文')),()=>jump(m.parent),'quote cut'))
+  if(['image','file'].includes(m.kind)){
+   const b=button(m.kind==='image'?uiText('查看图片'):m.text,()=>openMedia(m))
+   b.prepend(icon(m.kind==='image'?'image':'clip'));bubble.append(b)
+  }else if(m.kind==='recalled'){
+   bubble.append(node('span','sub',uiText('消息已撤回')))
+  }else{
+   bubble.append(node('span','messageText',m.text))
+   if(m.text)meta.append(button(uiText('复制'),()=>copyText(m.text),'copy'))
+  }
+  if(m.kind!=='recalled'&&oldText&&oldText.textContent===m.text&&bubble.querySelector('.messageText')){
+   const current=item.querySelector('.bubble')
+   item.querySelector('.meta').replaceWith(meta)
+   item.querySelector('.commands')?.remove()
+   const quote=bubble.querySelector('.quote')
+   current.querySelector('.quote')?.remove()
+   if(quote)current.prepend(quote)
+  }else item.replaceChildren(meta,bubble)
+  if(m.kind==='post')showPostFiles(item.querySelector('.bubble'),m)
+  if(m.canreply){
+   const actions=node('div','row commands')
+   const schedule=m.mid.startsWith('sched-')
+   if(!schedule&&m.notice&&!m.handled)actions.append(button(uiText('直接回复'),()=>choose(m,true)))
+   actions.append(button(schedule?uiText('回复'):uiText('引用回复'),()=>choose(m)))
+   item.append(actions)
+  }
+ }
+ if(s.more&&r?.unread>s.messages.filter(m=>m.notice&&!m.handled).length&&count<5000){
+  count+=50
+ }
+ const d=draft()
+ // Only associate a single visible request. Freeze it while composing or retrying.
+ if(!d.selected&&!d.sending&&!d.text&&!d.files.length){
+  const single=r?.unread===1&&s.messages.find(m=>m.notice&&!m.handled&&m.canreply&&m.mid.startsWith('om_'))
+  d.pending=single?.mid||''
+ }
+ composer()
+ if(bottom&&(window.getSelection().isCollapsed||!stream.contains(window.getSelection().anchorNode)))stream.scrollTop=stream.scrollHeight
+}
+function status(el,ok,text){
+ el.classList.toggle('warn',!ok);el.replaceChildren(node('i','dot'),text)
+}
+async function refresh(){
+ if(inflight||clearing)return
+ inflight=true
+ const revision=historyRevision
+ try{
+  const s=await rpc('state',{chat,count})
+  if(s.chat!==chat||revision!==historyRevision)return
+  if(!chat&&s.rooms.length){change(s.rooms[0].chat);return}
+  state=s;$('name').textContent=s.name
+  const online=s.status.feishu==='listening'
+  status($('feishu'),online,online?uiText('飞书已连接'):uiText('飞书连接中'))
+  const k=s.status.skydive
+  const labels={ready:uiText('已就绪'),busy:uiText('工作中'),draft:uiText('有未发送草稿'),closed:uiText('未打开'),accessibility:uiText('缺少辅助功能权限'),window:uiText('请展开输入框'),focus:uiText('请检查输入框')}
+  status($('sky'),s.synced&&['ready','busy'].includes(k),!s.synced?uiText('请同步工作指令'):'Skydive '+(labels[k]||uiText('待检查')))
+  if(s.status.initializing)status($('sky'),false,uiText('正在同步初始指令…'))
+  else if(s.status.initial_notice==='conflict')status($('sky'),false,uiText('已保留原指令，请核对后同步'))
+  else if(s.status.initial_notice==='failed')status($('sky'),false,uiText('初始化未完成，请手动同步'))
+  else if(!s.synced&&k==='accessibility')status($('sky'),false,labels[k])
+  if(s.status.initial_notice==='return'&&!returnNotified){
+   returnNotified=true
+   toast(uiText('已同步，请返回 ChatGPT'))
+  }
+  if(s.status.rules_draft&&k==='ready')status($('sky'),false,uiText('工作指令草稿待同步'))
+  drawRooms(s);drawMessages(s)
+  $('clearHistory').disabled=!s.rooms.some(r=>r.stamp!=null)
+ }catch(e){toast(e.message)}
+ finally{inflight=false}
+}
+$('clearHistory').onclick=async()=>{
+ if([...drafts.values()].some(d=>d.sending))return toast(uiText('请等待消息发送完成。'))
+ if($('history').disabled)return toast(uiText('请等待历史消息加载完成。'))
+ $('clearHistory').disabled=true
+ const preview=await rpc('preview_clear')
+ if(!preview.count)return toast(uiText('暂无本地聊天记录'))
+ clearToken=preview.token
+ $('clearSummary').textContent=uiText('将删除 ')+preview.count+uiText(' 条本地消息。此操作无法撤销，确认期间收到的新消息会保留。')
+ $('clearPending').hidden=!preview.pending
+ $('clearPending').textContent=preview.pending?uiText('包含 ')+preview.pending+uiText(' 条待处理消息，清空后将不再提醒。已开始的工作不会停止。'):''
+ $('clearDialog').showModal()
+}
+$('clearCancel').onclick=()=>$('clearDialog').close()
+$('clearDialog').oncancel=e=>{if(clearing)e.preventDefault()}
+$('clearDialog').onclose=()=>{clearToken=null}
+$('clearConfirm').onclick=async()=>{
+ if(clearing||!clearToken)return
+ clearing=true
+ historyRevision++
+ $('clearCancel').disabled=$('clearConfirm').disabled=true
+ try{
+  const deleted=await rpc('clear_history',{token:clearToken})
+  for(const d of drafts.values()){d.mid=d.pending='';d.selected=false;resetKeys(d)}
+  $('picked').replaceChildren()
+  count=50;lastRooms=lastMessages=null
+  $('stream').replaceChildren();$('composer').hidden=true
+  $('preview').removeAttribute('src');$('download').onclick=null;$('filename').textContent=''
+  toast(uiText('已清空 ')+deleted+uiText(' 条本地聊天记录'))
+ }catch(e){toast(e.message)}
+ finally{
+  clearing=false
+  $('clearCancel').disabled=$('clearConfirm').disabled=false
+  $('clearDialog').close()
+  await refresh()
+ }
+}
+async function history(parent=''){
+ const id=chat,stream=$('stream'),height=stream.scrollHeight,top=stream.scrollTop
+ $('history').disabled=true
+ try{
+  const depth=parent||!state.more?await rpc('history',{chat,parent}):0
+  if(id!==chat)return
+  count=Math.max(count+50,depth||0);await refresh()
+  if(id===chat)stream.scrollTop=top+stream.scrollHeight-height
+ }catch(e){toast(e.message)}
+ finally{$('history').disabled=false}
+}
+let memberRequest=0
+$('closeMembers').onclick=()=>$('memberDialog').close()
+$('memberDialog').onclose=()=>{
+ memberRequest++
+ $('memberList').replaceChildren()
+}
+let schedules=[],editingSchedule=null,scheduleBusy=false
+const scheduleDialog=$('scheduleDialog')
+function scheduleView(view){
+ const list=view==='scheduleList'
+ for(const id of ['scheduleList','scheduleEditor','scheduleDelete'])$(id).hidden=id!==view
+ $('scheduleAdd').hidden=$('scheduleClose').hidden=!list
+ $('scheduleHeading').textContent=list?uiText('日程'):view==='scheduleDelete'?uiText('删除日程'):
+    editingSchedule?uiText('编辑日程'):uiText('添加日程')
+ $('scheduleError').textContent=''
+ scheduleDialog.scrollTop=0
+}
+function scheduleTiming(item){
+ const [date,time]=item.start.split('T')
+ switch(item.cadence){
+  case 'once':return uiText('单次')+' · '+date+' '+time
+  case 'daily':return uiText('每天')+' '+time
+  case 'weekly':{
+   const day=$('scheduleDay').options[item.weekday].textContent
+   return (english?'Every '+day:'每'+day)+' '+time
+  }
+  case 'monthly':{
+   const day=Number(date.slice(-2))
+   return (english?'Monthly on day '+day:'每月 '+day+' 日')+' '+time
+  }
+ }
+}
+function scheduleRow(item){
+ const row=button('',()=>editSchedule(item),'scheduleRow')
+ row.dataset.sid=item.sid
+ const next=item.next_at?node('time','',item.next_at.replace('T',' ')):node('span','sub',uiText('已结束'))
+ if(item.next_at)next.dateTime=item.next_at
+ row.append(node('span','subject',item.title),node('span','timing',scheduleTiming(item)),next)
+ return row
+}
+function drawScheduleList(){
+ const list=$('scheduleList')
+ const focus=document.activeElement?.dataset.sid
+ const head=node('div','scheduleRow scheduleHead')
+ head.append(node('span','',uiText('标题')),node('span','',uiText('执行时间')),node('span','',uiText('下次执行时间')))
+ list.replaceChildren(head,...schedules.map(scheduleRow))
+ if(!schedules.length)list.replaceChildren(node('p','empty',uiText('暂无日程')))
+ if(focus)Array.from(list.querySelectorAll('button')).find(b=>b.dataset.sid===focus)?.focus({preventScroll:true})
+}
+// Check the stored cursor while the list is open, including when a run falls due.
+let checkingSchedules=false
+setInterval(async()=>{
+ if(!scheduleDialog.open||$('scheduleList').hidden||scheduleBusy||checkingSchedules)return
+ checkingSchedules=true
+ const previous=schedules
+ try{
+  const current=await rpc('schedule_list')
+  if(!scheduleDialog.open||$('scheduleList').hidden||scheduleBusy||schedules!==previous)return
+  if(current.length!==previous.length||current.some((r,i)=>r.next_at!==previous[i]?.next_at||
+     r.version!==previous[i]?.version||r.sid!==previous[i]?.sid)){
+   schedules=current;drawScheduleList()
+  }
+ }catch(e){if(scheduleDialog.open&&!$('scheduleList').hidden)$('scheduleError').textContent=e.message}
+ finally{checkingSchedules=false}
+},5000)
+function showSchedules(){
+ scheduleView('scheduleList')
+ drawScheduleList()
+ $('scheduleList').scrollTop=0
+ $('scheduleAdd').disabled=!state?.rooms.length
+ if(!state?.rooms.length)$('scheduleError').textContent=uiText('收到消息后才能选择反馈会话。')
+}
+$('schedule').onclick=async()=>{
+ $('schedule').disabled=true
+ try{
+  schedules=await rpc('schedule_list')
+  showSchedules()
+  scheduleDialog.showModal()
+ }catch(e){toast(e.message)}
+ finally{$('schedule').disabled=false}
+}
+$('scheduleAdd').onclick=()=>editSchedule(null)
+$('scheduleClose').onclick=()=>scheduleDialog.close()
+scheduleDialog.oncancel=e=>{if(scheduleBusy)e.preventDefault()}
+scheduleDialog.onclose=()=>{
+ schedules=[];editingSchedule=null
+ $('scheduleList').replaceChildren();$('scheduleChat').replaceChildren()
+ $('schedulePrompt').value=$('scheduleTitle').value=$('scheduleConfirmText').textContent=''
+}
+function updateCadence(){
+ const mode=$('scheduleMode').value,once=mode==='once'
+ $('scheduleDayLabel').hidden=mode!=='weekly'
+ $('scheduleEndLabel').hidden=once
+ const local=editingSchedule?.chat===null
+ $('scheduleEnd').required=!once&&!local
+ $('scheduleStartLabel').textContent=once?uiText('执行时间'):uiText('开始时间')
+ const zone=Intl.DateTimeFormat().resolvedOptions().timeZone
+ $('scheduleZone').textContent=zone+' · '+(once?uiText('按本机时间执行'):local?uiText('结束时间留空则长期重复'):uiText('按开始时刻重复，含结束时间'))
+}
+$('scheduleMode').onchange=updateCadence
+function editSchedule(item){
+ editingSchedule=item
+ scheduleView('scheduleEditor')
+ $('scheduleTitle').value=item?.title||''
+ $('schedulePrompt').value=item?.prompt||''
+ const rooms=state?.rooms||[]
+ const local=item?.chat===null
+ $('scheduleChat').disabled=local
+ if(local)$('scheduleChat').replaceChildren(new Option(uiText('仅在工作台归档，不发送复盘结果'),'local'))
+ else $('scheduleChat').replaceChildren(...rooms.map(r=>{
+  const suffix=rooms.some(other=>other!==r&&other.title===r.title)?' · '+r.chat.slice(-6):''
+  return new Option((r.kind==='group'?uiText('群聊'):uiText('私聊'))+' · '+r.title+suffix,r.chat)
+ }))
+ $('scheduleChat').value=local?'local':item?.chat||chat
+ $('scheduleMode').value=item?.cadence||'once'
+ $('scheduleDay').value=item?.weekday??0
+ $('scheduleStart').value=item?.start||''
+ $('scheduleEnd').value=item?.end||''
+ $('scheduleRemove').hidden=!item
+ updateCadence()
+ if(item&&!item.next_at)$('scheduleZone').textContent+=' · '+uiText('已结束')
+ $('scheduleTitle').focus()
+}
+$('scheduleCancel').onclick=showSchedules
+$('scheduleRemove').onclick=()=>{
+ scheduleView('scheduleDelete')
+ $('scheduleConfirmText').textContent=uiText('确认删除此日程？已提交的任务会继续执行。')+' '+editingSchedule.title
+ $('scheduleBack').focus()
+}
+$('scheduleBack').onclick=()=>scheduleView('scheduleEditor')
+async function commitSchedule(remove){
+ if(scheduleBusy)return
+ const data=editingSchedule?{sid:editingSchedule.sid,version:editingSchedule.version}:{}
+ if(!remove){
+  for(const el of $('scheduleEditor').querySelectorAll('[required]'))if(!el.reportValidity())return
+  Object.assign(data,{title:$('scheduleTitle').value,prompt:$('schedulePrompt').value,
+   chat:$('scheduleChat').value,cadence:$('scheduleMode').value,weekday:Number($('scheduleDay').value),
+   start:$('scheduleStart').value,end:$('scheduleEnd').value})
+ }
+ scheduleBusy=true
+ const controls=scheduleDialog.querySelectorAll('button,input,textarea,select')
+ for(const el of controls)el.disabled=true
+ try{
+  await rpc(remove?'schedule_delete':'schedule_save',data)
+  schedules=await rpc('schedule_list')
+  showSchedules()
+ }catch(e){$('scheduleError').textContent=e.message}
+ finally{
+  scheduleBusy=false
+  for(const el of controls)el.disabled=false
+  $('scheduleChat').disabled=editingSchedule?.chat===null
+  $('scheduleAdd').disabled=!state?.rooms.length
+ }
+}
+$('scheduleSave').onclick=()=>commitSchedule(false)
+$('scheduleConfirm').onclick=()=>commitSchedule(true)
+function insertMention(room,name){
+ const field=$('compose')
+ if(room!==chat||$('composer').hidden||draft().sending)return
+ const start=field.selectionStart,end=field.selectionEnd
+ const before=field.value.slice(0,start)
+ const from=/[@＠]$/.test(before)?start-1:start
+ const prefix=from&&!/\s/.test(field.value[from-1])?' ':''
+ const token=prefix+'@'+name+' '
+ if(field.value.length-(end-from)+token.length>field.maxLength){
+  $('memberStatus').textContent=uiText('请输入 1 至 4000 个字符')
+  return
+ }
+ $('memberDialog').close()
+ field.setRangeText(token,from,end,'end')
+ field.dispatchEvent(new Event('input'))
+ field.focus()
+}
+$('members').onclick=async()=>{
+ const room=state?.rooms.find(r=>r.chat===chat)
+ if(room?.kind!=='group')return
+ const id=++memberRequest, list=$('memberList'), info=$('memberStatus')
+ list.replaceChildren()
+ $('memberTitle').textContent=room.title
+ info.textContent=uiText('正在获取群成员…')
+ $('memberDialog').showModal()
+ try{
+  const result=await rpc('members',{chat})
+  if(id!==memberRequest||room.chat!==chat||!$('memberDialog').open)return
+  const label=result.local?uiText('仅显示本地发言者，请检查连接和 im:chat.members:read 权限')
+   :result.partial?uiText('飞书仅返回部分成员'):uiText('群成员')
+  info.textContent=label+' · '+result.items.length
+  for(const m of result.items){
+   const li=node('li','row')
+   const name=node('span','cut',m.name)
+   name.title=m.name
+   const face=node('span',m.bot?'face group':'face',Array.from(m.name)[0])
+   face.setAttribute('aria-hidden','true')
+   li.append(face,name)
+   if(m.bot)li.append(node('span','mini push',uiText('机器人')))
+   if(!result.partial&&!result.local&&!$('composer').hidden&&!draft().sending){
+    const at=button('@',()=>insertMention(room.chat,m.name),m.bot?'':'push')
+    at.title=uiText('提及 ')+m.name
+    at.setAttribute('aria-label',at.title)
+    li.append(at)
+   }
+   list.append(li)
+  }
+  list.scrollTop=0
+ }catch(e){if(id===memberRequest)info.textContent=e.message}
+}
+$('history').onclick=()=>history()
+$('stream').addEventListener('wheel',e=>{
+ if(e.deltaY<0&&$('stream').scrollTop<=0&&!$('history').hidden&&!$('history').disabled&&state?.messages.length){
+  history()
+ }
+})
+async function jump(mid){
+ const id='msg-'+mid
+ if(!$(id)){count=Math.max(count,500);await history(mid)}
+ if(!$(id))return toast(uiText('暂时无法查看这条引用。'))
+ $(id).scrollIntoView({block:'center'});$(id).classList.add('highlight')
+ setTimeout(()=>$(id)?.classList.remove('highlight'),1800)
+}
+// Work-log rows save independently. Completed text only loads on its own tab.
+let showingDone=false,showingArchive=false,logBusy=false,writing=false,archiveBusy=false
+const entries=$('entries'),tasks=new Set()
+function fitTask(field){
+ field.style.height='auto'
+ field.style.height=field.scrollHeight+'px'
+}
+new ResizeObserver(()=>{
+ for(const field of entries.querySelectorAll('textarea'))fitTask(field)
+}).observe($('journal'))
+function localizeJournal(){
+ entries.setAttribute('aria-label',showingArchive?uiText('已归档'):showingDone?uiText('已完成'):'ToDo')
+ if(showingArchive)for(const el of entries.children)el.localize()
+ if(writing)summaryRange()
+}
+async function openTaskOrigin(task){
+ try{
+  const target=await rpc('journal_origin',{task})
+  if(target.count>5000)throw Error(uiText('找不到原消息，请核对发起人和会话。'))
+  change(target.chat)
+  count=Math.max(count,target.count)
+  for(let i=0;i<8&&chat===target.chat;i++){
+   await refresh()
+   if($('msg-'+target.mid))return jump(target.mid)
+   await new Promise(done=>setTimeout(done,100))
+  }
+  toast(uiText('找不到原消息，请核对发起人和会话。'))
+ }catch(e){toast(e.message)}
+}
+function staleTask(t){
+ const since=t.updated||t.observed
+ return !t.done&&!!since&&Date.now()-since>72*60*60*1000
+}
+function markStale(t){
+ t.flag.hidden=!staleTask(t)
+ if(!t.flag.hidden){
+  t.flag.replaceChildren(node('span','',uiText('超过 3 天未更新')))
+  if(t.source)t.flag.append(button(uiText('查看原消息'),()=>openTaskOrigin(t.id)))
+ }
+}
+setInterval(()=>{for(const t of tasks)if(t.flag.hidden===staleTask(t))markStale(t)},30000)
+function fitStamp(t){
+ const indent=t.stamp.textContent?Math.ceil(t.stamp.getBoundingClientRect().width)+7:0
+ t.field.style.setProperty('--stamp',indent+'px')
+ if(t.field.tagName==='TEXTAREA')fitTask(t.field)
+}
+function updateStamp(t){
+ markStale(t)
+ const el=t.stamp
+ if(!t.updated){
+  el.textContent=t.version?uiText('时间未知'):''
+  el.title=el.textContent
+  fitStamp(t)
+  return
+ }
+ const d=new Date(t.updated),pad=n=>String(n).padStart(2,'0')
+ const date=pad(d.getMonth()+1)+'/'+pad(d.getDate()),time=d.toTimeString().slice(0,8)
+ el.textContent=date+' '+time.slice(0,5)
+ el.title=uiText('最后更新')+' '+d.getFullYear()+'/'+date+' '+time
+ el.dateTime=d.toISOString()
+ el.setAttribute('aria-label',el.title)
+ fitStamp(t)
+}
+function logStatus(){
+ const rows=[...tasks]
+ $('saved').hidden=showingArchive||writing
+ $('archiveStart').disabled=!rows.length||rows.some(t=>t.pending||t.error)
+ $('saved').textContent=rows.some(t=>t.error)?uiText('未保存'):
+  rows.some(t=>t.pending||t.timer)?uiText('保存中…'):uiText('已自动保存')
+}
+function saveTask(t){
+ clearTimeout(t.timer);t.timer=null
+ if(t.pending)return t.pending
+ if(!t.error&&t.body===t.field.value&&t.done===t.box.checked)return
+ t.error=false
+ t.pending=(async()=>{
+  while(t.field.value.trim()&&(t.body!==t.field.value||t.done!==t.box.checked)){
+   const body=t.field.value,done=t.box.checked
+   const result=await rpc('journal_save',{task:t.id,version:t.version,body,done,source:t.source||null,originChat:t.originChat||null})
+   t.version=result.version;t.updated=result.updated
+   updateStamp(t)
+   t.body=body;t.done=done
+  }
+ })().catch(e=>{
+  t.error=true;t.box.checked=t.done
+  toast(e.message)
+ }).finally(()=>{t.pending=null;logStatus()})
+ logStatus()
+ return t.pending
+}
+function removeTask(t){
+ tasks.delete(t);t.row.remove();logStatus()
+}
+function taskRow(data){
+ const row=node('div','task'),box=node('input','')
+ row.setAttribute('role','listitem')
+ box.type='checkbox';box.checked=showingDone
+ const field=node(showingDone?'p':'textarea','')
+ const t={...data,row,box,field,stamp:node('time',''),flag:node('div','stale'),done:showingDone}
+ tasks.add(t)
+ function label(){
+  box.setAttribute('aria-label',(t.done?uiText('移回 ToDo '):uiText('标记完成 '))+field.value.trim().slice(0,46))
+  box.disabled=writing||!field.value.trim()
+ }
+ field.value=data.body
+ if(showingDone)field.textContent=data.body
+ else{
+  field.rows=1;field.spellcheck=false
+  field.oninput=()=>{
+   fitTask(field);label()
+   clearTimeout(t.timer)
+   t.timer=setTimeout(()=>saveTask(t),320)
+   logStatus()
+  }
+  field.onblur=async()=>{
+   await saveTask(t)
+   if(!field.value.trim()&&!t.error){
+    if(!t.version)removeTask(t)
+    else{field.value=t.body;fitTask(field);label()}
+   }
+  }
+ }
+ t.localize=()=>{
+  label();updateStamp(t)
+  if(!t.done){
+   field.placeholder=uiText('发起人、会话、任务和进度')
+   field.setAttribute('aria-label',uiText('待办内容'))
+  }
+ }
+ box.onchange=async()=>{
+  box.disabled=true
+  if(!showingDone)field.readOnly=true
+  await saveTask(t)
+  if(t.done!==showingDone)removeTask(t)
+  else{box.disabled=false;field.readOnly=false}
+ }
+ const content=node('div','taskBody')
+ content.append(field,t.stamp,t.flag)
+ row.append(box,content);entries.append(row)
+ t.localize()
+ return field
+}
+function localDay(value){
+ if(!value)return uiText('时间未知')
+ const d=new Date(value+'T12:00')
+ return english?d.toLocaleDateString('en-US',{year:'numeric',month:'short',day:'numeric'}):
+   d.getFullYear()+'年'+(d.getMonth()+1)+'月'+d.getDate()+'日'
+}
+function rangeTitle(first,last){
+ const span=localDay(first)+(last&&last!==first?(english?' – ':'至')+localDay(last):'')
+ return english?'Work archive · '+span:span+'工作归档'
+}
+function archiveRow(data){
+ const row=node('div','')
+ row.setAttribute('role','listitem')
+ const link=button('',()=>openArchive(data),'archiveLink')
+ row.localize=()=>{link.textContent=rangeTitle(data.first,data.last)}
+ row.localize()
+ row.append(link);entries.append(row)
+}
+async function openArchive(data){
+ try{
+  const detail=await rpc('archive_detail',{archive:data.id})
+  $('archiveHeading').textContent=rangeTitle(data.first,data.last)
+  $('archiveBody').textContent=detail.summary
+  const days=$('archiveDays');days.replaceChildren()
+  let prev
+  for(const item of detail.items){
+   const day=item.stamp?.slice(0,10)||''
+   if(day!==prev)days.append(node('h3','',localDay(day)))
+   prev=day
+   const row=node('p','')
+   row.append(node('time','',item.stamp?.slice(11,16)||'—'),item.body)
+   days.append(row)
+  }
+  $('archiveDialog').showModal()
+  $('archiveContents').scrollTop=0
+ }catch(e){toast(e.message)}
+}
+$('archiveClose').onclick=()=>$('archiveDialog').close()
+$('archiveDialog').onclose=()=>{
+ $('archiveBody').textContent='';$('archiveDays').replaceChildren()
+}
+function displayJournal(done,archived,items){
+ showingDone=done;showingArchive=archived
+ $('todoTab').setAttribute('aria-pressed',String(!done&&!archived))
+ $('doneTab').setAttribute('aria-pressed',String(done))
+ $('archiveTab').setAttribute('aria-pressed',String(archived))
+ $('addTask').hidden=done||archived;$('addTask').disabled=false
+ $('archiveStart').hidden=!done||writing
+ entries.classList.toggle('done',done)
+ tasks.clear();entries.replaceChildren()
+ for(const data of items)archived?archiveRow(data):taskRow(data)
+ if(archived&&!items.length){
+  const empty=node('p','empty')
+  empty.localize=()=>{empty.textContent=uiText('暂无工作归档')}
+  entries.append(empty)
+ }
+ localizeJournal()
+ $('journal').scrollTop=0
+ logStatus()
+}
+async function showJournal(done,archived=false){
+ if(logBusy||writing)return
+ logBusy=true
+ $('journal').inert=true
+ try{
+  await Promise.all([...tasks].map(saveTask))
+  if([...tasks].some(t=>t.error))return
+  const items=await (archived?rpc('archive_list'):rpc('journal_list',{done}))
+  displayJournal(done,archived,items)
+ }catch(e){toast(e.message)}
+ finally{logBusy=false;$('journal').inert=false}
+}
+$('todoTab').onclick=()=>showJournal(false)
+$('doneTab').onclick=()=>showJournal(true)
+$('archiveTab').onclick=()=>showJournal(false,true)
+function summaryRange(){
+ $('summaryRange').textContent=tasks.size+(english?' completed tasks':' 条已完成工作')
+}
+function summaryControls(){
+ $('archiveCommit').disabled=archiveBusy||!tasks.size||!$('summaryText').value.trim()
+ $('summaryCancel').disabled=archiveBusy
+ $('summaryText').readOnly=archiveBusy
+}
+function writeSummary(active){
+ writing=active
+ for(const el of document.querySelectorAll('main>nav,main>section'))el.hidden=active
+ $('summaryPanel').hidden=!active
+ $('archiveStart').hidden=active||!showingDone
+ for(const el of $('logTabs').children)el.disabled=active
+ for(const t of tasks)t.box.disabled=active
+ $('summaryError').textContent=''
+ if(active){summaryRange();summaryControls();$('summaryText').focus()}
+ logStatus()
+}
+$('archiveStart').onclick=()=>{
+ if(!logBusy&&showingDone&&tasks.size)writeSummary(true)
+}
+$('summaryCancel').onclick=()=>writeSummary(false)
+$('summaryText').oninput=summaryControls
+$('archiveCommit').onclick=async()=>{
+ if(!writing||archiveBusy||!tasks.size||!$('summaryText').value.trim())return
+ archiveBusy=true;summaryControls()
+ const versions=Object.fromEntries([...tasks].map(t=>[t.id,t.version]))
+ try{
+  await rpc('journal_archive',{versions,summary:$('summaryText').value})
+  $('summaryText').value=''
+  writeSummary(false)
+  displayJournal(true,false,[])
+  await showJournal(false,true)
+ }catch(e){
+  $('summaryError').textContent=e.message
+  try{displayJournal(true,false,await rpc('journal_list',{done:true}))}
+  catch(err){$('summaryError').textContent+=' '+err.message}
+ }finally{archiveBusy=false;summaryControls()}
+}
+$('addTask').onclick=()=>{
+ const d=draft()
+ const selected=d.mid||d.pending
+ const source=d.selected&&!d.invalid&&selected.startsWith('om_')?selected:null
+ const field=taskRow({id:randomKey(),body:'',version:0,source,originChat:chat})
+ field.focus();field.scrollIntoView({block:'nearest'})
+}
+showJournal(false)
+let preferences, syncing=false, activeEditor='rules', defaults
+const editors={rules:'ruleTab',memory:'memoryTab',evolution:'evolutionTab'}
+function editSection(name){
+ activeEditor=name
+ for(const [field,tab] of Object.entries(editors)){
+  $(tab).setAttribute('aria-pressed',String(field===name))
+  $(field).hidden=field!==name
+ }
+ $('accounts').hidden=name!=='memory'
+ $('viewDefaults').hidden=name!=='rules'
+ const automatic=!preferences.migrating&&name==='evolution'
+ $('editorHint').textContent=automatic
+  ?uiText('仅在本次试用保留，不同步至 Skydive。')
+  :uiText('保存时用工作台三项内容覆盖 Skydive 自定义指令，无需输入 Mac 密码。')+(name==='rules'?uiText('标题和换行另预留 ')+preferences.overhead+uiText(' 字节。'):'')
+ if(preferences.migrating)$('editorHint').textContent=uiText('升级后，原本仅存本机的自进化记忆也会同步至 Skydive。请核对三个标签，移除隐私内容后保存全部。')
+ $('save').textContent=preferences.migrating?uiText('保存并同步全部'):automatic?uiText('保存记忆'):uiText('保存并同步')
+ usage()
+ $(name).focus()
+}
+const encoder=new TextEncoder()
+function usage(){
+ const {budgets}=preferences
+ const bytes=name=>encoder.encode($(name).value.trim()).length
+ const automatic=!preferences.migrating&&activeEditor==='evolution'
+ const fields=preferences.migrating?Object.keys(editors):automatic?['evolution']:['rules','memory']
+ const invalid=fields.find(name=>bytes(name)>budgets[name])
+ const error=invalid ? $(editors[invalid]).textContent+uiText('超出 ')+(bytes(invalid)-budgets[invalid])+uiText(' 字节')
+  :!automatic&&!$('rules').value.trim()?uiText('工作指令不能为空'):''
+ $('usage').textContent=bytes(activeEditor)+' / '+budgets[activeEditor]+uiText(' 字节')
+ $('usage').classList.toggle('warn',invalid===activeEditor)
+ $('err').textContent=error
+ $('save').disabled=syncing||!!error||(automatic&&$('evolution').value.trim()===preferences.evolution.body)
+}
+for(const [field,tab] of Object.entries(editors)){
+ $(field).oninput=usage
+ $(tab).onclick=()=>editSection(field)
+}
+$('passwords').onclick=async()=>{
+ try{await rpc('passwords')}catch(e){$('err').textContent=e.message}
+}
+$('settings').onclick=async()=>{
+ preferences=await rpc('rules')
+ $('rules').value=preferences.draft??preferences.value
+ $('memory').value=preferences.memory
+ $('evolution').value=preferences.evolution.body
+ $('preferences').showModal()
+ editSection('evolution')
+ if(preferences.draft)$('err').textContent=uiText('已恢复工作指令草稿，请核对后保存并同步。')
+}
+function showDefault(language){
+ $('defaultZh').setAttribute('aria-pressed',String(language==='zh'))
+ $('defaultEn').setAttribute('aria-pressed',String(language==='en'))
+ $('defaultText').lang=language==='zh'?'zh-CN':'en'
+ $('defaultText').value=defaults.templates[language]
+ $('defaultText').scrollTop=0
+ $('copyStatus').textContent=uiText('只读，复制不会更改当前指令。')
+}
+$('viewDefaults').onclick=async()=>{
+ const opened=preferences
+ $('viewDefaults').disabled=true
+ try{
+  const result=await rpc('initial_rules')
+  if(!opened||preferences!==opened||syncing||activeEditor!=='rules')return
+  defaults=result
+  showDefault(defaults.language)
+  $('defaultsDialog').showModal()
+ }catch(e){if(preferences===opened)$('err').textContent=e.message}
+ finally{$('viewDefaults').disabled=syncing}
+}
+$('defaultZh').onclick=()=>showDefault('zh')
+$('defaultEn').onclick=()=>showDefault('en')
+$('copyDefault').onclick=async()=>{
+ const text=$('defaultText').value
+ $('copyDefault').disabled=true
+ try{
+  await rpc('copy',{text})
+  if($('defaultText').value===text)$('copyStatus').textContent=uiText('已复制')
+ }catch(e){$('copyStatus').textContent=e.message}
+ finally{$('copyDefault').disabled=false}
+}
+$('closeDefaults').onclick=()=>$('defaultsDialog').close()
+$('defaultsDialog').onclose=()=>{
+ defaults=null
+ $('defaultText').value=''
+}
+$('preferences').oncancel=e=>{if(syncing)e.preventDefault()}
+$('preferences').onclose=()=>{
+ for(const name of Object.keys(editors))$(name).value=''
+ preferences=null
+}
+$('cancel').onclick=()=>$('preferences').close()
+function freezePreferences(busy){
+ syncing=busy
+ for(const id of [...Object.keys(editors),...Object.values(editors),'save','cancel','passwords','viewDefaults'])$(id).disabled=busy
+}
+$('save').onclick=async()=>{
+ if(syncing)return
+ const automatic=!preferences.migrating&&activeEditor==='evolution'
+ const anotherDraft=preferences.migrating?false:automatic
+  ? $('rules').value!==preferences.value||$('memory').value!==preferences.memory
+  : $('evolution').value!==preferences.evolution.body
+ freezePreferences(true)
+ $('err').textContent=uiText('仅保存到临时工作台…')
+ try{
+  let result
+  if(automatic){
+   const body=$('evolution').value.trim()
+   result=await rpc('save_evolution',{body,version:preferences.evolution.version})
+   preferences.evolution={body,version:result.version??result}
+  }else{
+   const request={value:$('rules').value,memory:$('memory').value,revision:preferences.revision}
+   if(preferences.migrating)request.migration={body:$('evolution').value,version:preferences.evolution.version}
+   result=await rpc('save',request)
+   if(anotherDraft)preferences=await rpc('rules')
+  }
+  const warning=result?.returnPending?uiText('指令已核对，但未确认退出 ChatGPT 设置。请点击 Back to app。'):''
+  if(anotherDraft){
+   freezePreferences(false)
+   editSection(automatic?($('rules').value!==preferences.value?'rules':'memory'):'evolution')
+   $('err').textContent=[uiText('上一项已保存，当前草稿尚未保存。'),warning].join(' ').trim()
+  }else{
+   $('preferences').close()
+   toast(warning||(automatic?uiText('已存入试用记忆，退出即重置'):uiText('三项内容已同步并核对')))
+  }
+ }catch(e){$('err').textContent=e.message}
+ finally{if(syncing)freezePreferences(false)}
+}
+$('compose').oninput=()=>{
+ const d=draft();d.text=$('compose').value;d.key=null
+ updateSend(d)
+}
+$('compose').onkeydown=e=>{if(e.metaKey&&e.key==='Enter'&&!e.isComposing)$('send').click()}
+function resetKeys(d){
+ d.key=null
+ for(const item of d.files)item.key=null
+}
+function discard(d,item){
+ const i=d.files.indexOf(item)
+ if(i<0)return
+ if(item.preview)URL.revokeObjectURL(item.preview)
+ d.files.splice(i,1)
+}
+function attach(d,files,requested){
+ if(files.length)return toast(uiText('试用仅支持文字'))
+ if(d.sending||clearing)return
+ const skipped=[]
+ for(const file of files){
+  const image=/^image\/(png|jpeg|gif|webp)$/i.test(file.type)
+  const kind=requested||(image?'image':'file')
+  const filename=file.name||(kind==='image'?uiText('截图.png'):uiText('附件'))
+  const limit=kind==='image'?10:30
+  if(kind==='image'&&!image){skipped.push(filename+uiText(' 格式不支持'));continue}
+  if(!file.size||file.size>limit*1024*1024){
+   skipped.push(filename+(file.size?uiText(' 超过 ')+limit+' MB':uiText(' 为空文件')));continue
+  }
+  const preview=kind==='image'?URL.createObjectURL(file):null
+  d.files.push({file,kind,filename,preview})
+ }
+ if(skipped.length)toast(uiText('未添加 ')+skipped.length+uiText(' 项，')+skipped[0])
+ if(d===draft()){
+  composer()
+  $('picked').scrollTop=$('picked').scrollHeight
+  $('compose').focus()
+ }
+}
+for(const kind of ['file','image'])$(kind).onclick=()=>{
+ const d=draft(),picker=$('picker')
+ picker.accept=kind==='image'?'image/png,image/jpeg,image/gif,image/webp':''
+ picker.value=''
+ picker.onchange=()=>{
+  attach(d,Array.from(picker.files),kind)
+  picker.value=''
+  picker.onchange=null
+ }
+ picker.click()
+}
+$('compose').onpaste=e=>{
+ const files=Array.from(e.clipboardData.files)
+ if(!files.length)return
+ e.preventDefault()
+ attach(draft(),files)
+}
+function readFile(file){
+ return new Promise((resolve,reject)=>{
+  const reader=new FileReader()
+  reader.onload=()=>resolve(reader.result.split(',')[1])
+  reader.onerror=reader.onabort=()=>reject(Error(uiText('无法读取文件，请移除后重新选择。')))
+  reader.readAsDataURL(file)
+ })
+}
+function randomKey(){
+ return Array.from(crypto.getRandomValues(new Uint8Array(16)),x=>x.toString(16).padStart(2,'0')).join('')
+}
+$('send').onclick=async()=>{
+ const d=draft(),target={chat,mid:d.mid,pending:d.pending}
+ const room=state.rooms.find(r=>r.chat===chat)?.title||''
+ const total=d.files.length+Number(!!d.text.trim())
+ if($('composer').hidden||state.chat!==chat||d.invalid||d.sending||!total||clearing)return
+ d.sending=true
+ let sent=0
+ try{
+  while(sent<total){
+   d.progress=(sent+1)+'/'+total
+   if(d===draft())composer()
+   const item=d.files[0]
+   const packet=item
+    ? {kind:item.kind,filename:item.filename,data:await readFile(item.file)}
+    : {kind:'text',text:d.text}
+   const key=(item||d).key ||= randomKey()
+   await rpc('send',{...target,...packet,key,more:sent+1<total})
+   sent++
+   if(item)discard(d,item)
+   else{d.text='';d.key=null}
+  }
+  d.mid=d.pending='';d.selected=false;lastMessages=null
+  if(total>1)toast(room+uiText(' 已发送全部 ')+total+uiText(' 条消息'))
+ }catch(e){
+  if(e.message===uiText('原消息已撤回，无需回复。')){
+   toast(e.message)
+   return
+  }
+  const name=d.files[0]?.filename||uiText('文字')
+  toast(room+uiText(' 已确认发送 ')+sent+'/'+total+uiText(' 条，停在「')+name+'」。'+e.message)
+ }finally{
+  d.sending=false
+  if(d===draft()){$('compose').value=d.text;composer()}
+  await refresh()
+ }
+}
+async function openMedia(m,part){
+ const revision=historyRevision
+ const sourceChat=chat
+ toast(uiText('正在获取文件…'))
+ const file=await rpc('download',{chat,mid:m.mid,ref:part?.ref})
+ if(revision!==historyRevision||chat!==sourceChat)return
+ $('alert').hidden=true
+ if((part?.kind||m.kind)==='file')return rpc('export',file)
+ $('preview').src='data:image/png;base64,'+file.data
+ $('filename').textContent=file.filename
+ $('download').onclick=()=>rpc('export',file)
+ $('viewer').showModal()
+}
+$('close').onclick=()=>$('viewer').close()
+window.addEventListener('unhandledrejection',e=>toast(e.reason.message))
+$('revise').onclick=async()=>{
+ $('revise').disabled=true
+ try{
+  await rpc('revise')
+  $('revise').textContent=uiText('Mia 已改期')
+  change('oc_Mia')
+  await refresh()
+ }catch(e){toast(e.message)}
+}
+if(window.practiceSmoke){
+ const probe=setInterval(()=>{
+  if(document.querySelectorAll('#rooms .room').length!==2||
+     document.querySelectorAll('#entries .task').length!==2||!state?.messages?.length)return
+  clearInterval(probe)
+  window.webkit.messageHandlers.desk.postMessage({op:'rendered',id:-1,ok:true})
+ },150)
+}
+refresh();setInterval(refresh,850)
+</script>
+</html>
