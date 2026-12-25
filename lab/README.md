@@ -56,3 +56,5 @@ ORDER BY sequence, step;
 All 120 end with zero pending. Only 60 have both replies. In 40 orders the timeout attempt happens while A is still pending. To regenerate, copy [orders.py](orders.py) and [worker.pyz](worker.pyz) to an empty directory and run `python3 -I orders.py` with Python 3.9+ and SQLite. The script checks the pending counts at every step.
 
 **中文**　群里先回复再撤回，和先撤回再尝试回复，最后待回复数都是零。区别在于第二种情况下，模拟器会跳过发送。用上面的 SQL 查 120 组顺序，60 组两边都发过模拟回复，40 组真正执行了超时模拟。每种顺序只跑一次，不能把这些数字当成线上送达率。每组有一个起始状态和五个事件状态。数据全为虚构，不含真实会话。
+
+[中文教程 · 用 Python 和 SQLite 重算回复数，故意改错一行做对照](orders.zh-CN.md)
