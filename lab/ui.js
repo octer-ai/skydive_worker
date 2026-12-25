@@ -31,7 +31,7 @@ const buttons=[...document.querySelectorAll('[data-op]')]
 buttons.forEach(b=>{b.textContent=labels[b.dataset.op];b.onclick=()=>run(seq+b.dataset.op)})
 $('keys').textContent=Object.entries(labels).map(([k,v])=>k+' = '+v).join(' · ')
 function controls(last){
- $('lang').href='?lang='+tr('zh','en')+(seq?'#'+seq:'')
+ $('lang').href='?lang='+tr('zh','en')+(seq?'#'+seq:location.hash==='#pair'?'#pair':'')
  $('cmd').textContent='python3 -I worker.pyz '+(seq||'xdfrb')
  $('reset').disabled=$('undo').disabled=$('share').disabled=!ready||busy||!seq
  $('start').disabled=busy
@@ -40,6 +40,7 @@ function controls(last){
   const op=b.dataset.op
   b.disabled=!ready||busy||seq.length>=16||(op==='b'&&last.b!=='pending')||('afr'.includes(op)&&last.a!=='pending')
  }
+ window.dispatchEvent(new CustomEvent('worker-stage',{detail:ready&&!busy?'ready':'waiting'}))
 }
 function failed(){
  clearTimeout(timer)

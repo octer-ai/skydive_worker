@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'self'; form-action 'none'; base-uri 'none'">
+<title>Teammate · Octer skydive_worker</title>
+<style>
+*{box-sizing:border-box}
+body{background:#f5f6f1;color:#172d27;max-width:680px;margin:0 auto;padding:clamp(20px,6vw,54px) 22px;font:16px/1.55 -apple-system,system-ui,sans-serif}
+header{font-weight:650;color:#006855;display:flex;justify-content:space-between;gap:10px}
+a{color:#006855;text-underline-offset:3px}
+h1{line-height:1.12;letter-spacing:-.04em;font-size:clamp(30px,5vw,43px);margin:32px 0 16px}
+section{background:white;border:1px solid #dce4d9;border-radius:18px;padding:22px;margin:20px 0}
+div{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px 0;border-bottom:1px solid #e1e8de}
+strong{color:#086451}button{display:block;width:100%;padding:12px;border:1px solid #b6c9be;border-radius:10px;background:#fff;color:#134438;font:inherit;cursor:pointer;margin-top:10px}
+button:first-of-type{margin-top:22px;background:#006855;color:#fff}button:disabled{opacity:.48;cursor:default}
+#status{border-left:4px solid #00836c;padding-left:12px;font-weight:550}small{color:#53655e}code{display:block;margin:16px 0;color:#486859}
+</style>
+<header>Octer / skydive_worker <a href="./#pair" id="home"></a></header>
+<h1 id="title"></h1>
+<p id="prompt"></p>
+<section>
+<div><b id="one"></b><strong id="a">—</strong></div>
+<div><b id="two"></b><strong id="b">—</strong></div>
+<button disabled data-op="r"></button>
+<button disabled data-op="d"></button>
+<button disabled data-op="t"></button>
+</section>
+<p id="status" role="status"></p>
+<code id="trace"></code><small id="note"></small>
+<script src="teammate.js"></script>
+</html>

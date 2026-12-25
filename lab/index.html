@@ -39,6 +39,11 @@ input{width:100%;padding:8px}footer{border-top:1px solid #d2dcd4;padding-top:14p
 @media(max-width:670px){main{padding:0 16px 26px}header{padding:15px 0;gap:12px}nav{gap:13px}h1{margin-top:24px}.grid{grid-template-columns:1fr}.room+div{border-left:none}.room,.top,#tests,#result{padding:14px}button{padding:10px;font-size:14px}.room strong{font-size:16px}.top{gap:10px}#intro{font-size:16px}section{margin-top:18px}li{gap:9px}}
 #orders{padding:16px;border:1px solid #a6bfae;border-radius:14px;background:#fcfffa}
 #orders summary{font-size:17px;color:#164534}#orders select{padding:10px;color:inherit;background:white;border:1px solid #8fa697;border-radius:8px;font:inherit}#orders a{display:inline-block;margin:5px 15px 4px 0}#orders label{margin-right:8px}#report{font-weight:650;color:#123e32}
+#pair{border:1px solid #adccbb;border-radius:12px;background:#fff;padding:12px 16px;margin:14px 0}
+#pair summary{font-size:16px;color:#175642}
+#pair p{margin:10px 0}#pair small{display:block;margin-top:12px}
+#pairStatus{color:#006c54;margin-left:14px;font-size:14px}
+#pairLink:not([hidden]){display:inline-block;background:#006855;color:white;padding:9px 14px;border-radius:8px;text-decoration:none}
 </style>
 <main>
 <header><a href="https://github.com/octer-ai/skydive_worker"><img src="../media/mark.svg" alt="">Octer / skydive_worker</a><nav><a id="demo" href="../"></a><a href="https://github.com/octer-ai/skydive_worker/tree/gh-pages/lab">GitHub ↗</a><a id="lang"></a></nav></header>
@@ -54,6 +59,9 @@ input{width:100%;padding:8px}footer{border-top:1px solid #d2dcd4;padding-top:14p
 </section>
 <div class="actions"><button id="share"></button><button id="undo"></button><button id="reset"></button><span id="info" role="status"></span></div>
 <input id="url" readonly hidden aria-label="Replay URL">
+<details id="pair"><summary id="pairTitle"></summary>
+<p id="pairGuide"></p><a id="pairLink" target="_blank" rel="noopener"></a><span id="pairStatus" role="status"></span>
+<small id="pairNote"></small></details>
 <ol id="log"></ol>
 <details id="orders"><summary id="question"></summary><p id="setup"></p>
 <label for="predicted" id="guess"></label><select id="predicted"><option value="">—</option></select>
@@ -65,7 +73,8 @@ input{width:100%;padding:8px}footer{border-top:1px solid #d2dcd4;padding-top:14p
 <details><summary id="how"></summary><p id="explain"></p><a id="download" download="worker.pyz" href="worker.pyz"></a><p id="local"></p><code id="cmd"></code><p id="keys"></p></details>
 <footer><span id="note"></span> <a href="https://github.com/octer-ai/skydive_worker/blob/2386230d8ec95dcc0ccf6038ebae05a73644ff31/workbench.py">Desk · 2386230</a> · <a href="replay.py">replay.py</a> · <a href="https://pyodide.org/">Pyodide</a></footer>
 </main>
-<script src="ui.js?v=2"></script>
+<script src="ui.js?v=3"></script>
+<script src="pair.js"></script>
 <script src="orders.js"></script>
 <script src="agent.js"></script>
 </html>

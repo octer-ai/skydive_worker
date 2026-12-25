@@ -58,3 +58,13 @@ All 120 end with zero pending. Only 60 have both replies. In 40 orders the timeo
 **中文**　群里先回复再撤回，和先撤回再尝试回复，最后待回复数都是零。区别在于第二种情况下，模拟器会跳过发送。用上面的 SQL 查 120 组顺序，60 组两边都发过模拟回复，40 组真正执行了超时模拟。每种顺序只跑一次，不能把这些数字当成线上送达率。每组有一个起始状态和五个事件状态。数据全为虚构，不含真实会话。
 
 [中文教程 · 用 Python 和 SQLite 重算回复数，故意改错一行做对照](orders.zh-CN.md)
+
+## Recall a request from a second tab
+
+[Open the two-tab exercise](https://octer-ai.github.io/skydive_worker/lab/?lang=en#pair) · [中文双窗口实测](https://octer-ai.github.io/skydive_worker/lab/?lang=zh#pair)
+
+1. Start the lab. On the same device and in the same browser profile, use **Open teammate tab**. Leave the desk open.
+2. In the teammate tab, select **Recall A**. The desk should now show A recalled, B pending. Return to the desk and reply to B. Both tabs should report B replied. Only B received a simulated reply.
+3. Reset, then answer A from the desk first. The teammate can no longer use the recall button for a pending request. This limit is part of the exercise. See **120 orders** above for the late-recall case.
+
+The desk accepts only three fictional events from the companion tab, one at a time. It checks the current revision, runs the existing Python replay and sends back the simulated state over a [BroadcastChannel](https://developer.mozilla.org/en-US/docs/Web/API/Broadcast_Channel_API). A newly opened desk has a different channel. A replay URL shares the event sequence, never the channel. There is no real chat, concurrent desktop execution or remote pairing. Without cross-tab support, use the desk buttons directly.
