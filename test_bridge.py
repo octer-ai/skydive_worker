@@ -246,6 +246,56 @@ class TestDesk(unittest.TestCase):
         self.assertEqual(self.messages()[0]['handled'],0)
 
     @patch('transport.verify')
+    @patch('transport.invoke')
+    def test_recording_as_file_for_direct_and_quoted_send(self, invoke, verify):
+        self.desk.receive(event())
+        for i,ext in enumerate(['mov','MOV','mp4','mkv','avi','webm','ogg','opus']):
+            mid = 'om_1' if i % 2 else ''
+            name = '录屏2026-12-25 14.11.19.'+ext
+            sent = 'om_file_'+str(i)
+            req = dict(self.request, mid=mid, key=str(i)*32, kind='file',
+                       filename=name, data=base64.b64encode(b'movie').decode())
+            def check(args, body=None, cwd=None, timeout=None):
+                if args[:3] == ['im','files','create']:
+                    self.assertEqual(args[3:5], ['--as','bot'])
+                    self.assertEqual(json.loads(args[args.index('--data')+1]),
+                                     dict(file_name=name,file_type='stream'))
+                    self.assertEqual(args[args.index('--file')+1], 'file=./'+name)
+                    self.assertEqual((Path(cwd)/name).read_bytes(),b'movie')
+                    return dict(data=dict(file_key='file_v3_abc-123'))
+                target = ['+messages-reply','--as','bot','--message-id',mid] if mid else [
+                    '+messages-send','--as','bot','--chat-id','oc_a']
+                self.assertEqual(args,['im']+target+['--idempotency-key',req['key'],
+                                                    '--msg-type','file','--content','-'])
+                self.assertEqual(json.loads(body),dict(file_key='file_v3_abc-123'))
+                return dict(data=dict(message_id=sent))
+            invoke.side_effect = check
+            self.assertEqual(self.desk.action(req),sent)
+            row = self.desk.target('oc_a',sent)
+            self.assertEqual((row['kind'],row['text'],row['parent']),('file',name,mid))
+        self.assertEqual(invoke.call_count,16)
+
+    @patch('transport.verify')
+    @patch('transport.invoke')
+    @patch('transport.log')
+    def test_failed_recording_upload_never_submits_message(self, log, invoke, verify):
+        self.desk.receive(event())
+        req = dict(self.request,kind='file',filename='demo.mov',data='YQ==')
+        for failure in (RuntimeError('private detail'),subprocess.TimeoutExpired('upload',1),
+                        {},dict(data=dict(file_key='../file_key'))):
+            invoke.reset_mock()
+            invoke.side_effect = [failure]
+            with self.assertRaisesRegex(Feedback,'附件上传失败，尚未发送'):
+                self.desk.action(req)
+            self.assertEqual(invoke.call_count,1)
+            self.assertFalse(self.desk.target('oc_a','om_1')['handled'])
+        self.assertNotIn('private detail',str(log.call_args_list))
+        invoke.side_effect = [dict(data=dict(file_key='file_uploaded')),TimeoutError()]
+        with self.assertRaisesRegex(Feedback,'未确认发送成功'):
+            self.desk.action(req)
+        self.assertFalse(self.desk.target('oc_a','om_1')['handled'])
+
+    @patch('transport.verify')
     def test_file_and_image(self, verify):
         self.desk.receive(event())
         for kind in ['file','image']:

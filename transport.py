@@ -18,6 +18,13 @@ MID = re.compile(r'om_[A-Za-z0-9_-]+')
 THREAD = re.compile(r'omt_[A-Za-z0-9_-]+')
 CHAT = re.compile(r'oc_[A-Za-z0-9_-]+')
 USER = re.compile(r'ou_[A-Za-z0-9_-]+')
+# lark-cli infers mp4/opus for these extensions even with --file. Feishu
+# requires media/audio messages for those keys, not a file attachment.
+MEDIA_EXTENSIONS = {'.mov', '.mp4', '.avi', '.mkv', '.webm', '.opus', '.ogg'}
+
+
+class UploadFailed(RuntimeError):
+    """The file upload failed before a message was submitted."""
 
 
 def log(message):
@@ -218,6 +225,22 @@ def watch(cfg, receive):
         time.sleep(5)
 
 
+def upload_attachment(filename, cwd):
+    if not cwd or Path(filename).name != filename:
+        raise ValueError('invalid attachment path')
+    data = json.dumps(dict(file_type='stream', file_name=filename), ensure_ascii=False)
+    try:
+        result = invoke(['im', 'files', 'create', '--as', 'bot', '--data', data,
+                         '--file', 'file=./'+filename], cwd=cwd, timeout=100)
+        file_key = result['data']['file_key']
+        if not re.fullmatch(r'file_[a-zA-Z0-9_-]+', file_key):
+            raise ValueError('invalid file key')
+        return file_key
+    except (RuntimeError, ValueError, KeyError, TypeError, OSError, subprocess.TimeoutExpired) as exc:
+        log('attachment_upload_error '+type(exc).__name__)
+        raise UploadFailed() from exc
+
+
 def reply(mid, key, text=None, filename=None, kind=None, cwd=None, *, chat=None):
     if chat is not None:
         if not CHAT.fullmatch(chat) or mid:
@@ -228,7 +251,11 @@ def reply(mid, key, text=None, filename=None, kind=None, cwd=None, *, chat=None)
             raise ValueError('invalid reply destination')
         args = ['im', '+messages-reply', '--as', 'bot', '--message-id', mid]
     args += ['--idempotency-key', key]
-    if filename:
+    if filename and kind == 'file' and Path(filename).suffix.lower() in MEDIA_EXTENSIONS:
+        file_key = upload_attachment(filename, cwd)
+        args += ['--msg-type', 'file', '--content', '-']
+        body = json.dumps({'file_key': file_key})
+    elif filename:
         args += ['--'+kind, './'+filename]
         body = None
     else:

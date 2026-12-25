@@ -951,7 +951,10 @@ class Desk:
                 return self.send(r)
             except Feedback:
                 raise
+            except fs.UploadFailed as exc:
+                raise Feedback('附件上传失败，尚未发送。草稿已保留，请检查网络和飞书文件权限后重试。') from exc
             except Exception as exc:
+                fs.log('send_error '+type(exc).__name__)
                 # The sender may have withdrawn the original during the send itself.
                 source = r.get('mid') or r.get('pending')
                 if source and fs.MID.fullmatch(source) and self.sync_recalls([(chat,source)]):

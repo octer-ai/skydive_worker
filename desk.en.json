@@ -219,6 +219,7 @@
   "记忆已有新版本，请先复制草稿再重新打开。": "Memory changed. Copy your draft before reopening it.",
   "记忆版本已更新，请核对后再同步。": "Review the new memory version before syncing.",
   "未确认发送成功，请核对飞书后重试。草稿已保留。": "Delivery unconfirmed. Your draft is safe. Check Feishu before retrying.",
+  "附件上传失败，尚未发送。草稿已保留，请检查网络和飞书文件权限后重试。": "Attachment upload failed before sending. Your draft is safe. Check your connection and Feishu file permissions, then retry.",
   "操作不可用": "Action unavailable.",
   "请检查工作指令是否为空或超出总额度。": "Check for empty or oversized instructions.",
   "工作指令不能超过 3000 字节。": "Instructions cannot exceed 3000 bytes.",
