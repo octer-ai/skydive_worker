@@ -7,6 +7,13 @@
     <language>zh-cn</language>
     <atom:link href="https://octer-ai.github.io/skydive_worker/feed.zh.xml" rel="self" type="application/rss+xml" />
     <item>
+      <title>未读清零，两位同事都收到正确的日期了吗？</title>
+      <link>https://octer-ai.github.io/skydive_worker/desk/?check=1&amp;lang=zh</link>
+      <guid isPermaLink="true">https://octer-ai.github.io/skydive_worker/desk/?check=1&amp;lang=zh</guid>
+      <description>海报改期，邀请函没改。两人都收到旧日期，待处理数也会清零。试试五项检查，或用 Python 和 Pyodide 复现 20 组结果。最后一项仅检查是否写入指定的自进化记忆。计划接入 Octer RSI。</description>
+      <pubDate>Sun, 27 Dec 2026 02:31:53 +0800</pubDate>
+    </item>
+    <item>
       <title>不用装软件，在浏览器里接手两个同事的工作</title>
       <link>https://octer-ai.github.io/skydive_worker/desk/?lang=zh</link>
       <guid isPermaLink="true">https://octer-ai.github.io/skydive_worker/desk/?lang=zh</guid>
