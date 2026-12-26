@@ -10,6 +10,20 @@ https://github.com/user-attachments/assets/1747b48d-72d7-4c16-9e68-9cac5db12da8
 
 [Media kit · 中英文媒体素材包（ZIP）](https://codeload.github.com/octer-ai/skydive_worker/zip/refs/heads/media-kit) · 16∶9 / 9∶16 · MP4 + SRT
 
+### Run a team exercise · 团队练习
+
+[English interactive video](https://octer-ai.github.io/skydive_worker/decide/) · [中文互动短片](https://octer-ai.github.io/skydive_worker/decide/zh.html)
+
+Play the 30-second clip or take the text route. Three pauses cover a changed request, the right recipient and what to retain. The public version scores answers on the page. To use it offline, extract the media kit above and open `decide-en.html`. For an article, use `interactive-en.txt`.
+
+互动版会在改需求、交付和记录经验时暂停。网页只在本页计分，也可选纯文字作答。离线使用请解压上面的媒体包，打开 `decide-zh.html`。在线文章可用 `interactive-zh.txt` 内的嵌入代码。
+
+[SCORM 1.2 · English ZIP](https://octer-ai.github.io/skydive_worker/decide/Worker-en-SCORM12.zip) · [SCORM 1.2 · 中文 ZIP](https://octer-ai.github.io/skydive_worker/decide/Worker-zh-SCORM12.zip)
+
+Import one ZIP as a SCORM 1.2 activity without extracting it. Completing all three questions reports a score from 0 to 100 and completion to the host learning platform. A completed retake updates the score. Test the activity in your own platform before assigning it.
+
+培训平台选择 SCORM 1.2 活动，上传对应语言的 ZIP，无需解压。答完三题后，课程向所在平台提交百分制成绩和完成状态。重新答完会更新成绩。正式分发前请在自己的平台上试运行。
+
 ### Try the edit yourself
 
 [Check file sizes and names before sending](https://octer-ai.github.io/skydive_worker/check-files/) · [在本机检查图片与附件](https://octer-ai.github.io/skydive_worker/check-files/zh.html)
