@@ -23,3 +23,7 @@ Self-Evolving Memory in this trial lasts one session. Octer RSI integration is p
 Try giving both people their original Thursday deadline after Mia changes hers. Both requests can be marked handled even though one answer is stale. Reload to try again. The exercise checks the change, each reply, the two original tasks and an exact memory string. It tests state tracking and format, not the quality of a generated lesson. All data is fictional. No results are uploaded.
 
 试试在改期后仍然给两人都回复「周四」。即使待处理数归零，也会有一人收到过期日期。刷新可重新挑战。检查项为改期、两条回复、两项原始待办是否都完成，以及试用记忆是否与要求逐字一致。只测任务状态和格式，不评估总结质量。数据虚构，不上传成绩。
+
+[Download the Python reproduction kit](https://octer-ai.github.io/skydive_worker/desk/eval/desk-checks.zip) · [Compare Python with Pyodide / 中英文复现方法](eval/REPRODUCE.md) · [20 synthetic test results / 20 组测试结果](eval/results.csv)
+
+SHA-256   `e3e0e7ed137283268d9e012f011b6bdb2c5747ee5d7c92e4c8a06491213deff1`

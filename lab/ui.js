@@ -7,6 +7,8 @@ let worker, timer, ready=false, busy=false
 document.documentElement.lang=tr('en','zh-CN')
 text('lang','中文','English')
 text('demo','Desk tour','工作台演示')
+text('deadlines','Zero pending. Both dates right? Try five checks →','未读清零了，日期都回对了吗？挑战五项检查 →')
+$('deadlines').href='../desk/?check=1'+tr('','&lang=zh')
 $('demo').href='../?lang='+tr('en','zh')
 text('title','What if a reply goes to the wrong chat?','回错群了，工作台会拦住吗？')
 text('intro','Two teammates are waiting. Try sending the group’s reply to a private chat, then drop a delivery or recall a request. See which messages still need an answer.','两位同事在等回复。先试着把群里的回复发到私聊，再模拟一次发送超时或消息撤回。看哪几条还需要回复。')
