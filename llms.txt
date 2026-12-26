@@ -10,6 +10,8 @@ A live run requires macOS 26+, access to Skydive and a configured Feishu bot. Th
 
 ## Optional
 
+- [Practice desk](https://octer-ai.github.io/skydive_worker/desk/) · [中文试用](https://octer-ai.github.io/skydive_worker/desk/?lang=zh) — Run the practice interface with Python and SQLite in the browser. Simulated chats and session-only Self-Evolving Memory.
+
 - [Install on macOS](https://raw.githubusercontent.com/octer-ai/skydive_worker/main/INSTALL.en.md): Review permissions and default instructions before setup.
 - [中文安装指南](https://raw.githubusercontent.com/octer-ai/skydive_worker/main/INSTALL.md): 运行条件、飞书绑定和验收。
 - [Full Mac recording](https://raw.githubusercontent.com/octer-ai/skydive_worker/main/docs/DEMO.md): Guided example with simulated messages.

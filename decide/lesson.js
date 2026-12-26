@@ -94,6 +94,12 @@ function finish(){
     if(v.readyState>0)v.currentTime=0
     intro()
   })
+  if(!window.recordLesson){
+    const practice=document.createElement('a')
+    practice.href=tr('../desk/','../desk/?lang=zh')
+    practice.textContent=tr('Now handle two chats in the practice desk →','现在进入试用工作台，亲手处理两段对话 →')
+    actions.append(practice)
+  }
   const link=document.createElement('a')
   link.textContent=tr('Open the project ↗','查看项目 ↗')
   link.href='https://github.com/octer-ai/skydive_worker'
