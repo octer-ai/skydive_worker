@@ -29,3 +29,5 @@ article{background:#133f38;color:white;padding:18px 23px;border-radius:16px;marg
 article a{font-weight:650;color:#d8f5b7}
 footer{margin-top:18px}
 @media(max-width:680px){li{grid-template-columns:1fr 1fr;gap:8px}.name,li p{grid-column:1/-1}footer,article{gap:10px}#drop{padding:21px 10px}}
+#finder{border-top:1px solid #ccd9d2;padding-top:18px;margin-top:24px}
+#finder p{margin:6px 0}#finder a{color:#146046;font-weight:600}
