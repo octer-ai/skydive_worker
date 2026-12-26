@@ -20,9 +20,9 @@ Play the 30-second clip or take the text route. Three pauses cover a changed req
 
 [SCORM 1.2 · English ZIP](https://octer-ai.github.io/skydive_worker/decide/Worker-en-SCORM12.zip) · [SCORM 1.2 · 中文 ZIP](https://octer-ai.github.io/skydive_worker/decide/Worker-zh-SCORM12.zip)
 
-Import one ZIP as a SCORM 1.2 activity without extracting it. Completing all three questions reports a score from 0 to 100 and completion to the host learning platform. A completed retake updates the score. Test the activity in your own platform before assigning it.
+Import one ZIP as a SCORM 1.2 activity without extracting it. Completing all three questions reports a score from 0 to 100 and completion to the host learning platform. Once saved, in-page replays are practice only. Start a new attempt in the platform to report a different score. Test the activity in your own platform before assigning it.
 
-培训平台选择 SCORM 1.2 活动，上传对应语言的 ZIP，无需解压。答完三题后，课程向所在平台提交百分制成绩和完成状态。重新答完会更新成绩。正式分发前请在自己的平台上试运行。
+培训平台选择 SCORM 1.2 活动，上传对应语言的 ZIP，无需解压。答完三题后，课程向所在平台提交百分制成绩和完成状态。保存成功后，页内重练不更新成绩。如需重新计分，请在培训平台发起新一次学习。正式分发前请在自己的平台上试运行。
 
 ### Try the edit yourself
 
