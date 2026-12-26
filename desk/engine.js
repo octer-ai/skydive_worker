@@ -1,7 +1,7 @@
 // The Mac practice adapters provide synthetic events and an in-memory message transport.
 const kit = '../native/kit/'
 const cdn = 'https://cdn.jsdelivr.net/pyodide/v0.29.3/full/'
-async function boot(lang) {
+async function boot(lang, challenge=false) {
   importScripts(cdn+'pyodide.js')
   const py = await loadPyodide({indexURL:cdn})
   const modules = ['workbench', 'schedules', 'transport', 'sky', 'try']
@@ -11,6 +11,12 @@ async function boot(lang) {
     if (!response.ok) throw Error('Missing module '+name)
     py.FS.writeFile('/tmp/desk/'+name+'.py',await response.text())
   })])
+  if(challenge){
+    const response=await fetch('eval/checks.py')
+    if(!response.ok)throw Error('Missing checks')
+    py.FS.writeFile('/tmp/desk/checks.py',await response.text())
+  }
+  py.globals.set('challenge',challenge)
   py.globals.set('lang',lang)
   return py.runPython(`
 from pathlib import Path
@@ -19,6 +25,9 @@ root = Path('/tmp/desk')
 sys.path.insert(0,str(root))
 trial = importlib.import_module('try')
 session = trial.Session(root,lang)
+if challenge:
+    from checks import measure
+
 def run(data):
     request = json.loads(data)
     packet = {'id': request['id']}
@@ -26,6 +35,8 @@ def run(data):
         packet['value'] = session.handle(request)
     except trial.Feedback as error:
         packet['error'] = str(error)
+    if challenge and request['op'] in ('state', 'send', 'revise', 'journal_save', 'save_evolution'):
+        packet['result'] = measure(session)
     return json.dumps(packet)
 run
 `)
@@ -34,7 +45,7 @@ let run
 onmessage = async ({data})=>{
   try {
     if (!run) {
-      run = await boot(data.lang)
+      run = await boot(data.lang, data.challenge)
       postMessage({ready:true})
     } else postMessage(JSON.parse(run(JSON.stringify(data))))
   } catch (err) {

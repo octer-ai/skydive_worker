@@ -15,3 +15,11 @@ The page loads the Mac [practice kit](../native/kit) and replaces its WebKit mes
 Self-Evolving Memory in this trial lasts one session. Octer RSI integration is planned. [Learn more](https://octer.ai/rsi-lab).
 
 试用版的自进化记忆仅在当前页面有效。计划接入 [Octer RSI](https://octer.ai/rsi-lab)。
+
+## Can the inbox be empty when the answer is wrong?
+
+[Try five checks](https://octer-ai.github.io/skydive_worker/desk/?check=1) · [中文挑战](https://octer-ai.github.io/skydive_worker/desk/?check=1&lang=zh) · [Inspect the checks](eval/checks.py)
+
+Try giving both people their original Thursday deadline after Mia changes hers. Both requests can be marked handled even though one answer is stale. Reload to try again. The exercise checks the change, each reply, the two original tasks and an exact memory string. It tests state tracking and format, not the quality of a generated lesson. All data is fictional. No results are uploaded.
+
+试试在改期后仍然给两人都回复「周四」。即使待处理数归零，也会有一人收到过期日期。刷新可重新挑战。检查项为改期、两条回复、两项原始待办是否都完成，以及试用记忆是否与要求逐字一致。只测任务状态和格式，不评估总结质量。数据虚构，不上传成绩。

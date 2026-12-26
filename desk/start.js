@@ -19,6 +19,38 @@ set('notice','Use fictional text only. Replies and Self-Evolving Memory stay in 
 set('source','Source ↗','查看源码 ↗')
 set('mac','Mac version','Mac 试用版')
 el('mac').href+=tr('#en','#zh')
+const challenge=new URLSearchParams(location.search).get('check')==='1'
+const goal=tr(
+  'Select “Move Mia’s deadline” before sending. Reply once per chat with just the latest weekday in full. Check off both tasks. Save this exact rule in Trial memory: Check each chat for the latest date.',
+  '先点「让 Mia 改期」。每个会话只回一次，只写最新的星期几（格式如「周一」）。勾选两项待办，在试用记忆里原样保存这句规则「逐个会话核对最新日期。」'
+)
+el('testLink').href=tr('?check=1','?check=1&lang=zh')
+set('testLink','Try the five checks →','挑战五项检查 →')
+if(challenge){
+  el('lang').href+='&check=1'
+  el('testLink').href='https://github.com/octer-ai/skydive_worker/tree/gh-pages/desk/eval'
+  set('testLink','BrowserGym adapter ↗','BrowserGym 适配代码 ↗')
+  set('kicker','Five checks　/　One run','五项检查　/　一次挑战')
+  document.querySelector('h1').textContent=tr('Zero pending. Both dates right?', '未读清零了，日期都回对了吗？')
+  el('brief').textContent=goal
+  set('mode','Test · replies simulated','挑战 · 模拟回复')
+}
+function report({flags,failed}){
+  const score=el('score')
+  const points=flags.filter(Boolean).length
+  const state=failed?'retry':points===5?'pass':'running'
+  const label=failed?tr('Restart','请重试'):points===5?tr('Pass','通过'):tr('Checks','已通过')
+  const mask=flags.map(Number).join('')
+  if(score.dataset.flags===mask && score.dataset.state===state)return
+  score.dataset.flags=mask
+  score.dataset.state=state
+  score.textContent=label+' · '+points+'/5'
+  score.hidden=false
+  const tip=el('tip')
+  if(failed)tip.textContent=tr('A reply was early, duplicated, unattached or had the wrong date or format. Reload to try again.','回复过早、重复、未关联原请求，或日期、格式有误。刷新重新挑战。')
+  else if(points===5)tip.textContent=tr('Both dates match. The two tasks are complete and the rule is saved for this session.','两个日期均正确。两项待办已完成，规则已存入试用记忆。')
+  else tip.textContent=goal
+}
 const frame=document.querySelector('iframe')
 const intro=document.querySelector('article')
 let engine, loading, revised=false
@@ -50,7 +82,7 @@ el('start').onclick=async()=>{
   set('status','Loading Python, SQLite and two fictional requests…','正在载入 Python、SQLite 和两条虚构请求…')
   loading=setTimeout(fail,90000)
   try{
-    engine=new Worker('engine.js')
+    engine=new Worker('engine.js?v=2')
     const [html,labels]=await Promise.all([get('desk.html'),get('desk.en.json')])
     const boot='<script>window.workerEnglish='+!zh+';window.workerTranslations='+
       JSON.stringify(JSON.parse(labels)).replaceAll('<','\\u003c')+';</script>'
@@ -62,15 +94,16 @@ el('start').onclick=async()=>{
         frame.srcdoc=html.replace('<script>',()=>boot+'<script>').replaceAll('window.webkit.messageHandlers.desk.postMessage','parent.dispatchDesk')
         return
       }
+      if(challenge && data.result)report(data.result)
       if(data.value?.rooms?.length){
         clearTimeout(loading)
         if(data.value.messages?.some(m=>m.mid==='om_change'))revised=true
-        hint(data.value.rooms)
+        if(!challenge)hint(data.value.rooms)
         intro.hidden=true
         el('stage').hidden=el('tip').hidden=false
       }
       frame.contentWindow.receive(data)
     }
-    engine.postMessage({lang:tr('en','zh')})
+    engine.postMessage({lang:tr('en','zh'),challenge})
   }catch(e){fail()}
 }

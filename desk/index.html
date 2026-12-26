@@ -20,19 +20,24 @@ footer{font-size:14px}footer a{margin-left:auto}
 #tip{padding:10px 2vw;background:#fce8bc;font-weight:550}
 [hidden]{display:none!important}
 @media(max-width:800px){header,footer{gap:11px;padding:12px 16px;font-size:14px}article{padding:22px}main{height:auto;min-height:100dvh}iframe{height:77dvh}#stage{flex:auto}}
+#score{margin-left:auto;color:#12343a;background:#fff4c7;font-weight:700;padding:3px 9px;border-radius:4px}
+#score[data-state="pass"]{background:#b5f7cf}
+#score[data-state="retry"]{background:#ffd7d7}
+#testLink{display:inline-block;margin:8px 0 0 14px}
+#tip{font-size:15px}
 </style>
 <main>
-<header><strong>Octer　/　skydive_worker</strong><span id="mode"></span><a id="lang"></a><a href="https://github.com/octer-ai/skydive_worker" target="_blank" rel="noopener">GitHub ↗</a></header>
+<header><strong>Octer　/　skydive_worker</strong><span id="mode"></span><output id="score" hidden></output><a id="lang"></a><a href="https://github.com/octer-ai/skydive_worker" target="_blank" rel="noopener">GitHub ↗</a></header>
 <article>
 <strong id="kicker"></strong><h1></h1>
 <p id="brief"></p><p id="tech"></p>
 <button id="start"></button>
 <small role="status" id="status"></small>
-<a id="video"></a>
+<a id="video"></a> <a id="testLink"></a>
 </article>
 <div id="tip" role="status" hidden></div>
 <div id="stage" hidden><iframe title="skydive_worker"></iframe></div>
 <footer><span id="notice"></span><a id="source" href="https://github.com/octer-ai/skydive_worker/tree/gh-pages/desk" target="_blank" rel="noopener"></a><a href="../native/" id="mac"></a></footer>
 </main>
-<script src="start.js"></script>
+<script src="start.js?v=2"></script>
 </html>
