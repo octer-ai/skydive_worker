@@ -1,0 +1,1 @@
+<iframe src="https://octer-ai.github.io/skydive_worker/decide/zh.html" title="一台 Mac 上的三次决定" width="100%" height="780" loading="lazy" allowfullscreen referrerpolicy="no-referrer"></iframe>

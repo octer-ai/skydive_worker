@@ -8,6 +8,8 @@ Extract the ZIP and open **index.html** for offline playback.  解压后打开 *
 
 [Watch the handoff · 00:09](https://octer-ai.github.io/skydive_worker/watch/?t=9) · [Watch the lesson · 00:19](https://octer-ai.github.io/skydive_worker/watch/?t=19) · [Embed the demo in an article](embed-en.txt)
 
+[Take the three-decision video quiz](decide-en.html) · [Embed HTML](interactive-en.txt) · [SCORM 1.2](https://octer-ai.github.io/skydive_worker/decide/Worker-en-SCORM12.zip)
+
 **Give Skydive a desk that learns.**
 
 Octer built skydive_worker, an open-source Mac workspace for Skydive. When a teammate changes a video brief, Skydive updates that task while a second request stays on the list. It returns each result to the right Feishu chat and saves a check for next time in Self-Evolving Memory. Octer plans to use Octer RSI to test those lessons against later results.
@@ -23,6 +25,8 @@ Edited from a guided Mac recording with simulated Feishu chats, added status lab
 ## 简体中文
 
 [临时改需求 · 00:09](https://octer-ai.github.io/skydive_worker/watch/zh/?t=9) · [自进化记忆 · 00:19](https://octer-ai.github.io/skydive_worker/watch/zh/?t=19) · [把演示放进文章](embed-zh.txt)
+
+[试试互动短片，做三次选择](decide-zh.html) · [嵌入代码](interactive-zh.txt) · [SCORM 1.2](https://octer-ai.github.io/skydive_worker/decide/Worker-zh-SCORM12.zip)
 
 **给 Skydive 一张自进化的办公桌**
 
