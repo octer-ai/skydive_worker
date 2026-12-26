@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Feishu attachment checker for skydive_worker</title>
+<meta name="description" content="Check which screenshots, recordings and documents fit Worker’s limits before sending to Feishu. Files stay on your device.">
+<link rel="canonical" href="https://octer-ai.github.io/skydive_worker/check-files/">
+<link rel="alternate" hreflang="en" href="https://octer-ai.github.io/skydive_worker/check-files/"><link rel="alternate" hreflang="zh-CN" href="https://octer-ai.github.io/skydive_worker/check-files/zh.html">
+<link rel="stylesheet" href="style.css"><script defer src="rules.js"></script><script defer src="ui.js"></script>
+</head><body><main>
+<nav><strong><a href="https://github.com/octer-ai/skydive_worker">Octer / skydive_worker</a></strong><a href="zh.html">简体中文</a></nav>
+<div class="eyebrow">FEISHU · BEFORE YOU SEND</div>
+<h1>Send it as an image or a file?</h1>
+<p>Check a batch against Worker’s per-file limits. Images up to 10 MiB, attachments up to 30 MiB.</p>
+<div id="drop">
+<strong>Drop screenshots, recordings or documents here</strong>
+<input type="file" id="picker" multiple hidden>
+<button type="button" id="choose">Choose files</button><button type="button" id="sample">Try four examples</button>
+<small>Checks names, sizes and browser-reported types locally. No file contents are read or uploaded.</small></div>
+<noscript>Enable JavaScript for local checks.</noscript>
+<header><h2 id="summary" role="status"></h2><div id="results" hidden><button id="clear">Clear</button></div></header>
+<ul id="list"></ul>
+<small>Worker accepts PNG, JPEG, GIF and WebP in Image mode. A check mark means the size and type fit, not that Feishu has accepted a delivery. 1 MiB = 1,048,576 bytes.</small>
+<article><strong>Can Worker return the right recording to the right chat?</strong><a href="../watch/#handoff">Test with two sample files →</a></article>
+<footer><a href="../native/#en">Try Worker offline on a Mac</a>
+<a href="https://github.com/octer-ai/skydive_worker/blob/8b45223/desk.html#L1297-L1311">See the file checks</a>
+<a href="https://github.com/octer-ai/skydive_worker/tree/gh-pages/check-files">Inspect this tool</a></footer>
+</main></body></html>

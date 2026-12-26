@@ -7,6 +7,13 @@
     <language>en</language>
     <atom:link href="https://octer-ai.github.io/skydive_worker/feed.en.xml" rel="self" type="application/rss+xml" />
     <item>
+      <title>Feishu attachment checker for skydive_worker</title>
+      <link>https://octer-ai.github.io/skydive_worker/check-files/</link>
+      <guid isPermaLink="true">https://octer-ai.github.io/skydive_worker/check-files/</guid>
+      <description>Check which screenshots, recordings and documents fit Worker’s limits before sending to Feishu. Files stay on your device.</description>
+      <pubDate>Sat, 26 Dec 2026 10:17:44 +0800</pubDate>
+    </item>
+    <item>
       <title>Two jobs due Thursday. Which one just moved to Friday?</title>
       <link>https://octer-ai.github.io/skydive_worker/native/#en</link>
       <guid isPermaLink="true">https://octer-ai.github.io/skydive_worker/native/#en</guid>

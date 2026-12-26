@@ -1,0 +1,31 @@
+*{box-sizing:border-box}
+body{background:#f5f6ee;color:#123e39;margin:0;font:16px/1.5 system-ui,sans-serif}
+main{max-width:960px;margin:auto;padding:18px clamp(16px,4vw,42px) 50px}
+a{color:inherit;text-underline-offset:4px}
+nav,header,footer,article{display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap}
+nav{padding-bottom:18px;border-bottom:1px solid #c9d5cc}
+h1{font-size:clamp(36px,6.1vw,60px);line-height:1.06;letter-spacing:-.042em;margin:12px 0 20px;max-width:790px;text-wrap:balance}
+:lang(zh-CN) h1{line-height:1.2}
+.eyebrow{margin-top:34px;font-size:13px;font-weight:700;letter-spacing:.09em;color:#35655a}
+p{margin:10px 0}
+#drop{background:#fff;border:2px dashed #73a493;border-radius:20px;text-align:center;padding:26px 12px;margin:24px 0 8px}
+#drop.over{background:#dbf8d0;border-color:#135846}
+#drop strong{font-size:21px;display:block}
+button{cursor:pointer;background:none;color:inherit;font:inherit;font-weight:600;padding:9px 17px;border:0;border-radius:10px;text-decoration:underline;text-underline-offset:4px}
+#choose{margin:13px 0;background:#114f41;color:white;text-decoration:none}
+button:hover,#choose:hover{background:#d8f5b7;color:#123e39}
+small,footer{font-size:14px;color:#426158}
+small{display:block}
+#summary{font-size:19px}
+ul{list-style:none;margin:0;padding:0}
+li{display:grid;grid-template-columns:minmax(25%,1fr) auto auto minmax(27%,1fr);gap:12px;align-items:center;padding:15px 3px;border-top:1px solid #cad7ce}
+.name{overflow-wrap:anywhere;font-weight:650}
+.name small{font-weight:400;font-size:13px}
+.rename{color:#8b4409}
+li span{border-radius:7px;padding:3px 9px;font-size:14px;font-weight:600;text-align:center}
+.yes{background:#d7f6be}.no{background:#f8e1d4;color:#783d29}
+li p{margin:0;font-size:15px}
+article{background:#133f38;color:white;padding:18px 23px;border-radius:16px;margin:24px 0}
+article a{font-weight:650;color:#d8f5b7}
+footer{margin-top:18px}
+@media(max-width:680px){li{grid-template-columns:1fr 1fr;gap:8px}.name,li p{grid-column:1/-1}footer,article{gap:10px}#drop{padding:21px 10px}}

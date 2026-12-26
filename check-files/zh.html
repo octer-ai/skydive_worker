@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>飞书图片与附件大小检查 · skydive_worker</title>
+<meta name="description" content="在本机检查哪些截图、录屏和文档符合工作台发送到飞书的限制，文件不上传。">
+<link rel="canonical" href="https://octer-ai.github.io/skydive_worker/check-files/zh.html">
+<link rel="alternate" hreflang="en" href="https://octer-ai.github.io/skydive_worker/check-files/"><link rel="alternate" hreflang="zh-CN" href="https://octer-ai.github.io/skydive_worker/check-files/zh.html">
+<link rel="stylesheet" href="style.css"><script defer src="rules.js"></script><script defer src="ui.js"></script>
+</head><body><main>
+<nav><strong><a href="https://github.com/octer-ai/skydive_worker">Octer / skydive_worker</a></strong><a href="./">English</a></nav>
+<div class="eyebrow">飞书 · 发送前检查</div>
+<h1>这张截图，发图片还是发附件？</h1>
+<p>一次检查多个文件。工作台每张图片上限 10 MiB，每个附件上限 30 MiB。</p>
+<div id="drop">
+<strong>把截图、录屏或文档拖到这里</strong>
+<input type="file" id="picker" multiple hidden>
+<button type="button" id="choose">选择文件</button><button type="button" id="sample">试试四个示例</button>
+<small>只在本机检查文件名、大小和浏览器报告的类型。不读文件内容，不上传。</small></div>
+<noscript>本机检查需要启用 JavaScript。</noscript>
+<header><h2 id="summary" role="status"></h2><div id="results" hidden><button id="clear">清空</button></div></header>
+<ul id="list"></ul>
+<small>图片模式支持 PNG、JPEG、GIF 和 WebP。勾号只表示通过工作台的大小和类型检查，实际送达需在飞书核实。1 MiB = 1,048,576 字节。</small>
+<article><strong>同事改了需求，工作台能把录屏原件回到正确的会话吗？</strong><a href="../watch/zh/#handoff">用两个样片实测 →</a></article>
+<footer><a href="../native/#zh">在 Mac 离线试用工作台</a>
+<a href="https://github.com/octer-ai/skydive_worker/blob/8b45223/desk.html#L1297-L1311">查看大小与格式规则</a>
+<a href="https://github.com/octer-ai/skydive_worker/tree/gh-pages/check-files">检查本页源码</a></footer>
+</main></body></html>
