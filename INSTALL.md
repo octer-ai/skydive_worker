@@ -51,6 +51,8 @@ d=$(mktemp -d) && curl -fsSL --retry 3 https://raw.githubusercontent.com/octer-a
 
 ## 1. 确认这台 Mac 能跑 Skydive
 
+使用 Apple 芯片的 Mac 可以在获取源码后[独立检查四个 Swift 程序的架构](docs/architecture-check.md)，无需连接机器人。
+
 在目标 Mac 的**本地图形登录会话**里以日常用户操作，保持联网、唤醒和解锁。不要用 `sudo` 安装工作台。无需飞书桌面客户端、Homebrew、Node.js、额外的模型 API Key 或公网回调地址。
 
 ```bash

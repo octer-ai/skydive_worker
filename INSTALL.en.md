@@ -43,6 +43,8 @@ If you are Codex, perform each step on the target Mac. Skip completed steps afte
 
 ## 1. Check the Mac
 
+On Apple Silicon, you can [check the four Swift binaries](docs/architecture-check.md) after checkout without connecting a bot.
+
 Use the local graphical login as a regular user. Keep the Mac online, awake and unlocked. Use a separate macOS account limited to the work you intend to delegate. No sudo, public webhook or extra model key is required.
 
 ```bash

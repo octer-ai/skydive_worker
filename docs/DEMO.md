@@ -12,6 +12,8 @@ https://github.com/user-attachments/assets/1747b48d-72d7-4c16-9e68-9cac5db12da8
 
 ### Try the edit yourself
 
+[Check file sizes and names before sending](https://octer-ai.github.io/skydive_worker/check-files/) · [在本机检查图片与附件](https://octer-ai.github.io/skydive_worker/check-files/zh.html)
+
 [Download the practice clip and check your export](https://octer-ai.github.io/skydive_worker/cut/). We added a repeat to the narrated 30-second overview. Remove it in your editor, then check six frames in your browser. The file stays on your device. The page also has a two-chat exercise for testing a change of brief with Worker.
 
 ### Full session
