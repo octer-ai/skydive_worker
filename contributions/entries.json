@@ -1,0 +1,42 @@
+[
+  {
+    "number": 11,
+    "handle": "eliasravnkilde",
+    "date": "2026-12-27",
+    "sha": "f24b364b0c3a70fd8a5ebdf808699385659c3d5a",
+    "en": "Attachment names",
+    "zh": "附件名称",
+    "desc": "Tested that one cleaned MOV filename survives staging, upload and chat history.",
+    "detail": "验证带逗号和方向标记的录屏文件名在清理后，从暂存、上传到聊天记录都保持一致。"
+  },
+  {
+    "number": 7,
+    "handle": "VENKATESH7569",
+    "date": "2026-12-23",
+    "sha": "4ca8c718b384135e1bed56b2c997947b53345e3f",
+    "en": "Reply routing",
+    "zh": "会话回复",
+    "desc": "Tested that replying to today’s report leaves yesterday’s request open in the same chat.",
+    "detail": "验证同一会话里回复今天的日报后，昨天的请求仍会保留。"
+  },
+  {
+    "number": 5,
+    "handle": "Ashwani-Kumar-2508",
+    "date": "2026-12-23",
+    "sha": "97f0b5a4f8b2efdc9df608da616b4b23aac4ed73",
+    "en": "Bilingual guides",
+    "zh": "双语指南",
+    "desc": "Explained how to tell whether a daily reminder is queued or has reached Skydive.",
+    "detail": "用同一个日报例子，在中英文指南中解释如何区分排队中和已交给 Skydive 的提醒。"
+  },
+  {
+    "number": 4,
+    "handle": "dantebo3010",
+    "date": "2026-12-23",
+    "sha": "c36114154fae2386f6602bf16183e093ff133ca8",
+    "en": "Month-end schedules",
+    "zh": "月末日程",
+    "desc": "Tested a reminder set for the 31st across New Year and a 28-day February.",
+    "detail": "验证每月 31 日的提醒如何跨年、落到 2 月 28 日，再回到 3 月 31 日。"
+  }
+]
