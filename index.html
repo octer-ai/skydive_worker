@@ -278,6 +278,9 @@ function render(){
  const watch=node('a','',tr('Watch this step · 30s','观看这一步 · 30 秒'))
  watch.href=(en?'watch/':'watch/zh/')+'?t='+(done===2?19:changed?9:0)
  links.prepend(watch)
+ const pocket=node('a','',tr('Play offline on your phone ↗','在手机上离线演练 ↗'))
+ pocket.href='pocket/?lang='+tr('en','zh')
+ links.append(pocket)
  const lab=node('a','',tr('Test real routing ↗','实测消息路由 ↗'))
  lab.href='lab/?lang='+tr('en','zh')+'#xdfrb'
  links.append(lab)

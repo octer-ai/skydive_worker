@@ -1,0 +1,384 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<link rel="alternate" type="text/plain" href="../llms.txt" title="AI documentation index">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data: blob:; manifest-src 'self'; worker-src 'self'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="alternate" type="application/rss+xml" title="skydive_worker EN" href="https://octer-ai.github.io/skydive_worker/feed.en.xml">
+<link rel="alternate" type="application/rss+xml" title="skydive_worker ZH" href="https://octer-ai.github.io/skydive_worker/feed.zh.xml">
+<title>skydive_worker · Pocket Shift</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="theme-color" content="#006d65">
+<meta name="description" content="Try a bilingual, scripted simulation of the open-source Skydive workspace. Handle two teammates’ requests, revise an edit and save a lesson. No account or download.">
+<link rel="canonical" href="https://octer-ai.github.io/skydive_worker/pocket/">
+<link rel="icon" href="icon-192.png">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta property="og:title" content="Two chats. One deadline change. Which file do you send?">
+<meta property="og:description" content="Play a shift at Octer’s skydive_worker desk. Try the simulated workflow in your browser.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://octer-ai.github.io/skydive_worker/preview.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<!-- Browser exercise derived from skydive_worker/desk.html at b9f02cf.
+MIT License
+
+Copyright (c) 2026 Feishu Skydive contributors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+ -->
+<style>
+:root{--ink:#1d2d37;--sub:#556877;--line:#dde4e8;--accent:#006d65;--mist:#e0f2ee;--paper:#f5f8f9;--warm:#946023}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);font:14px/1.5 -apple-system,"PingFang SC",sans-serif;caret-color:var(--accent);display:grid;grid-template-rows:62px minmax(0,1fr);height:100vh}
+main{display:grid;grid-template-columns:clamp(190px,20%,310px) minmax(0,1fr) clamp(282px,32%,560px)}
+button,textarea{font:inherit;color:inherit;border:none;background:none}
+button{cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:6px 9px;border-radius:7px;min-height:30px;flex-shrink:0}
+button:hover{background:#eaf0f3}
+button:disabled{opacity:.48;cursor:default}
+button:focus-visible,textarea:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+textarea{resize:none;display:block;width:100%;padding:10px;line-height:1.7}
+textarea::placeholder{color:#627380}
+textarea:focus-visible{outline:none}
+::selection{background:#b8e8dd}
+[hidden]{display:none!important}
+svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linejoin:round;stroke-linecap:round;flex-shrink:0}
+header,.row,.heading,footer{display:flex;align-items:center;gap:10px}
+header{border-bottom:1px solid var(--line);padding:0 20px;gap:15px}
+h1,h2,p{margin:0}h1{font-size:17px;font-weight:630}h2{font-size:15px;font-weight:600}
+.push{margin-left:auto} .cut{overflow:hidden;white-space:nowrap;text-overflow:ellipsis;min-width:0}
+small,.sub,time,.mini{color:var(--sub);font-size:12px}
+time{font-variant-numeric:tabular-nums;white-space:nowrap}
+.brand{width:34px;height:34px;color:white;background:var(--accent);border-radius:10px;display:grid;place-items:center}
+.brand svg{height:26px;width:26px}
+.dot{display:inline-block;width:7px;height:7px;border-radius:100%;margin-right:6px;background:#138359}
+.warn{color:#915407}.warn .dot{background:#c8862f}
+nav,section,aside{min-width:0;display:flex;flex-direction:column;min-height:0}
+nav{background:var(--paper);border-right:1px solid var(--line)}
+aside{border-left:1px solid var(--line);background:#fcfcf9}
+.heading{padding:0 18px;min-height:52px;border-bottom:1px solid var(--line)}
+nav .heading{border:none}#rooms{padding:0 9px;overflow:auto}
+#clearHistory{margin:auto 10px 10px;justify-content:flex-start;min-height:38px;font-size:13px;color:var(--sub)}
+#clearHistory:enabled:hover{color:#a22d27;background:#faeae8}
+#clearDialog{width:min(418px,86vw)}
+#clearDialog h2{font-size:17px}
+#clearDialog p{margin-top:10px;line-height:1.65}
+#clearDialog .row{justify-content:flex-end;margin-top:20px}
+#clearConfirm{background:#af332d;color:white;padding:7px 15px}
+#clearConfirm:hover{background:#90251f}
+.room{display:flex;gap:10px;width:100%;padding:13px 10px;text-align:left;margin-bottom:3px;border-radius:9px}
+.room.active{background:#d9eee9}.room.active b{color:#005850}
+.room b{font-size:14px;font-weight:560}
+.room .info{min-width:0;flex:1;display:grid;grid-template-columns:minmax(0,1fr);gap:4px}
+.room .row{gap:5px;min-width:0}.room .row time{flex-shrink:0}
+.face{width:37px;height:37px;flex-shrink:0;background:#dfebf8;color:#345a7d;display:grid;place-items:center;font-size:15px;font-weight:550;border-radius:50%}
+.group{border-radius:11px;background:#eee7fa;color:#715491}
+.badge{background:var(--accent);border-radius:14px;min-width:18px;line-height:18px;text-align:center;color:white;font-size:11px;padding:0 5px}
+#stream{overflow:auto;flex:1;padding:16px 20px 8px;overflow-anchor:none}
+.messageText{user-select:text;-webkit-user-select:text;cursor:text}
+#stream button,.meta,.commands{-webkit-user-select:none;user-select:none}
+.copy{font-size:12px;padding:1px 5px;min-height:22px;color:var(--sub)}
+.copy:hover{color:var(--accent);background:var(--mist)}
+.msg{margin-bottom:19px;display:flex;flex-direction:column;align-items:flex-start;gap:5px}
+.meta{gap:8px;color:var(--sub);font-size:12px;max-width:100%}
+.meta strong{font-weight:550;color:var(--ink)}
+.msg.mine{align-items:flex-end}
+.bubble{background:#f0f3f6;padding:10px 14px;white-space:pre-wrap;overflow-wrap:anywhere;max-width:91%;border-radius:3px 13px 13px 13px;font-size:15px;line-height:1.6}
+.mine .bubble{background:var(--mist);border-radius:13px 3px 13px 13px}
+.bubble button{background:#ffffffa0;max-width:100%;word-break:break-all;text-align:left}
+.bubble button:hover{background:white}
+.primary{padding:7px 16px;background:var(--accent);color:white;font-weight:550;font-size:14px}
+.primary:hover{background:#005951}
+.primary:disabled{background:#829298}
+.task{display:flex;align-items:flex-start;gap:6px;padding:7px 2px;border-bottom:1px solid #e5eaeb}
+
+body{grid-template-rows:auto auto minmax(0,1fr);font-family:system-ui,sans-serif;height:100dvh;min-height:570px}
+header{min-height:60px}.brand svg{width:22px}h1{letter-spacing:-.4px}
+#guide{background:#123832;color:#f0fbf8;padding:14px 20px;display:flex;align-items:center;gap:18px}
+#stage{color:#91e2ca;font-variant-numeric:tabular-nums;white-space:nowrap}#tip{font-size:15px}
+#demo{font-size:12px;color:var(--accent);background:var(--mist);border-radius:5px;padding:4px 8px}
+#actions{padding:14px 20px;border-top:1px solid var(--line);display:grid;gap:9px}
+#actions button{min-height:40px;border:1px solid var(--accent)}
+#actions button:not(.primary){color:var(--accent)}
+#feedback{color:#874508}#feedback:empty{display:none}
+#entries{padding:0 14px;overflow:auto}
+.task{padding:14px 0;gap:10px}.task b{font-size:13px}
+.task p{font-size:13px;color:var(--sub);margin-top:3px}
+.tick{width:18px;flex:none;height:18px;border:1px solid #9baaa5;border-radius:5px;display:grid;place-items:center;font-size:11px;margin-top:2px}
+.done .tick{background:var(--accent);color:white;border-color:transparent}
+#memory{margin:16px;padding:14px;background:#e5f4ef;border-radius:10px;color:#0c534b;font-size:13px}
+#memory p{margin-top:6px}#memory button{border:1px solid #63988d;text-align:left;justify-content:start;width:100%;font-size:13px;margin-top:9px}
+#memory button:hover{background:white}
+a{color:var(--accent);font-weight:600}
+#more{margin:auto 16px 16px;font-size:12px;padding-top:16px}
+button{touch-action:manipulation}
+@media(max-width:820px){
+ body{display:block;height:auto;min-height:0}main{display:block}
+ header{flex-wrap:wrap;padding:9px 12px;gap:7px}#demo{order:4;width:100%;text-align:center}
+ .brand{display:none}#guide{padding:10px 14px;align-items:start;gap:10px}
+ #tip{font-size:14px}#rooms{display:flex;gap:6px;padding:6px}.room{padding:9px;gap:6px;margin:0;flex:1;min-width:0}
+ .room .face,.room time,nav .heading{display:none}.heading{min-height:38px;padding:0 12px}
+ #stream{max-height:34vh;min-height:140px;flex:auto;padding:10px 12px 0}
+ .bubble{font-size:14px;padding:7px 10px}.msg{margin-bottom:10px}#actions{padding:9px 12px;gap:5px}
+ #actions button{min-height:36px}aside{border-top:1px solid var(--line)}.task{padding:8px 0}
+ #memory{margin:10px 12px}#more{padding-top:8px}
+}
+#more{display:grid;gap:9px}
+#more .row{flex-wrap:wrap;gap:8px 16px}
+#more a{text-underline-offset:3px}
+#more .sub{line-height:1.5}
+aside{overflow:auto}
+#entries{flex-shrink:0}
+nav .intro{margin:auto 18px 20px;line-height:1.6;color:var(--sub);font-size:13px}
+nav .intro b{display:block;color:var(--ink);margin-bottom:5px}
+#actions a{display:block;text-align:center;padding:10px 6px}
+#actions a.primary{border-radius:7px;text-decoration:none}
+header .wordmark{color:var(--ink);font-weight:700;text-decoration:none}
+@media(max-width:820px){nav .intro{display:none}#more .row{gap:10px 20px}#more a{padding:5px 0}}
+@media(max-height:670px) and (min-width:821px){body{min-height:610px}#memory{margin:10px}#more{margin: auto 12px 8px}#actions{padding:8px 14px}}
+#share{width:min(440px,92vw);border:none;border-radius:18px;color:var(--ink);padding:22px}
+#share::backdrop{background:#041e2e8c}#share p{margin:10px 0;line-height:1.6}
+#share input{font-size:16px;border:1px solid #92b5ab;padding:9px;width:100%;margin:5px 0 12px}
+#share button,.row button{min-height:40px}
+#passButton{color:#006d65;background:#ddf3ed}
+#more .row{flex-wrap:wrap}aside{overflow:auto}
+@media(max-width:820px){header{justify-content:space-between}header h1{font-size:16px}header button{padding:6px 5px;min-height:40px}#passButton{order:5;width:100%;min-height:35px}#actions button,#memory button{min-height:44px}}
+</style>
+<header><div class="brand"><svg viewBox="0 0 28 28"><path d="M4 14a10 10 0 1 1 5 8.66L4 24l1.3-5"/><path d="M9 14l3 3 7-7" stroke-width="2.4"/></svg></div>
+<h1><a class="wordmark" href="https://github.com/octer-ai/skydive_worker">skydive_worker</a></h1><span id="demo"></span><button class="push" id="reset"></button><button id="language"></button><button id="passButton"></button></header>
+<dialog id="share" aria-labelledby="shareTitle">
+<h2 id="shareTitle">Pocket Shift</h2><p id="shareHint"></p>
+<input id="pass" readonly><div class="row"><button class="primary" id="shareLink"></button>
+<button id="sendLink"></button><button class="push" id="close"></button></div>
+<p id="copied" role="status"></p><p id="saveInfo"></p><a id="return" hidden></a>
+</dialog>
+<div id="guide" role="status"><b id="stage"></b><p id="tip"></p></div>
+<main>
+<nav><div class="heading"><h2 id="chats"></h2><span class="push sub" id="total"></span></div><div id="rooms"></div><div class="intro" id="intro"></div></nav>
+<section><div class="heading"><h2 id="who"></h2><span id="mode" class="sub push"></span></div>
+<div id="stream" role="log"></div><div id="actions"></div></section>
+<aside><div class="heading"><h2 id="log"></h2><span class="push sub" id="count"></span></div>
+<div id="entries"></div><div id="memory"></div><div id="more"><a href="../watch/">Watch the 30-second demo</a> · <a href="../watch/zh/">观看中文演示</a></div></aside>
+</main>
+<noscript>This exercise needs JavaScript. 本演练需要启用 JavaScript。</noscript>
+<script>
+'use strict'
+const $=id=>document.getElementById(id)
+const params=new URLSearchParams(location.search)
+const language=params.get('lang')
+let en=language==='en'||(language!=='zh'&&!navigator.language.startsWith('zh')),chat='Mia',lastRooms,started,logged,changed,sent,quoteTime,quoted,saved,warning
+const tr=(e,z)=>en?e:z
+const clock=t=>t
+const uiText=s=>tr(' pending',s)
+function change(id){chat=id;warning=null;render()}
+function node(tag,cls,text){
+ const e=document.createElement(tag);e.className=cls
+ if(text!=null)e.textContent=text
+ return e
+}
+function button(text,fn,cls=''){
+ const e=node('button',cls,text);e.onclick=fn;return e
+}
+function drawRooms(s){
+ const signature=JSON.stringify([chat,s.rooms])
+ if(signature===lastRooms)return
+ lastRooms=signature
+ const list=$('rooms');list.replaceChildren()
+ const unread=s.rooms.reduce((n,r)=>n+(r.unread||0),0)
+ $('total').textContent=unread?unread+uiText(' 条待处理'):''
+ for(const r of s.rooms){
+  const b=button('',()=>change(r.chat),'room'+(chat===r.chat?' active':''))
+  const avatar=node('div','face')
+  if(r.kind==='group'){avatar.classList.add('group');avatar.append(icon('group'))}
+  else avatar.textContent=Array.from(r.title)[0]
+  const info=node('div','info'),top=node('div','row'),bottom=node('div','row')
+  top.append(node('b','cut',r.title),node('time','push',clock(r.stamp)))
+  bottom.append(node('span','sub cut',r.preview||(r.more?uiText('查看历史消息'):uiText('暂无消息'))))
+  if(r.unread)bottom.append(node('span','badge push',r.unread))
+  info.append(top,bottom);b.append(avatar,info);list.append(b)
+ }
+ if(!s.rooms.length)list.append(node('p','empty',uiText('暂无会话')))
+}
+
+function reset(){chat='Mia';started=logged=changed=sent=quoted=saved=false;warning=null;render()}
+function act(fn){warning=null;fn();render()}
+function warn(e,z){warning=[e,z]}
+function render(){
+ document.documentElement.lang=tr('en','zh-CN')
+ $('demo').textContent=tr('Guided simulation · No messages sent','模拟演练 · 不会实际发送')
+ document.title=tr('Take a shift with skydive_worker · Octer','换你来值班 · Octer skydive_worker')
+ $('intro').replaceChildren(node('b','',tr('A desk for Skydive','给 Skydive 一张办公桌')),node('p','',tr('In this exercise you play Peter. In the Mac app, Skydive reads incoming Feishu requests and uses the work log to pick up where it left off.','这次你来扮演 Peter。实际使用时，Skydive 在 Mac 上读取飞书请求，根据工作日志接着处理未完成的工作。')))
+ $('reset').textContent=tr('Restart','重来')
+ $('language').textContent=tr('中文','English')
+ $('chats').textContent=tr('Chats','会话')
+ $('who').textContent=chat
+ $('mode').textContent=tr('You are Peter','你是 Peter')
+ $('log').textContent=tr('Work log','工作日志')
+ const tasks=+started + +logged,done=+sent + +quoted
+ $('count').textContent=done+' / '+tasks+tr(' done',' 已完成')
+ const stage=!started?1:!logged?2:!sent||!quoted?3:!saved?4:5
+ $('stage').textContent='0'+stage+' / 05'
+ $('tip').textContent=[
+ tr('Take the edit. A second teammate will interrupt you.','先接下剪辑任务。另一位同事随后会打断你。'),
+ tr('Open Ben’s chat and log his quote request without dropping the edit.','打开 Ben 的会话，记下比价任务，保留手上的剪辑进度。'),
+ !sent&&!quoted?tr('Mia moved the event. Ben needs a price comparison. Reply to both in their own chats, in either order.','Mia 改期了，Ben 在等比价。分别回到两人的会话里交付，先做哪件都可以。'):!sent?tr('Go back to Mia and check the new date.','回到 Mia 的会话，核对改后的日期。'):tr('Ben is still waiting. Return to his chat.','Ben 还在等，回到他的会话。'),
+ tr('Both replies are in. Choose what to keep in Self-Evolving Memory.','两条回复都已送达。去自进化记忆里选择值得保留的经验。'),
+ tr('Two chats, two separate deliveries and a check for next time. Restart to try a different order.','两个会话分别交付，留下一条下次可用的经验。重来可以换个顺序试试。')
+ ][stage-1]
+ const mia=[['09:00',tr('Cut the promo. Keep the September 12 ending.','剪一版预告片，保留 9 月 12 日的片尾。')]]
+ if(started)mia.push(['09:01',tr('I’m working on the rough cut.','我在剪初版了。'),true])
+ if(changed)mia.push(['09:03',tr('Date change! September 19. Send only the revised MP4.','改期了！9 月 19 日。只发新版 MP4。')])
+ if(sent)mia.push(['09:05',tr('I checked the last frame. Here is the new cut.','已核对最后一帧，这是新版。')+'\n↳ Late-Set-0919.mp4',true])
+ const ben=[['09:02',tr('Compare lunch quotes. Pine $470, Cedar $509.20. Our budget is $500.','帮我比午餐报价。Pine 470 美元，Cedar 509.20 美元。预算 500 美元。')]]
+ if(logged)ben.push(['09:02',tr('I’ll check the difference and what’s left.','我算一下差价和余款。'),true])
+ if(quoted)ben.push([quoteTime,tr('Pine saves $39.20 and leaves $30 in the budget.','选 Pine 能省 39.20 美元，预算还剩 30 美元。'),true])
+ const records=started?{Mia:mia,Ben:ben}:{Mia:mia}
+ lastRooms=null
+ drawRooms({rooms:Object.entries(records).map(([title,arr])=>({chat:title,title,stamp:arr.at(-1)[0],preview:arr.at(-1)[1],unread:+(title==='Mia'?!sent:!quoted)}))})
+ const stream=$('stream');stream.replaceChildren()
+ for(const [stamp,text,mine] of records[chat]){
+  const line=node('article','msg'+(mine?' mine':'')),meta=node('div','row meta')
+  meta.append(node('strong','',mine?'Peter':chat),node('time','',stamp))
+  line.append(meta,node('div','bubble',text));stream.append(line)
+ }
+ stream.scrollTop=stream.scrollHeight
+ const actions=$('actions');actions.replaceChildren()
+ const option=(label,fn,primary=true)=>actions.append(button(label,()=>act(fn),primary?'primary':''))
+ if(!started)option(tr('Start the rough cut','开始粗剪'),()=>started=true)
+ else if(!logged){
+  if(chat==='Mia')option(tr('Read Ben’s message →','查看 Ben 的消息 →'),()=>chat='Ben')
+  else option(tr('Acknowledge & add a second to-do','回复收到，另建一条待办'),()=>logged=changed=true)
+ }else if(chat==='Mia'&&!sent){
+  option(tr('Send the Sep 12 export','发 9 月 12 日的旧版'),()=>warn('Hold on. Read Mia’s last message. Nothing sent.','先看 Mia 的最后一条消息。旧版没有发出。'),false)
+  option(tr('Check the end card & send Sep 19 only','核对片尾，只发 9 月 19 日版'),()=>sent=true)
+ }else if(chat==='Ben'&&!quoted){
+  option(tr('Reply with the comparison','回复报价和差额'),()=>{quoteTime=sent?"09:06":"09:04";quoted=true})
+ }else if(!sent||!quoted)option(tr('Resume ','继续处理 ')+(sent?'Ben':'Mia')+tr('’s request',' 的任务'),()=>chat=sent?'Ben':'Mia')
+ else if(!saved)option(tr('Choose a lesson ↓','选择要记住的经验 ↓'),()=>{$('memory').scrollIntoView({block:'center'});$('memory').tabIndex=-1;$('memory').focus()})
+ else {
+  actions.append(out(tr('Try it on your Mac ↗','去 Mac 上试用 ↗'),tr('/blob/main/INSTALL.en.md','/blob/main/INSTALL.md'),'primary'))
+  actions.append(out(tr('Which chat would you connect?','你希望接入哪个聊天工具？'),'/issues/1'))
+ }
+ const entries=$('entries');entries.replaceChildren()
+ function task(name,progress,completed){
+  const row=node('div','task'+(completed?' done':'')),body=node('div','')
+  body.append(node('b','',name),node('p','',progress));row.append(node('span','tick',completed?'✓':''),body);entries.append(row)
+ }
+ if(started)task('Mia · '+tr('Promo','预告片'),sent?tr('Sept 19 cut delivered','9 月 19 日版已交付'):changed?tr('Sept 12 → Sept 19. Replace the ending.','9 月 12 日 → 19 日，替换片尾。'):tr('Rough cut in progress','粗剪中'),sent)
+ if(logged)task('Ben · '+tr('Lunch','午餐比价'),quoted?tr('Quote comparison delivered','差价和余款已回复'):tr('Compare two quotes. Reply here.','比较两份报价，回复原会话。'),quoted)
+ const mem=$('memory');mem.replaceChildren(node('b','',tr('Self-Evolving Memory','自进化记忆')))
+ const lesson=tr('After a date change, check the exported ending against the latest brief.','临时改期，交付前按最新消息核对导出文件的片尾。')
+ if(done===2&&!saved){
+  mem.append(button(tr('Always use September 19.','以后都用 9 月 19 日。'),()=>act(()=>warn('A date can change again. Which check could you reuse?','日期还会改，哪条检查可以复用？'))),button(lesson,()=>act(()=>saved=true)))
+ }else mem.append(node('p','',saved?'✓ '+lesson:tr('Complete both requests to save a lesson for this session.','完成两件事后，可以在本次演练中保留一条经验。')))
+ const feedback=node('p','warn',warning?tr(...warning):'');feedback.id='feedback';feedback.setAttribute('role','alert')
+ if(done===2)mem.append(feedback);else actions.append(feedback)
+ const links=node('div','row')
+ links.append(out(tr('GitHub ↗','项目主页 ↗'),''),out(tr('Mac recording ↗','Mac 实录 ↗'),'/blob/main/docs/DEMO.md'))
+ const video=node('a','',tr('Watch 30s ↗','30 秒实录 ↗'))
+ video.href='https://octer-ai.github.io/skydive_worker/watch/'+tr('','zh/')
+ links.append(video)
+ $('more').replaceChildren(links,node('p','sub',tr('Simulated exercise. No AI or real messages. Project links require internet. Octer RSI is planned.','模拟演练，无 AI 或真实收发。项目链接需联网。计划接入 Octer RSI。')))
+ updatePocket()
+}
+function out(label,path,cls=''){
+ const a=node('a',cls,label)
+ a.href='https://github.com/octer-ai/skydive_worker'+path
+ a.target='_blank';a.rel='noopener'
+ return a
+}
+$('language').onclick=()=>{en=!en;render()}
+$('reset').onclick=reset
+// No names, message content or arbitrary URL text are imported into the page.
+const stages=['new','edit','changed','quote','sent','both','reverse','done','reverse-done']
+function stageName(){
+ if(!started)return 'new'
+ if(!logged)return 'edit'
+ if(!sent&&!quoted)return 'changed'
+ if(!sent)return 'quote'
+ if(!quoted)return 'sent'
+ if(quoteTime==='09:04')return saved?'reverse-done':'reverse'
+ return saved?'done':'both'
+}
+function resume(key){
+ const [stage,who,lang]=key.split('.')
+ if(!stages.includes(stage)||!['Mia','Ben'].includes(who)||!['en','zh'].includes(lang))return reset()
+ started=stage!=='new'
+ logged=changed=!['new','edit'].includes(stage)
+ quoted=logged&&!['changed','sent'].includes(stage)
+ sent=logged&&!['changed','quote'].includes(stage)
+ saved=stage.endsWith('done')
+ quoteTime=stage==='quote'||stage.startsWith('reverse')?'09:04':'09:06'
+ chat=started?who:'Mia'
+ en=language?language==='en':lang==='en'
+ warning=null
+ render()
+}
+const slot='octer.pocket.v1'
+let shared=Boolean(location.hash), cached=false, local=true
+const current=()=>[stageName(),chat,tr('en','zh')].join('.')
+function updatePocket(){
+ if(!shared)try{localStorage.setItem(slot,current())}catch{local=false}
+ const url=new URL('./',location.href)
+ url.hash=current()
+ $('pass').value=url.href
+ $('passButton').textContent=tr('Pass this shift','交给同事')
+ $('shareHint').textContent=tr('Only the practice step, open chat and language travel in the link. A shared shift opens separately from your own.','链接只包含演练步骤、当前模拟会话和语言。接力题与个人进度分开。')
+ $('shareLink').textContent=tr('Copy link','复制链接')
+ $('sendLink').hidden=!navigator.share
+ $('sendLink').textContent=tr('Share…','分享…')
+ $('return').hidden=!shared
+ $('return').textContent=tr('Return to my shift','回到自己的进度')
+ $('return').href=new URL('./',location.href).href
+ $('saveInfo').textContent=tr('Add to Home Screen or install from your browser. Check for “Offline ready” before disconnecting. App links and video require internet.','从浏览器添加到主屏幕或安装。看到「可离线演练」后可断网。项目链接和视频仍需联网。')
+ $('pass').setAttribute('aria-label',tr('Shift link','接力链接'))
+ $('close').textContent=tr('Close','关闭')
+ $('copied').textContent=''
+ const off=cached?tr('Offline ready','可离线演练'):tr('Online version','在线版')
+ $('demo').textContent=tr('Practice · ','演练 · ')+off+(shared?tr(' · Shared',' · 接力'):local?tr(' · Auto-saved',' · 自动保存'):'')
+}
+$('passButton').onclick=()=>$('share').showModal()
+$('close').onclick=()=>$('share').close()
+$('shareLink').onclick=async()=>{
+ try{await navigator.clipboard.writeText($('pass').value);$('copied').textContent=tr('Link copied','已复制链接')}
+ catch{$('pass').select();$('copied').textContent=tr('Copy the selected link','请手动复制选中的链接')}
+}
+$('sendLink').onclick=async()=>{
+ try{await navigator.share({title:'skydive_worker · Pocket Shift',url:$('pass').value})}
+ catch(error){if(error.name!=='AbortError')$('copied').textContent=tr('Use Copy link','请使用复制链接')}
+}
+function restore(){
+ shared=Boolean(location.hash)
+ let progress=location.hash.slice(1)
+ if(!shared)try{progress=localStorage.getItem(slot)}catch{local=false}
+ if(progress)resume(progress)
+ else reset()
+}
+window.addEventListener('hashchange',restore)
+restore()
+if('serviceWorker' in navigator){
+ navigator.serviceWorker.register('./sw.js',{scope:'./'}).then(()=>navigator.serviceWorker.ready).then(async reg=>{
+   if(reg.scope===new URL('./',location.href).href){
+     cached=true
+     updatePocket()
+   }
+ }).catch(()=>{})
+}
+</script>
+</html>

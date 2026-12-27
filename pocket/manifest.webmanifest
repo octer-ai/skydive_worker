@@ -1,0 +1,17 @@
+{
+  "id": "./",
+  "name": "skydive_worker · Pocket Shift",
+  "short_name": "Pocket Shift",
+  "description": "Practice keeping two team requests separate through a deadline change. Play offline and pass a simulated shift to another person.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "theme_color": "#006d65",
+  "background_color": "#f5f8f9",
+  "categories": ["education", "productivity"],
+  "icons": [
+    {"src":"icon-192.png","sizes":"192x192","type":"image/png","purpose":"any"},
+    {"src":"icon-512.png","sizes":"512x512","type":"image/png","purpose":"any"},
+    {"src":"icon-512.png","sizes":"512x512","type":"image/png","purpose":"maskable"}
+  ]
+}
