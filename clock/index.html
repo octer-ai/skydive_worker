@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Two chats, six minutes · Octer skydive_worker</title>
+<meta name="description" content="A six-minute calendar exercise to test how your AI teammate handles a change of plan. No booking or live chat connection.">
+<style>
+*{box-sizing:border-box}body{margin:auto;padding:22px clamp(15px,5vw,48px) 50px;max-width:850px;background:#fcfaf5;color:#152d2b;font:16px/1.55 system-ui,sans-serif}
+nav,header,.row{display:flex;justify-content:space-between;gap:12px;align-items:baseline;flex-wrap:wrap}
+nav{padding:0 0 17px;border-bottom:1px solid #cacaaf;margin-bottom:32px;font-weight:650}
+a{color:#006757;text-underline-offset:4px}nav a{text-decoration:none}h1{font-size:clamp(32px,6vw,50px);letter-spacing:-.045em;line-height:1.15;margin:.2em 0}h2{font-size:1.1rem;margin:0}small,time{font:600 14px/1.5 ui-monospace,monospace;color:#006855}form{border-radius:16px;background:#163936;color:white;padding:20px;margin:22px 0}button,input{font:inherit;max-width:100%}input[type=datetime-local],button{border-radius:8px;border:0;padding:10px 12px;color:#133534;background:white}input[type=datetime-local]{display:block;margin:5px 0 12px;width:100%;min-width:0}label{min-width:0}button{cursor:pointer;background:#d3fa9c;font-weight:650}p{margin:.6em 0}form p,footer{font-size:14px}form p{color:#d3e1db}section,details{border-top:1px solid #cacaaf;padding:18px 0;scroll-margin-top:14px}section:target{background:#e2f2e9;box-shadow:0 0 0 10px #e2f2e9;border-radius:6px;border-color:transparent}section p{user-select:all}summary{font-weight:650;cursor:pointer}footer{margin-top:20px}time{font-variant-numeric:tabular-nums}strong{color:#0c5c50}form output{display:block;color:#f6e29e}input[type=checkbox]{accent-color:#60cd9d}
+</style></head><body>
+<nav><a href="https://github.com/octer-ai/skydive_worker">Octer / skydive_worker</a><a id="lang" href="?lang=zh">简体中文</a></nav>
+<main><small id="eyebrow"></small><h1></h1><p id="intro"></p>
+<form><div class="row"><label><span id="when"></span><input type="datetime-local" id="date" required></label><button id="download"></button></div>
+<label><input type="checkbox" id="alarm"> <span id="opt"></span></label><p id="info"></p><output id="status" role="status"></output></form>
+<p id="guide"></p><div id="events"></div>
+<details id="step3"><summary></summary><p id="key"></p><p id="note"></p></details>
+<footer><p id="memory"></p><div class="row"><a id="briefs"></a><a id="project" href="https://github.com/octer-ai/skydive_worker"></a></div></footer>
+</main><script src="clock.js"></script><script src="page.js"></script></body></html>
