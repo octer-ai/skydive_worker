@@ -1,0 +1,16 @@
+[build-system]
+requires = ["setuptools>=77", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "octer-worker-retry"
+version = "0.1.0"
+requires-python = ">=3.9"
+description = "Two attachments and one failed upload. Try a skydive_worker recovery locally."
+license = "MIT"
+license-files = ["LICENSE"]
+
+[project.urls]
+Source = "https://github.com/octer-ai/skydive_worker/tree/gh-pages/retry"
+[project.scripts]
+worker-retry = "worker_retry.practice:main"

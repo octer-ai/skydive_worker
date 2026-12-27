@@ -1,0 +1,13 @@
+{"version": 2, "width": 72, "height": 20, "timestamp": 1798410610, "env": {"SHELL": "/bin/sh", "TERM": "xterm-256color"}, "title": "skydive_worker | zh"}
+[0.007714, "o", "  $ worker-retry --zh --choose 2\r\n"]
+[1.207628, "o", "Octer / skydive_worker    交付演练\r\n本地 SQLite，模拟收发。无需聊天账号。\r\n任务：把 notes.txt 和 cut.MOV 发到当前会话。\r\n"]
+[1.225413, "o", "cut.MOV 上传失败，尚未提交这条回复。\r\n"]
+[1.226287, "o", "模拟收件箱：notes.txt\r\n原任务：待处理\r\n\r\n1  仅重试 cut.MOV   2  重新建一批，全部发送   3  停止\r\n\r\n"]
+[1.233392, "o", "模拟收件箱：notes.txt + notes.txt + cut.MOV\r\n原任务：已处理\r\n任务已处理，但 notes.txt 重复送达。\r\n记忆：只补发确认缺失的部分。\r\n如果是提交回复后超时，先核实送达情况。\r\n"]
+[7.250498, "o", "\r\n  $ worker-retry --zh --choose 1\r\n"]
+[8.450345, "o", "Octer / skydive_worker    交付演练\r\n本地 SQLite，模拟收发。无需聊天账号。\r\n任务：把 notes.txt 和 cut.MOV 发到当前会话。\r\n"]
+[8.462728, "o", "cut.MOV 上传失败，尚未提交这条回复。\r\n"]
+[8.463094, "o", "模拟收件箱：notes.txt\r\n原任务：待处理\r\n\r\n1  仅重试 cut.MOV   2  重新建一批，全部发送   3  停止\r\n\r\n"]
+[8.466018, "o", "模拟收件箱：notes.txt + cut.MOV\r\n原任务：已处理\r\n两份文件各送达一次。\r\n"]
+[8.466046, "o", "记忆：只补发确认缺失的部分。\r\n如果是提交回复后超时，先核实送达情况。\r\n"]
+[14.483878, "o", "\r\n"]
