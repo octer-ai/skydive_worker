@@ -32,3 +32,21 @@ share.onclick=async()=>{
  try{await navigator.clipboard.writeText(link);statusLine.textContent=(zh?'已复制片段链接 · ':'Chapter link copied · ')+steps[Math.max(0,selected)].querySelector('time').textContent}
  catch{statusLine.textContent=link}
 }
+
+// Freeze the selected chapter so the handoff code stays still while scanning.
+const phone=document.querySelector('.phone')
+if(phone){
+ const transfer=document.getElementById('transfer')
+ const lang=zh?'zh':'en'
+ function freeze(){
+   v.pause()
+   mark()
+   const state=['new.Mia','changed.Mia','both.Ben'][selected]
+   transfer.href='https://octer-ai.github.io/skydive_worker/pocket/#'+state+'.'+lang
+   transfer.querySelector('img').src=(zh?'../':'')+'shift-'+lang+'-'+selected+'.png'
+   transfer.querySelector('span').textContent=steps[selected].querySelector('time').textContent+' · '+steps[selected].dataset.label
+ }
+ phone.addEventListener('toggle',()=>{if(phone.open)freeze()})
+ v.addEventListener('play',()=>{phone.open=false})
+ v.addEventListener('seeked',()=>{if(phone.open&&v.paused)freeze()})
+}
