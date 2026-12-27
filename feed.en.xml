@@ -7,6 +7,13 @@
     <language>en</language>
     <atom:link href="https://octer-ai.github.io/skydive_worker/feed.en.xml" rel="self" type="application/rss+xml" />
     <item>
+      <title>Break a MOV upload for a teammate to fix</title>
+      <link>https://octer-ai.github.io/skydive_worker/repair/</link>
+      <guid isPermaLink="true">https://octer-ai.github.io/skydive_worker/repair/</guid>
+      <description>Run a real Python test from skydive_worker PR #11 in the browser. Introduce one to four faults and share the case. The test uses a one-byte fixture and mocked Feishu calls.</description>
+      <pubDate>Sun, 27 Dec 2026 14:27:30 +0800</pubDate>
+    </item>
+    <item>
       <title>Zero pending, wrong deadline</title>
       <link>https://octer-ai.github.io/skydive_worker/desk/?check=1</link>
       <guid isPermaLink="true">https://octer-ai.github.io/skydive_worker/desk/?check=1</guid>
