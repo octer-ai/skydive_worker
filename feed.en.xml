@@ -7,6 +7,13 @@
     <language>en</language>
     <atom:link href="https://octer-ai.github.io/skydive_worker/feed.en.xml" rel="self" type="application/rss+xml" />
     <item>
+      <title>Same text. Still a new request?</title>
+      <link>https://octer-ai.github.io/skydive_worker/pairs/</link>
+      <guid isPermaLink="true">https://octer-ai.github.io/skydive_worker/pairs/</guid>
+      <description>Eight inbox decisions in shuffled order. Change one fact in each pair and compare your answers with the open-source worker.</description>
+      <pubDate>Tue, 29 Dec 2026 06:34:11 +0800</pubDate>
+    </item>
+    <item>
       <title>Two replies sent. One date wrong.</title>
       <link>https://octer-ai.github.io/skydive_worker/desk/?rewind=1</link>
       <guid isPermaLink="true">https://octer-ai.github.io/skydive_worker/desk/?rewind=1</guid>

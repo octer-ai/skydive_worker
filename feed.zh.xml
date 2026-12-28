@@ -7,6 +7,13 @@
     <language>zh-cn</language>
     <atom:link href="https://octer-ai.github.io/skydive_worker/feed.zh.xml" rel="self" type="application/rss+xml" />
     <item>
+      <title>同一句话，还要再回一次吗？</title>
+      <link>https://octer-ai.github.io/skydive_worker/pairs/zh.html</link>
+      <guid isPermaLink="true">https://octer-ai.github.io/skydive_worker/pairs/zh.html</guid>
+      <description>八道题，乱序出场。每组只改一个条件，答完再对照开源工作台的实际处理结果。</description>
+      <pubDate>Tue, 29 Dec 2026 06:34:11 +0800</pubDate>
+    </item>
+    <item>
       <title>两份回复都发出去了，有一个日期错了。</title>
       <link>https://octer-ai.github.io/skydive_worker/desk/?rewind=1&amp;lang=zh</link>
       <guid isPermaLink="true">https://octer-ai.github.io/skydive_worker/desk/?rewind=1&amp;lang=zh</guid>
