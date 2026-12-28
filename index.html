@@ -298,6 +298,11 @@ function render(){
   boardLink.href='handoff/'+tr('','zh.html')
   links.prepend(boardLink)
  }
+ if(done===2){
+  const undoLink=node('a','',tr('Fix one stale reply in the practice desk →','去工作台回退一次错误回复 →'))
+  undoLink.href='desk/?rewind=1&lang='+tr('en','zh')
+  links.prepend(undoLink)
+ }
  if(saved||done===2){
   const drill=node('a','',tr('Test memory with two spreadsheets ↗','用两份表格实测记忆 ↗'))
   drill.href='memory/?lang='+tr('en','zh')

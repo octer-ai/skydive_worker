@@ -7,6 +7,13 @@
     <language>en</language>
     <atom:link href="https://octer-ai.github.io/skydive_worker/feed.en.xml" rel="self" type="application/rss+xml" />
     <item>
+      <title>Two replies sent. One date wrong.</title>
+      <link>https://octer-ai.github.io/skydive_worker/desk/?rewind=1</link>
+      <guid isPermaLink="true">https://octer-ai.github.io/skydive_worker/desk/?rewind=1</guid>
+      <description>Rewind a simulated shift to just before the wrong reply. Keep the other receipt, correct the poster date and save one check in trial memory. This exercise runs locally in a browser tab.</description>
+      <pubDate>Tue, 29 Dec 2026 02:33:05 +0800</pubDate>
+    </item>
+    <item>
       <title>One call. Four ways to get it wrong.</title>
       <link>https://octer-ai.github.io/skydive_worker/recall/</link>
       <guid isPermaLink="true">https://octer-ai.github.io/skydive_worker/recall/</guid>

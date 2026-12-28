@@ -6,6 +6,16 @@ Read Mia’s request. Move her deadline before replying. Reply to the new poster
 
 先读 Mia 的消息，让她改期。回复新的海报需求，再到 Ben 的会话确认邀请函日期。分别勾选待办，在试用记忆里写下下次处理改期的方法。
 
+## Rewind a stale reply
+
+[Open a failed shift](https://octer-ai.github.io/skydive_worker/desk/?rewind=1) · [回到出错前](https://octer-ai.github.io/skydive_worker/desk/?rewind=1&lang=zh)
+
+Both people got Thursday. In the desktop browser exercise, **Rewind trial** restores a SQLite backup taken after Ben’s reply and before Mia’s. Read the new date in Mia’s chat, reply with the weekday alone, complete the poster task and save the rule shown above the desk. The checkpoint resets later edits and drafts. Real messages cannot be recalled this way.
+
+两个人都收到了周四的答复。点「回退练习」，本页会恢复到已回复 Ben、还没回复 Mia 的状态。根据 Mia 的新消息只回复星期几，勾选海报待办，再把页面提示的规则保存到试用记忆。回退会丢弃存档点后的试用修改和草稿，不能撤销真实消息。
+
+[Checkpoint source](rewind.py) · [Reproduce both languages with Pyodide](eval/rewind.mjs)
+
 ## How the trial works
 
 The page loads the Mac [practice kit](../native/kit) and replaces its WebKit message bridge with a dedicated Web Worker. The worker runs the same Python Session and SQLite store via [Pyodide](https://pyodide.org/). The browser requests the runtime from jsDelivr. Use synthetic text only. The trial has no bot, AI calls, outbound delivery or persistent settings. It does not execute schedules. Reloading resets the session. Desktop layout works best at 960 px or wider.

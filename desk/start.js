@@ -19,7 +19,8 @@ set('notice','Use fictional text only. Replies and Self-Evolving Memory stay in 
 set('source','Source ↗','查看源码 ↗')
 set('mac','Mac version','Mac 试用版')
 el('mac').href+=tr('#en','#zh')
-const challenge=new URLSearchParams(location.search).get('check')==='1'
+const rewind=new URLSearchParams(location.search).get('rewind')==='1'
+const challenge=rewind||new URLSearchParams(location.search).get('check')==='1'
 const goal=tr(
   'Select “Move Mia’s deadline” before sending. Reply once per chat with just the latest weekday in full. Check off both tasks. Save this exact rule in Trial memory: Check each chat for the latest date.',
   '先点「让 Mia 改期」。每个会话只回一次，只写最新的星期几（格式如「周一」）。勾选两项待办，在试用记忆里原样保存这句规则「逐个会话核对最新日期。」'
@@ -35,6 +36,23 @@ if(challenge){
   el('brief').textContent=goal
   set('mode','Test · replies simulated','挑战 · 模拟回复')
 }
+if(rewind){
+  el('lang').href=tr('?rewind=1&lang=zh','?rewind=1&lang=en')
+  set('mode','Simulated shift','模拟交接')
+  set('kicker','An inbox at zero　/　One stale reply','待处理为零　/　一个日期回错了')
+  document.querySelector('h1').textContent=tr('Two replies went out. One date was wrong.','两个同事都收到了回复，有一个日期错了。')
+  set('brief','Ben got the right answer. Mia moved her deadline, but the reply still says Thursday. Rewind to just before that reply, fix it and save one lesson.','Ben 的回复正确。Mia 临时改了日期，回复里却仍写着周四。退回到发送前，改正那一条，留下一个下次能用的检查方法。')
+  set('tech','Try the Mac practice interface in this tab. All chats are fictional. Rewind resets trial changes and drafts to a saved point. It cannot recall live messages.','在浏览器操作 Mac 试用界面。会话全为虚构。回退会将试用内容与草稿重置到练习存档，无法撤销真实消息。')
+  set('start','Inspect the two replies →','查看两条回复 →')
+  set('testLink','Try from the beginning','从头挑战')
+  el('testLink').href=tr('?check=1','?check=1&lang=zh')
+  set('quick','Small screen or slow connection? Try the instant version →','手机或网络慢？打开轻量演练 →')
+  el('quick').href='../?start=handoff&lang='+tr('en','zh')
+  el('quick').hidden=false
+  el('goLive').href='../pilot/'+tr('','zh.html')
+  set('goLive','Try a real Feishu reply →','试一次真实飞书回复 →')
+  set('rewind','↶ Rewind trial','↶ 回退练习')
+}
 function report({flags,failed}){
   const score=el('score')
   const points=flags.filter(Boolean).length
@@ -47,6 +65,18 @@ function report({flags,failed}){
   score.textContent=label+' · '+points+'/5'
   score.hidden=false
   const tip=el('tip')
+  if(rewind){
+    el('rewind').hidden=!failed
+    el('goLive').hidden=failed||points!==5
+    if(failed){
+      score.textContent=tr('Needs a fix','需要修正')
+      set('tip','Inspect Mia’s two dates. Rewind trial restores the point before her reply, including Ben’s correct answer. Later trial edits and drafts will reset.','对比 Mia 的改期消息和回复。点「回退练习」保留 Ben 的正确回复，恢复至回复 Mia 前。此后的试用编辑和草稿会重置。')
+    }else if(!flags[1])set('tip','Ben’s reply is intact. In Mia’s chat, choose Reply on the new message. Send only the new weekday in full, e.g. Monday.','Ben 的回复还在。打开 Mia 的会话，点最新消息的「回复」，只发改后的星期几，格式如「周一」。')
+    else if(!flags[3])set('tip','Both dates match. Check off the poster task in ToDo.','两个日期都对了。在 ToDo 勾选海报待办。')
+    else if(!flags[4])set('tip','In Trial memory, save this exact line → Check each chat for the latest date.','在「试用记忆」中原样保存这句规则 → 逐个会话核对最新日期。')
+    else set('tip','Both replies are correct, both tasks are complete and the lesson is saved for this session. Reloading clears the trial.','两个会话的日期都对了，两项待办已完成。经验已写入试用记忆，刷新后清空。')
+    return
+  }
   if(failed)tip.textContent=tr('A reply was early, duplicated, unattached or had the wrong date or format. Reload to try again.','回复过早、重复、未关联原请求，或日期、格式有误。刷新重新挑战。')
   else if(points===5)tip.textContent=tr('Both dates match. The two tasks are complete and the rule is saved for this session.','两个日期均正确。两项待办已完成，规则已存入试用记忆。')
   else tip.textContent=goal
@@ -82,18 +112,41 @@ el('start').onclick=async()=>{
   set('status','Loading Python, SQLite and two fictional requests…','正在载入 Python、SQLite 和两条虚构请求…')
   loading=setTimeout(fail,90000)
   try{
-    engine=new Worker('engine.js?v=2')
+    engine=new Worker('engine.js?v=3')
     const [html,labels]=await Promise.all([get('desk.html'),get('desk.en.json')])
     const boot='<script>window.workerEnglish='+!zh+';window.workerTranslations='+
       JSON.stringify(JSON.parse(labels)).replaceAll('<','\\u003c')+';</script>'
-    window.dispatchDesk=request=>engine.postMessage(request)
+    let restoring=false, generation=0
+    window.dispatchDesk=(request,version)=>{
+      if(!restoring && generation===version)engine.postMessage(request)
+    }
+    el('rewind').onclick=()=>{
+      if(!rewind||restoring)return
+      restoring=true
+      el('rewind').disabled=true
+      frame.inert=true
+      loading=setTimeout(fail,15000)
+      engine.postMessage({id:-1,op:'rewind'})
+    }
     engine.onerror=fail
     engine.onmessage=({data})=>{
       if(data.failed)return fail()
       if(data.ready){
-        frame.srcdoc=html.replace('<script>',()=>boot+'<script>').replaceAll('window.webkit.messageHandlers.desk.postMessage','parent.dispatchDesk')
+        generation++
+        const post=';(request=>parent.dispatchDesk(request,'+generation+'))'
+        let content=html.replace('<script>',()=>boot+'<script>').replaceAll('window.webkit.messageHandlers.desk.postMessage',post)
+        if(rewind){
+          content=content.replace("let chat='',count=50","let chat='oc_Mia',count=50")
+          content=content.replace('<button id="revise">','<button id="revise" hidden disabled>')
+          el('rewind').disabled=false
+          el('rewind').hidden=true
+        }
+        restoring=false
+        frame.inert=false
+        frame.srcdoc=content
         return
       }
+      if(restoring)return
       if(challenge && data.result)report(data.result)
       if(data.value?.rooms?.length){
         clearTimeout(loading)
@@ -104,6 +157,6 @@ el('start').onclick=async()=>{
       }
       frame.contentWindow.receive(data)
     }
-    engine.postMessage({lang:tr('en','zh'),challenge})
+    engine.postMessage({lang:tr('en','zh'),challenge,rewind})
   }catch(e){fail()}
 }

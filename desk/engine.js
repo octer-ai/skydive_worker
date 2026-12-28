@@ -1,7 +1,7 @@
 // The Mac practice adapters provide synthetic events and an in-memory message transport.
 const kit = '../native/kit/'
 const cdn = 'https://cdn.jsdelivr.net/pyodide/v0.29.3/full/'
-async function boot(lang, challenge=false) {
+async function boot(lang, challenge=false, rewind=false) {
   importScripts(cdn+'pyodide.js')
   const py = await loadPyodide({indexURL:cdn})
   const modules = ['workbench', 'schedules', 'transport', 'sky', 'try']
@@ -16,6 +16,12 @@ async function boot(lang, challenge=false) {
     if(!response.ok)throw Error('Missing checks')
     py.FS.writeFile('/tmp/desk/checks.py',await response.text())
   }
+  if(rewind){
+    const response=await fetch('rewind.py')
+    if(!response.ok)throw Error('Missing practice checkpoint')
+    py.FS.writeFile('/tmp/desk/rewind.py',await response.text())
+  }
+  py.globals.set('rewind_mode',rewind)
   py.globals.set('challenge',challenge)
   py.globals.set('lang',lang)
   return py.runPython(`
@@ -27,9 +33,15 @@ trial = importlib.import_module('try')
 session = trial.Session(root,lang)
 if challenge:
     from checks import measure
+if rewind_mode:
+    from rewind import Rehearsal
+    rehearsal = Rehearsal(session)
 
 def run(data):
     request = json.loads(data)
+    if rewind_mode and request['op'] == 'rewind':
+        rehearsal.restore()
+        return json.dumps(dict(ready=True, restored=True))
     packet = {'id': request['id']}
     try:
         packet['value'] = session.handle(request)
@@ -45,7 +57,7 @@ let run
 onmessage = async ({data})=>{
   try {
     if (!run) {
-      run = await boot(data.lang, data.challenge)
+      run = await boot(data.lang, data.challenge, data.rewind)
       postMessage({ready:true})
     } else postMessage(JSON.parse(run(JSON.stringify(data))))
   } catch (err) {
