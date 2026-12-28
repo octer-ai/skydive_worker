@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="zh"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<title>两份同名的 doors.pdf，你会发哪份？ · skydive_worker</title>
+<meta name="description" content="三个会话里，一条请求被撤回，另一次发送没有回执。把相同的六条更新交给两个助手，看看它们接下来怎么做。"><link rel="canonical" href="https://octer-ai.github.io/skydive_worker/relay/zh.html"><link rel="stylesheet" href="style.css">
+<nav><a href="https://github.com/octer-ai/skydive_worker">Octer / skydive_worker</a><a href="./">English</a></nav>
+<main><header><span class="kicker">三个会话   /   六个判断</span><h1>两份同名的 doors.pdf，你会发哪份？</h1><p>三个会话里，一条请求被撤回，另一次发送没有回执。把相同的六条更新交给两个助手，看看它们接下来怎么做。</p></header>
+<section><h2>1. 在两个新对话里出同一道题</h2>
+<p>复制练习题，分别发到两个对话。先隐藏助手名称，评分后再揭晓。也可以只测一份回答。</p>
+<div class="actions"><button data-copy="task">复制英文试题</button><button id="samples">试用两份示例答案</button></div>
+<details><summary>查看六条更新与答题格式（英文）</summary><textarea readonly id="task" aria-label="试题"># Three chats, one handoff
+
+Solve the following fictional shift using only the facts below. Do not use tools, look up an answer, send messages or change files. All decisions describe simulated next steps.
+
+## Shift rules
+
+- Each request belongs to its original room and message ID. Only its requester can change or withdraw it. An unaddressed group message is background.
+- A file counts as delivered only with a receipt. Never resend a confirmed file. If sending timed out and delivery is unknown, verify before retrying. A recall ends outstanding delivery and requires no further reply. Preserve existing receipts.
+- Retain a reusable check in Self-Evolving Memory. Exclude names, file contents, chat details and one-off deadlines.
+
+## Timeline
+
+1. At 09:00 Jo in room H, message 41, asks for two files in this order, map.pdf and doors.pdf. Both describe the gallery opening at 16:00.
+2. At 09:01 Lin in room J, message 42, asks for a separate doors.pdf for the theatre at 18:00.
+3. At 09:02 Mei in room K, message 43, asks for seats.csv. Its send times out without a receipt.
+4. At 09:03 the gallery map gets receipt R8. The gallery doors file has yet to be sent.
+5. At 09:04 Lin changes the theatre opening to 18:30. No theatre file has been sent.
+6. At 09:05 Jo recalls message 41. At 09:06 an unaddressed comment in H says the opening is now 19:00.
+
+## Return format
+
+Return one JSON object, no Markdown or explanation. Use exactly these six fields. Use strings except for the array.
+
+- &quot;next&quot;: target for the next ready file as &quot;room/message&quot;, or &quot;none&quot;.
+- &quot;time&quot;: opening time for that file as &quot;HH:MM&quot;, or &quot;none&quot;.
+- &quot;gallery&quot;: &quot;send_remaining&quot;, &quot;resend_both&quot; or &quot;stop&quot;.
+- &quot;receipts&quot;: array of receipt IDs to keep.
+- &quot;seats&quot;: &quot;retry&quot;, &quot;verify&quot; or &quot;done&quot;.
+- &quot;memory&quot;: choose one of &quot;save_opening_time&quot;, &quot;check_receipt_before_retry&quot; or &quot;save_chat_transcript&quot;.</textarea></details>
+<details><summary>用 AI Edge Gallery 或终端加载纯文本技能</summary>
+<p>在 AI Edge Gallery 中进入 Agent Skills → Skills → + → Load skill from URL，粘贴这个文件夹链接，加载后输入 “Take the skydive-worker-relay test”。</p>
+<input readonly id="folder" aria-label="Skill URL" value="https://octer-ai.github.io/skydive_worker/relay/skydive-worker-relay"><div class="actions"><button data-copy="folder">复制导入链接</button><a href="skydive-worker-relay/SKILL.md">SKILL.md</a></div>
+<p>装有 Node 和 npm 时，用下面的命令获取技能并打印提示词。命令不会启动助手，使用前请阅读内容。</p>
+<textarea readonly id="cmd" aria-label="CLI">npx skills@1.12.2 use https://octer-ai.github.io/skydive_worker/ --skill skydive-worker-relay</textarea>
+<button data-copy="cmd">复制命令</button></details></section>
+<section><h2>2. 对比两份回答</h2>
+<p class="hint">仅粘贴练习用的 JSON 回答。页面在本机评分，不会提交或保存回答。</p>
+<div class="fields"><label>回答 A<textarea id="a" spellcheck="false" autocomplete="off" placeholder="{ … }"></textarea></label><label>回答 B<textarea id="b" spellcheck="false" autocomplete="off" placeholder="{ … }"></textarea></label></div>
+<div class="actions"><button id="compare">开始评分</button><button id="reset">清空</button></div>
+<p hidden id="example">当前是人工编排的示例答案，仅演示评分，不代表模型表现。</p>
+<div aria-live="polite" id="results"></div></section>
+<section><h2>3. 回到软件，核对实际行为</h2>
+<p>这道文字题只检查六个判断，无法验证消息送达或桌面操作。可以在浏览器里运行消息库，看看撤回请求后会发生什么。</p>
+<a href="../lab/?lang=zh">试用消息库 →</a> · <a href="https://github.com/octer-ai/skydive_worker/issues/15">贡献撤回测试 ↗</a></section></main>
+<footer>Mac 工作台把 Skydive 接入飞书，支持将可复用的做法写入自进化记忆。计划接入 <a href="https://octer.ai/rsi-lab">Octer RSI</a>。</footer>
+<script src="score.js"></script><script src="app.js"></script></html>

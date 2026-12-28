@@ -7,6 +7,13 @@
       "type": "archive",
       "url": "./skydive-worker-check-e4ffdfc3e70d.tar.gz",
       "digest": "sha256:e4ffdfc3e70d17f40c9b8a3a8a79382312db527f884f69bc55272bbc8cdc0d05"
+    },
+    {
+      "name": "skydive-worker-relay",
+      "description": "Take the fictional Octer skydive_worker three-chat relay test when asked to run the relay or compare assistant responses. Return one decision record for local grading. This exercise is separate from live task management.",
+      "type": "archive",
+      "url": "./skydive-worker-relay-51bf93bc5040.tar.gz",
+      "digest": "sha256:51bf93bc50400c3f46c227e373042c305ffc58db6086f56a6db88ae1ebf08436"
     }
   ]
 }

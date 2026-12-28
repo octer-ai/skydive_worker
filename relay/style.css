@@ -1,0 +1,32 @@
+*{box-sizing:border-box}
+body{max-width:1050px;margin:auto;background:#f7f6f0;color:#202622;padding:0 clamp(16px,4vw,54px) 42px;font:17px/1.62 system-ui,sans-serif}
+nav,header,.actions,.fields,.row{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+nav{padding:17px 0;border-bottom:1px solid #b4bbad;justify-content:space-between}
+a{color:#215947;text-underline-offset:4px}
+nav a:first-child{text-decoration:none;font-weight:700}
+header{margin:35px 0 24px;gap:12px}
+h1,h2,h3,p{margin:0 0 12px}
+h1{font-size:clamp(32px,5vw,55px);letter-spacing:-.04em;line-height:1.12;text-wrap:balance}
+h2{font-size:23px;line-height:1.32}
+h3{font-size:28px;white-space:pre-wrap}
+.kicker{font:600 14px ui-monospace,monospace;color:#306450;letter-spacing:.06em}
+section,footer{border-top:1px solid #b4bbad;padding:22px 0}
+.actions{margin:12px 0}
+button{cursor:pointer;border:1px solid #32614c;color:#1b513a;font:inherit;font-weight:600;border-radius:6px;padding:8px 15px;background:transparent}
+button:first-child{background:#18563b;color:white}
+button:hover{filter:brightness(.86)}
+textarea,input{background:white;color:#18231a;border:1px solid #98ab9d;width:100%;padding:12px;font:15px/1.45 ui-monospace,monospace;border-radius:6px;margin-top:6px}
+textarea{min-height:135px;resize:vertical;display:block}
+[aria-invalid=true]{border-color:#ae3a16}
+.fields label{flex:1 1 290px;font-weight:700}
+details{margin:12px 0}summary{cursor:pointer;color:#215947;font-weight:620}details p{margin:12px 0}
+#task{min-height:240px}
+#results:not(:empty){border-left:4px solid #18563b;padding:8px 14px;margin-top:16px}
+.row{border-top:1px solid #d9ddd4;padding:12px 0;font-size:16px;gap:10px}
+.row div{display:flex;min-width:99px;gap:6px}
+.row strong{min-width:100px}
+.row span{flex:1 1 300px}
+b{display:inline-block;padding:1px 8px;border-radius:4px;font:600 15px/1.55 system-ui}
+.ok{background:#ceeacd;color:#154227}.miss{background:#ffded2;color:#7b2f12}
+#example{color:#89421c;font-weight:620}
+.hint,footer{color:#43574b;font-size:15px}
