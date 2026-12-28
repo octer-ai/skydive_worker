@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="zh"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; base-uri 'none'; form-action 'none'">
+<title>只发了一次，怎么还会错？ · Python unittest</title><link rel="stylesheet" href="read.css"><link rel="canonical" href="https://octer-ai.github.io/skydive_worker/recall/zh.html">
+<meta name="description" content="两份附件之间，发起人撤回了请求。每次只改一条规则，看同一个 Python 测试如何发现四种错误。">
+<nav><span>PYTHON / UNITTEST</span><a href="./">English</a></nav>
+<main><header><div class="num">测试笔记   /   2026 年 12 月 28 日</div><h1>只发了一次，怎么还会错？</h1>
+<p>一位同事要两份附件。第一份送到了，对方撤回了请求。模拟接口显示只发送了一次。这个测试能证明一切正常吗？</p>
+<p>试着分开检查三件事。发出去的是什么？数据库里留下了什么？另一个会话有没有受到影响？</p>
+<div class="by">Octer 团队撰写，AI 辅助。回归测试作者 <a href="https://github.com/octer-ai/skydive_worker/pull/16">eliasravnkilde · #16</a></div></header>
+<nav><a href="#s1">跟读源码</a><a href="#predict">预测四次失败</a><a href="#run">本地复现</a></nav>
+<aside><strong>习惯在 VS Code 里阅读？</strong> 安装微软的 <a href="https://github.com/microsoft/codetour">CodeTour</a>，运行 <code>CodeTour: Open Tour URL...</code> 并粘贴下方链接。六站都内嵌源码，无需克隆仓库。<br><a href="files-zh.tour" download>https://octer-ai.github.io/skydive_worker/recall/files-zh.tour</a></aside>
+<article id="s1"><div class="num">01 / 06</div><h3>把撤回安排在两次发送之间</h3><p>两个不同的会话各有一个请求。第一次查撤回返回空列表，第二次返回匹配的删除记录。用调用顺序确定时机，无需让测试等待。</p>
+<a class="file" href="https://github.com/octer-ai/skydive_worker/blob/6bf0c441991b56c4a5f770d8c1c1ef8ab1799bcb/test_recalls.py#L71">test_recalls.py · L71 ↗</a><pre tabindex="0"><code><span class="line"><i> 69</i>        self.desk.receive(event())</span>
+<span class="line"><i> 70</i>        self.desk.receive(event(chat_id=&#x27;oc_b&#x27;, message_id=&#x27;om_2&#x27;))</span>
+<span class="hit"><i> 71</i>        self.invoke.side_effect = [dict(data=dict(items=[])), self.invoke.return_value]</span>
+<span class="line"><i> 72</i>        self.reply.return_value = &#x27;om_notes&#x27;</span>
+<span class="line"><i> 73</i>        notes = dict(self.request, kind=&#x27;file&#x27;, filename=&#x27;notes.txt&#x27;, data=&#x27;YQ==&#x27;, more=True)</span>
+<span class="line"><i> 74</i>        video = dict(notes, filename=&#x27;cut.MOV&#x27;, data=&#x27;Yg==&#x27;, key=&#x27;d&#x27;*32, more=False)</span></code></pre></article><article id="s2"><div class="num">02 / 06</div><h3>收到回执，仍要保留待办</h3><p>notes.txt 已有回执，但后面还有 cut.MOV，所以请求带着 more=True。保存回执和关闭待办是两件事。</p>
+<a class="file" href="https://github.com/octer-ai/skydive_worker/blob/6bf0c441991b56c4a5f770d8c1c1ef8ab1799bcb/workbench.py#L795">workbench.py · L795 ↗</a><pre tabindex="0"><code><span class="line"><i>793</i>                               (m[&#x27;thread_id&#x27;],root,root,chat,sent))</span>
+<span class="line"><i>794</i>                # Keep the original request pending if a later attachment fails.</span>
+<span class="hit"><i>795</i>                if source and not req.get(&#x27;more&#x27;):</span>
+<span class="line"><i>796</i>                    db.execute(&#x27;UPDATE messages SET handled=1 WHERE mid=? AND chat=?&#x27;, (source,chat))</span>
+<span class="line"><i>797</i>            return sent</span>
+<span class="line"><i>798</i></span></code></pre></article><article id="s3"><div class="num">03 / 06</div><h3>发第二份之前再查一次</h3><p>第二次调用进入同一条发送路径。这次查到了撤回，在发送前抛出 Feedback。查询异常走另一条路径，不能用来认定消息已撤回。</p>
+<a class="file" href="https://github.com/octer-ai/skydive_worker/blob/6bf0c441991b56c4a5f770d8c1c1ef8ab1799bcb/workbench.py#L769">workbench.py · L769 ↗</a><pre tabindex="0"><code><span class="line"><i>767</i>        with tempfile.TemporaryDirectory() as tmp:</span>
+<span class="line"><i>768</i>            fs.verify(self.cfg)</span>
+<span class="hit"><i>769</i>            if source and fs.MID.fullmatch(source) and self.sync_recalls([(chat,source)],verified=True):</span>
+<span class="line"><i>770</i>                raise Feedback(&#x27;原消息已撤回，无需回复。&#x27;)</span>
+<span class="line"><i>771</i>            if kind == &#x27;text&#x27;:</span>
+<span class="line"><i>772</i>                text = req[&#x27;text&#x27;].strip()</span></code></pre></article><article id="s4"><div class="num">04 / 06</div><h3>只改原请求这一行</h3><p>更新要同时匹配消息和会话。首份附件的回执有自己的消息 ID，所以能保留。另一个会话的待办也不会被关闭。</p>
+<a class="file" href="https://github.com/octer-ai/skydive_worker/blob/6bf0c441991b56c4a5f770d8c1c1ef8ab1799bcb/workbench.py#L323">workbench.py · L323 ↗</a><pre tabindex="0"><code><span class="line"><i>321</i>    def mark_recalled(db, chat, mid):</span>
+<span class="line"><i>322</i>        # Keep a tombstone so a delayed receive/history result cannot revive a request.</span>
+<span class="hit"><i>323</i>        return db.execute(&quot;&quot;&quot;UPDATE messages SET notice=&#x27;&#x27;,handled=1,kind=&#x27;recalled&#x27;,</span>
+<span class="line"><i>324</i>                          text=&#x27;消息已撤回&#x27;,resource=&#x27;&#x27;,parent=&#x27;&#x27;</span>
+<span class="line"><i>325</i>                          WHERE mid=? AND chat=? AND kind!=&#x27;recalled&#x27;&quot;&quot;&quot;,(mid,chat)).rowcount</span>
+<span class="line"><i>326</i></span></code></pre></article><article id="s5"><div class="num">05 / 06</div><h3>核对实际发送的内容</h3><p>先验证只调用了一次发送，再检查到底发了哪个文件。即使两项都符合，依然可能丢掉首份回执，或误关别人的待办。</p>
+<a class="file" href="https://github.com/octer-ai/skydive_worker/blob/6bf0c441991b56c4a5f770d8c1c1ef8ab1799bcb/test_recalls.py#L81">test_recalls.py · L81 ↗</a><pre tabindex="0"><code><span class="line"><i> 79</i>            self.desk.action(video)</span>
+<span class="line"><i> 80</i></span>
+<span class="hit"><i> 81</i>        self.reply.assert_called_once()</span>
+<span class="line"><i> 82</i>        self.assertEqual(self.reply.call_args.kwargs[&#x27;filename&#x27;], &#x27;notes.txt&#x27;)</span>
+<span class="line"><i> 83</i>        original = self.desk.target(&#x27;oc_a&#x27;, &#x27;om_1&#x27;)</span>
+<span class="line"><i> 84</i>        self.assertEqual(original[&#x27;kind&#x27;], &#x27;recalled&#x27;)</span></code></pre></article><article id="s6"><div class="num">06 / 06</div><h3>再查一次存储结果</h3><p>快照必须只包含 notes.txt 的回执和它对应的原消息。最后用另一会话做对照。去掉其中一项检查，再想想哪种错误会漏掉。</p>
+<a class="file" href="https://github.com/octer-ai/skydive_worker/blob/6bf0c441991b56c4a5f770d8c1c1ef8ab1799bcb/test_recalls.py#L87">test_recalls.py · L87 ↗</a><pre tabindex="0"><code><span class="line"><i> 85</i>        self.assertTrue(original[&#x27;handled&#x27;])</span>
+<span class="line"><i> 86</i>        receipts = [row for row in self.desk.snapshot(&#x27;oc_a&#x27;, 50)[&#x27;messages&#x27;] if row[&#x27;own&#x27;]]</span>
+<span class="hit"><i> 87</i>        self.assertEqual([(r[&#x27;mid&#x27;], r[&#x27;text&#x27;], r[&#x27;parent&#x27;]) for r in receipts],</span>
+<span class="line"><i> 88</i>                         [(&#x27;om_notes&#x27;, &#x27;notes.txt&#x27;, &#x27;om_1&#x27;)])</span>
+<span class="line"><i> 89</i>        self.assertFalse(self.desk.target(&#x27;oc_b&#x27;, &#x27;om_2&#x27;)[&#x27;handled&#x27;])</span>
+<span class="line"><i> 90</i></span></code></pre></article>
+<section id="predict"><h2>先失败的是哪条断言？</h2><p>每轮从原代码开始，先猜行号，再展开答案。这四条失败记录来自同一函数的四次独立改动。</p>
+<details><summary>1. notes.txt 一到就把整个请求标为完成。</summary><p>第一份回执有效，此时第二份还没发。</p><a href="https://github.com/octer-ai/skydive_worker/blob/6bf0c441991b56c4a5f770d8c1c1ef8ab1799bcb/test_recalls.py#L77">test_recalls.py · L77 ↗</a><pre class="error">1 is not false</pre></details><details><summary>2. 只在发送第一份附件前检查撤回。</summary><p>第二次发送正常返回，预期的异常没有出现。此时还没执行到统计调用次数的断言。</p><a href="https://github.com/octer-ai/skydive_worker/blob/6bf0c441991b56c4a5f770d8c1c1ef8ab1799bcb/test_recalls.py#L79">test_recalls.py · L79 ↗</a><pre class="error">Feedback not raised</pre></details><details><summary>3. 把已撤回请求关联的回执也删了。</summary><p>调用次数正确，但数据库里证明曾发送过文件的记录消失了。</p><a href="https://github.com/octer-ai/skydive_worker/blob/6bf0c441991b56c4a5f770d8c1c1ef8ab1799bcb/test_recalls.py#L87">test_recalls.py · L87 ↗</a><pre class="error">Lists differ: [] != [(&#x27;om_notes&#x27;, &#x27;notes.txt&#x27;, &#x27;om_1&#x27;)]</pre></details><details><summary>4. 一旦撤回就把所有会话都标成已处理。</summary><p>原会话看起来完全正常，另一个独立请求才能暴露这个错误。</p><a href="https://github.com/octer-ai/skydive_worker/blob/6bf0c441991b56c4a5f770d8c1c1ef8ab1799bcb/test_recalls.py#L89">test_recalls.py · L89 ↗</a><pre class="error">1 is not false</pre></details>
+<p>首尾两种改动的报错文本完全一样。看行号才能知道误关的是谁的请求。</p></section>
+<section id="run"><h2>复现实验</h2>
+<p>下载并检查文件。在有 Python 3.9+ 和 SQLite 的 macOS 或 Linux 上，进入解压目录运行下方命令。脚本复制七个文件到临时目录，消息发送使用模拟接口。</p>
+<a href="four-changes.zip" download>源码和复现脚本 ↓ ZIP</a> · <a href="replay.py">查看脚本</a>
+<pre>python3 -I replay.py case</pre>
+<details><summary>预期输出与校验值</summary><pre>Original PASS
+Close early caught at line 77 AssertionError: 1 is not false
+Skip the final check caught at line 79 AssertionError: Feedback not raised
+Lose the receipt caught at line 87 AssertionError: Lists differ: [] != [(&#x27;om_notes&#x27;, &#x27;notes.txt&#x27;, &#x27;om_1&#x27;)]
+Close other chats caught at line 89 AssertionError: 1 is not false
+Restored PASS</pre><small>SHA-256 9157ce44428fef773785eba29e2246ff80c055a3f1efc3b4c8e0147671f77669</small></details>
+<p>这项实验固定了两次模拟查询的返回顺序。真实撤回可能晚于第二次查询，这种时间差需要单独测试。</p></section>
+<footer>源码快照 <a href="https://github.com/octer-ai/skydive_worker/tree/6bf0c441991b56c4a5f770d8c1c1ef8ab1799bcb">octer-ai/skydive_worker · 6bf0c44</a> · <a href="https://github.com/octer-ai/skydive_worker/blob/6bf0c441991b56c4a5f770d8c1c1ef8ab1799bcb/LICENSE">MIT</a></footer></main></html>

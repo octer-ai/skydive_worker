@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; base-uri 'none'; form-action 'none'">
+<title>One call. Four ways to get it wrong. · Python unittest</title><link rel="stylesheet" href="read.css"><link rel="canonical" href="https://octer-ai.github.io/skydive_worker/recall/">
+<meta name="description" content="A Python test for a recall between attachments. Change one rule at a time and watch four assertions catch four different mistakes.">
+<nav><span>PYTHON / UNITTEST</span><a href="zh.html">中文</a></nav>
+<main><header><div class="num">FIELD NOTES   /   28 DEC 2026</div><h1>One call. Four ways to get it wrong.</h1>
+<p>A teammate requests two files. The first goes through. Then the request is recalled. Your mock says exactly one file was sent. Can you close the ticket?</p>
+<p>Try checking three things separately. What did the sender do? What did the database keep? What happened in the chat next door?</p>
+<div class="by">By the Octer team, with AI assistance. Regression test by <a href="https://github.com/octer-ai/skydive_worker/pull/16">eliasravnkilde · #16</a></div></header>
+<nav><a href="#s1">Trace the code</a><a href="#predict">Predict four failures</a><a href="#run">Run locally</a></nav>
+<aside><strong>Prefer VS Code?</strong> With Microsoft’s <a href="https://github.com/microsoft/codetour">CodeTour</a>, run <code>CodeTour: Open Tour URL...</code> and paste the link below. All six stops include the source. No checkout required.<br><a href="files-en.tour" download>https://octer-ai.github.io/skydive_worker/recall/files-en.tour</a></aside>
+<article id="s1"><div class="num">01 / 06</div><h3>Stage the interruption</h3><p>Two requests arrive in separate chats. The mocked lookup returns an empty list on the first call and a matching deletion on the next. Timing is defined by call order, so the test needs no sleep.</p>
+<a class="file" href="https://github.com/octer-ai/skydive_worker/blob/6bf0c441991b56c4a5f770d8c1c1ef8ab1799bcb/test_recalls.py#L71">test_recalls.py · L71 ↗</a><pre tabindex="0"><code><span class="line"><i> 69</i>        self.desk.receive(event())</span>
+<span class="line"><i> 70</i>        self.desk.receive(event(chat_id=&#x27;oc_b&#x27;, message_id=&#x27;om_2&#x27;))</span>
+<span class="hit"><i> 71</i>        self.invoke.side_effect = [dict(data=dict(items=[])), self.invoke.return_value]</span>
+<span class="line"><i> 72</i>        self.reply.return_value = &#x27;om_notes&#x27;</span>
+<span class="line"><i> 73</i>        notes = dict(self.request, kind=&#x27;file&#x27;, filename=&#x27;notes.txt&#x27;, data=&#x27;YQ==&#x27;, more=True)</span>
+<span class="line"><i> 74</i>        video = dict(notes, filename=&#x27;cut.MOV&#x27;, data=&#x27;Yg==&#x27;, key=&#x27;d&#x27;*32, more=False)</span></code></pre></article><article id="s2"><div class="num">02 / 06</div><h3>Keep the request open</h3><p>notes.txt gets a receipt. The caller sets more=True because cut.MOV is still due. Storing the receipt and marking the request handled are separate decisions.</p>
+<a class="file" href="https://github.com/octer-ai/skydive_worker/blob/6bf0c441991b56c4a5f770d8c1c1ef8ab1799bcb/workbench.py#L795">workbench.py · L795 ↗</a><pre tabindex="0"><code><span class="line"><i>793</i>                               (m[&#x27;thread_id&#x27;],root,root,chat,sent))</span>
+<span class="line"><i>794</i>                # Keep the original request pending if a later attachment fails.</span>
+<span class="hit"><i>795</i>                if source and not req.get(&#x27;more&#x27;):</span>
+<span class="line"><i>796</i>                    db.execute(&#x27;UPDATE messages SET handled=1 WHERE mid=? AND chat=?&#x27;, (source,chat))</span>
+<span class="line"><i>797</i>            return sent</span>
+<span class="line"><i>798</i></span></code></pre></article><article id="s3"><div class="num">03 / 06</div><h3>Check again before the next file</h3><p>The second call enters the same send path. Its lookup now finds the recall and raises Feedback before transport. A lookup error takes a different path and is not evidence of a recall.</p>
+<a class="file" href="https://github.com/octer-ai/skydive_worker/blob/6bf0c441991b56c4a5f770d8c1c1ef8ab1799bcb/workbench.py#L769">workbench.py · L769 ↗</a><pre tabindex="0"><code><span class="line"><i>767</i>        with tempfile.TemporaryDirectory() as tmp:</span>
+<span class="line"><i>768</i>            fs.verify(self.cfg)</span>
+<span class="hit"><i>769</i>            if source and fs.MID.fullmatch(source) and self.sync_recalls([(chat,source)],verified=True):</span>
+<span class="line"><i>770</i>                raise Feedback(&#x27;原消息已撤回，无需回复。&#x27;)</span>
+<span class="line"><i>771</i>            if kind == &#x27;text&#x27;:</span>
+<span class="line"><i>772</i>                text = req[&#x27;text&#x27;].strip()</span></code></pre></article><article id="s4"><div class="num">04 / 06</div><h3>Change only the original row</h3><p>The update matches both message and chat. The first outgoing receipt has a different message ID. It survives, as does the other room’s pending request.</p>
+<a class="file" href="https://github.com/octer-ai/skydive_worker/blob/6bf0c441991b56c4a5f770d8c1c1ef8ab1799bcb/workbench.py#L323">workbench.py · L323 ↗</a><pre tabindex="0"><code><span class="line"><i>321</i>    def mark_recalled(db, chat, mid):</span>
+<span class="line"><i>322</i>        # Keep a tombstone so a delayed receive/history result cannot revive a request.</span>
+<span class="hit"><i>323</i>        return db.execute(&quot;&quot;&quot;UPDATE messages SET notice=&#x27;&#x27;,handled=1,kind=&#x27;recalled&#x27;,</span>
+<span class="line"><i>324</i>                          text=&#x27;消息已撤回&#x27;,resource=&#x27;&#x27;,parent=&#x27;&#x27;</span>
+<span class="line"><i>325</i>                          WHERE mid=? AND chat=? AND kind!=&#x27;recalled&#x27;&quot;&quot;&quot;,(mid,chat)).rowcount</span>
+<span class="line"><i>326</i></span></code></pre></article><article id="s5"><div class="num">05 / 06</div><h3>Check the side effect</h3><p>One mocked send is necessary. The next line checks which file it carried. Even together these checks cannot detect an erased receipt or a closed task in another room.</p>
+<a class="file" href="https://github.com/octer-ai/skydive_worker/blob/6bf0c441991b56c4a5f770d8c1c1ef8ab1799bcb/test_recalls.py#L81">test_recalls.py · L81 ↗</a><pre tabindex="0"><code><span class="line"><i> 79</i>            self.desk.action(video)</span>
+<span class="line"><i> 80</i></span>
+<span class="hit"><i> 81</i>        self.reply.assert_called_once()</span>
+<span class="line"><i> 82</i>        self.assertEqual(self.reply.call_args.kwargs[&#x27;filename&#x27;], &#x27;notes.txt&#x27;)</span>
+<span class="line"><i> 83</i>        original = self.desk.target(&#x27;oc_a&#x27;, &#x27;om_1&#x27;)</span>
+<span class="line"><i> 84</i>        self.assertEqual(original[&#x27;kind&#x27;], &#x27;recalled&#x27;)</span></code></pre></article><article id="s6"><div class="num">06 / 06</div><h3>Read the saved state</h3><p>The snapshot must contain exactly the receipt for notes.txt and its parent. The last assertion checks the other chat as a negative control. Try removing either check and predict which mistake would go unnoticed.</p>
+<a class="file" href="https://github.com/octer-ai/skydive_worker/blob/6bf0c441991b56c4a5f770d8c1c1ef8ab1799bcb/test_recalls.py#L87">test_recalls.py · L87 ↗</a><pre tabindex="0"><code><span class="line"><i> 85</i>        self.assertTrue(original[&#x27;handled&#x27;])</span>
+<span class="line"><i> 86</i>        receipts = [row for row in self.desk.snapshot(&#x27;oc_a&#x27;, 50)[&#x27;messages&#x27;] if row[&#x27;own&#x27;]]</span>
+<span class="hit"><i> 87</i>        self.assertEqual([(r[&#x27;mid&#x27;], r[&#x27;text&#x27;], r[&#x27;parent&#x27;]) for r in receipts],</span>
+<span class="line"><i> 88</i>                         [(&#x27;om_notes&#x27;, &#x27;notes.txt&#x27;, &#x27;om_1&#x27;)])</span>
+<span class="line"><i> 89</i>        self.assertFalse(self.desk.target(&#x27;oc_b&#x27;, &#x27;om_2&#x27;)[&#x27;handled&#x27;])</span>
+<span class="line"><i> 90</i></span></code></pre></article>
+<section id="predict"><h2>Which assertion fails first?</h2><p>Each change starts from clean code. Pick a line before opening a result. These are real failures from four temporary copies of the same function.</p>
+<details><summary>1. Mark the request done as soon as notes.txt arrives.</summary><p>The first receipt is valid, but the request still has a second file due.</p><a href="https://github.com/octer-ai/skydive_worker/blob/6bf0c441991b56c4a5f770d8c1c1ef8ab1799bcb/test_recalls.py#L77">test_recalls.py · L77 ↗</a><pre class="error">1 is not false</pre></details><details><summary>2. Check for a recall only on the first attachment.</summary><p>The second send returns normally. The test expected an exception here, before it could even count calls.</p><a href="https://github.com/octer-ai/skydive_worker/blob/6bf0c441991b56c4a5f770d8c1c1ef8ab1799bcb/test_recalls.py#L79">test_recalls.py · L79 ↗</a><pre class="error">Feedback not raised</pre></details><details><summary>3. Delete receipts linked to the recalled request.</summary><p>The call count is correct. The database has lost evidence of what was sent.</p><a href="https://github.com/octer-ai/skydive_worker/blob/6bf0c441991b56c4a5f770d8c1c1ef8ab1799bcb/test_recalls.py#L87">test_recalls.py · L87 ↗</a><pre class="error">Lists differ: [] != [(&#x27;om_notes&#x27;, &#x27;notes.txt&#x27;, &#x27;om_1&#x27;)]</pre></details><details><summary>4. Set every chat to handled on recall.</summary><p>The original chat looks correct. Only the independent request exposes the mistake.</p><a href="https://github.com/octer-ai/skydive_worker/blob/6bf0c441991b56c4a5f770d8c1c1ef8ab1799bcb/test_recalls.py#L89">test_recalls.py · L89 ↗</a><pre class="error">1 is not false</pre></details>
+<p>Both the first and last changes return the same error text. The line number tells you whose request got closed.</p></section>
+<section id="run"><h2>Repeat the experiment</h2>
+<p>Download and inspect the files. On macOS or Linux with Python 3.9+ and SQLite, run this from the extracted folder. The runner copies seven files to a temporary directory. The transport is mocked.</p>
+<a href="four-changes.zip" download>Source and runner ↓ ZIP</a> · <a href="replay.py">Inspect the runner</a>
+<pre>python3 -I replay.py case</pre>
+<details><summary>Expected output and checksum</summary><pre>Original PASS
+Close early caught at line 77 AssertionError: 1 is not false
+Skip the final check caught at line 79 AssertionError: Feedback not raised
+Lose the receipt caught at line 87 AssertionError: Lists differ: [] != [(&#x27;om_notes&#x27;, &#x27;notes.txt&#x27;, &#x27;om_1&#x27;)]
+Close other chats caught at line 89 AssertionError: 1 is not false
+Restored PASS</pre><small>SHA-256 9157ce44428fef773785eba29e2246ff80c055a3f1efc3b4c8e0147671f77669</small></details>
+<p>This experiment checks the order of two mocked responses. A live recall could arrive after the second lookup. Testing that race requires a separate scenario.</p></section>
+<footer>Source snapshot <a href="https://github.com/octer-ai/skydive_worker/tree/6bf0c441991b56c4a5f770d8c1c1ef8ab1799bcb">octer-ai/skydive_worker · 6bf0c44</a> · <a href="https://github.com/octer-ai/skydive_worker/blob/6bf0c441991b56c4a5f770d8c1c1ef8ab1799bcb/LICENSE">MIT</a></footer></main></html>

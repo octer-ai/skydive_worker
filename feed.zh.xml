@@ -7,6 +7,13 @@
     <language>zh-cn</language>
     <atom:link href="https://octer-ai.github.io/skydive_worker/feed.zh.xml" rel="self" type="application/rss+xml" />
     <item>
+      <title>只发了一次，怎么还会错？</title>
+      <link>https://octer-ai.github.io/skydive_worker/recall/zh.html</link>
+      <guid isPermaLink="true">https://octer-ai.github.io/skydive_worker/recall/zh.html</guid>
+      <description>两份附件之间，发起人撤回了请求。每次只改一条规则，看同一个 Python 测试如何发现四种错误。</description>
+      <pubDate>Mon, 28 Dec 2026 22:29:20 +0800</pubDate>
+    </item>
+    <item>
       <title>两份同名的 doors.pdf，你会发哪份？</title>
       <link>https://octer-ai.github.io/skydive_worker/relay/zh.html</link>
       <guid isPermaLink="true">https://octer-ai.github.io/skydive_worker/relay/zh.html</guid>

@@ -27,6 +27,8 @@ for cn in (False, True):
         alt = f'{handle} · skydive_worker #{n} · {label}'
         md = f'[![{alt}]({base}{png})]({pr})'
         extra = ''
+        if n == 16:
+            extra = f'<p><a href="../recall/{t("", "zh.html")}">{t("Trace four failures in one test", "跟读同一个测试的四次失败")} →</a></p>'
         if n == 14:
             extra = f'<p><a href="../bisect/{t("", "zh.html")}">{t("Try the two-commit Git exercise", "用 Git 找出两次提交")} →</a></p>'
         if n == 13:

@@ -1,0 +1,30 @@
+*{box-sizing:border-box}
+body{background:#f6f5ef;color:#142e31;font:18px/1.65 system-ui,sans-serif;width:min(830px,90%);margin:0 auto 60px}
+body:lang(zh){line-height:1.8}
+html{scroll-padding:20px}
+nav{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;border-bottom:1px solid #bdc8c0;padding:16px 0;font-size:15px;font-weight:600}
+nav span,.num,.file,.by,footer,small{font:550 14px/1.65 ui-monospace,monospace;color:#3c605c;letter-spacing:.02em}
+h1,h2,h3{letter-spacing:-.035em;text-wrap:balance;line-height:1.1;margin:11px 0 15px}
+h1{font-size:clamp(40px,7vw,76px);max-width:710px;margin:20px 0 28px}
+h2{font-size:clamp(28px,5vw,40px)}h3{font-size:clamp(23px,4vw,32px)}
+a{color:#086156;text-underline-offset:.18em;overflow-wrap:anywhere}
+header{padding:48px 0 26px;border-bottom:1px solid #bdc8c0}
+header p:first-of-type{font:normal clamp(22px,3vw,27px)/1.48 Georgia,serif}
+p{margin:0 0 20px}
+aside{margin-top:28px;padding:18px 21px;background:#e4ede4;border-left:4px solid #327565;font-size:16px}
+article,section,footer{padding:32px 0;border-bottom:1px solid #bdc8c0}
+article:target .num{color:#83301d}
+code,pre{font:14px/1.65 ui-monospace,Menlo,monospace}
+pre{background:#132c31;color:#ecf7f3;overflow:auto;border-radius:7px;padding:15px 12px;margin:12px 0 2px;tab-size:4}
+pre:has(.hit){padding-inline:0}
+pre span{display:inline-block;min-width:100%;padding-right:12px}
+pre i{user-select:none;color:#a6b8b5;display:inline-block;font-style:normal;margin:0 18px 0 12px}
+.hit{color:#122f29;background:#bcf3bd}.hit i{color:#2b5b4f}
+details{border-bottom:1px solid #cad0c9;padding:14px 0}
+summary{font-weight:640;cursor:pointer}
+details[open] summary{margin-bottom:12px}
+details p{margin-bottom:8px}
+details+p{margin-top:24px}
+.error{background:#f6e2d5;color:#672814;white-space:pre-wrap;overflow-wrap:anywhere}
+small{display:block;margin-top:10px;overflow-wrap:anywhere}
+@media(max-width:600px){body{font-size:16px}nav{font-size:14px}header{padding-top:32px}pre span{white-space:pre-wrap;overflow-wrap:anywhere;display:block;padding-left:45px;text-indent:-45px}pre i{margin-right:9px;text-indent:0}pre code{white-space:normal}code,pre{font-size:13px}}

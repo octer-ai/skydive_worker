@@ -1,5 +1,15 @@
 [
   {
+    "number": 16,
+    "handle": "eliasravnkilde",
+    "date": "2026-12-28",
+    "sha": "6bf0c441991b56c4a5f770d8c1c1ef8ab1799bcb",
+    "en": "Recall between files",
+    "zh": "两份附件之间的撤回",
+    "desc": "Checked that recalling a request stops the second file, preserves the first receipt and leaves another chat open.",
+    "detail": "验证撤回只拦下第二份文件，首份回执仍在，另一会话仍待处理。"
+  },
+  {
     "number": 14,
     "handle": "eliasravnkilde",
     "date": "2026-12-28",
