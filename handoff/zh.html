@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="zh"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src 'self'; script-src 'self' 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>临时改了需求，两件事都别丢。 · skydive_worker</title><link rel="canonical" href="https://octer-ai.github.io/skydive_worker/handoff/zh.html">
+<style>
+*{box-sizing:border-box}body{margin:0 auto;padding:0 5vw 60px;max-width:1130px;background:#f6f6ef;color:#152f30;font:17px/1.6 system-ui,sans-serif}a{color:#135855;text-underline-offset:4px}nav,.bar{display:flex;align-items:center;gap:16px;flex-wrap:wrap}nav{padding:20px 0;border-bottom:1px solid #bdcfc7;justify-content:space-between}nav a:first-child{font-weight:760;text-decoration:none}h1{font-size:clamp(32px,5vw,64px);line-height:1.12;letter-spacing:-.04em;margin:.5em 0 .25em}h2{font-size:22px;line-height:1.35}img{width:100%;height:auto;margin:20px 0 0;border:1px solid #bdcfc7}.bar a:first-child,button{display:inline-block;padding:11px 17px;border-radius:7px;background:#174841;color:white;text-decoration:none;font:inherit;font-weight:620;border:0;cursor:pointer}.grid{display:grid;grid-template-columns:1fr 1fr;gap:32px}section,footer{border-top:1px solid #bdcfc7;margin-top:28px}textarea{width:100%;min-height:195px;padding:12px;color:inherit;font:inherit;background:#fff;border:1px solid #8aa39b;border-radius:6px}input{max-width:100%;font:inherit}output{display:block;color:#155942;font-weight:650;margin:12px 0}footer{font-size:15px}@media(max-width:700px){.grid{display:block}.preview{overflow:auto}img{width:760px}}
+</style><nav><a href="https://github.com/octer-ai/skydive_worker">Octer / skydive_worker</a><a href="./">English</a></nav>
+<main><h1>临时改了需求，两件事都别丢。</h1>
+<p>印厂正等着开机，小君却改了要求。读完白板上方的两条消息，把两张卡拖到对应的列里。</p>
+<div class="bar"><a download href="zh.excalidraw">下载练习白板 ↓</a><a href="https://excalidraw.com/" rel="noopener" target="_blank">打开 Excalidraw ↗</a></div>
+<p>先保存已有画布，再在 Excalidraw 菜单中选「打开」，选择刚下载的文件。可手动操作，也可以交给 Skydive，无需配置飞书。</p>
+<div class="preview"><img src="zh.svg" width="1024" height="642" alt="预览。印刷前要先确认日期，报价还缺运费。两件事目前都在新任务列。"></div>
+<div class="grid"><section><h2>交给 Skydive 试试</h2>
+<textarea id="task" readonly aria-label="Skydive">只操作当前打开的「开幕前的最后两件事」练习白板。读上方两条更新，把新任务里的两张卡分别整组拖进正确的列，卡片不要超出列边界。告诉我两件事分别还缺什么。无需发送、印刷、保存或打开其他内容。</textarea>
+<button id="copy">复制指令</button></section>
+<section><h2>在本机检查结果</h2><p>将结果另存为 .excalidraw，选取副本。只核对两张练习卡的位置，文件不会上传。</p>
+<input type="file" id="file" accept=".excalidraw,.json" aria-label="检查白板"><output aria-live="polite" id="result"></output>
+<details><summary>查看判断依据</summary><p>海报要等小君确认日期，移到「待确认」。报价还缺小山的运费，移到「等资料」。两件事都不能标为已交付。</p></details></section></div>
+<section><h2>把四张卡片带回自己的白板</h2><p>在 Excalidraw 素材库菜单里导入卡片包。拖出需求变更、暂停、交付回执或复盘卡，双击示例文字即可改写。</p>
+<a download href="zh.excalidrawlib">下载可复用卡片包 ↓</a></section>
+<footer><p>这是练习白板。在 skydive_worker 工作台里，Skydive 可以接收飞书请求、跟进待办，把能复用的检查方法写进自进化记忆。 <a href="../pilot/zh.html">试一次真实飞书回复 ↗</a> · 计划接入 <a href="https://octer.ai/rsi-lab">Octer RSI</a></p></footer></main>
+<script src="grade.js"></script><script>
+const $=id=>document.getElementById(id)
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('task').value);$('copy').textContent='已复制'}catch{ $('task').focus();$('task').select();$('copy').textContent='按 ⌘C 或 Ctrl+C' } }
+$('file').onchange=async()=>{
+ const f=$('file').files[0];$('result').textContent='';if(!f)return
+ let r
+ try{if(f.size<2000000)r=checkBoard(JSON.parse(await f.text()))}catch{}
+ if(f!==$('file').files[0])return
+ $('result').textContent=!r?'请选取只移动了卡片的原练习文件，小于 2 MB。':r.every(Boolean)?'2/2 · 两张卡都放对了，没有提前关闭任务。':r.filter(Boolean).length+'/2 · '+(!r[0]?'检查海报是否需要先确认日期。 ':'')+(!r[1]?'检查报价所需资料是否齐全。':'')
+}
+</script></html>

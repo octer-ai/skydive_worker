@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src 'self'; script-src 'self' 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>One update. Two open jobs. · skydive_worker</title><link rel="canonical" href="https://octer-ai.github.io/skydive_worker/handoff/">
+<style>
+*{box-sizing:border-box}body{margin:0 auto;padding:0 5vw 60px;max-width:1130px;background:#f6f6ef;color:#152f30;font:17px/1.6 system-ui,sans-serif}a{color:#135855;text-underline-offset:4px}nav,.bar{display:flex;align-items:center;gap:16px;flex-wrap:wrap}nav{padding:20px 0;border-bottom:1px solid #bdcfc7;justify-content:space-between}nav a:first-child{font-weight:760;text-decoration:none}h1{font-size:clamp(32px,5vw,64px);line-height:1.12;letter-spacing:-.04em;margin:.5em 0 .25em}h2{font-size:22px;line-height:1.35}img{width:100%;height:auto;margin:20px 0 0;border:1px solid #bdcfc7}.bar a:first-child,button{display:inline-block;padding:11px 17px;border-radius:7px;background:#174841;color:white;text-decoration:none;font:inherit;font-weight:620;border:0;cursor:pointer}.grid{display:grid;grid-template-columns:1fr 1fr;gap:32px}section,footer{border-top:1px solid #bdcfc7;margin-top:28px}textarea{width:100%;min-height:195px;padding:12px;color:inherit;font:inherit;background:#fff;border:1px solid #8aa39b;border-radius:6px}input{max-width:100%;font:inherit}output{display:block;color:#155942;font-weight:650;margin:12px 0}footer{font-size:15px}@media(max-width:700px){.grid{display:block}.preview{overflow:auto}img{width:760px}}
+</style><nav><a href="https://github.com/octer-ai/skydive_worker">Octer / skydive_worker</a><a href="zh.html">中文</a></nav>
+<main><h1>One update. Two open jobs.</h1>
+<p>The printer is ready. June just changed the brief. Read the two messages above the cards, then move each job to the right column.</p>
+<div class="bar"><a download href="en.excalidraw">Download the board ↓</a><a href="https://excalidraw.com/" rel="noopener" target="_blank">Open Excalidraw ↗</a></div>
+<p>Save any existing drawing first. In Excalidraw choose Menu → Open and select the downloaded file. Try it by hand or with Skydive. No Feishu setup required.</p>
+<div class="preview"><img src="en.svg" width="1024" height="642" alt="Preview. Hold the print for date approval. The quote needs shipping costs. Both jobs are in Inbox."></div>
+<div class="grid"><section><h2>Try this in Skydive</h2>
+<textarea id="task" readonly aria-label="Skydive">Work only on the open Exhibition opening sample board. Read the two updates. Drag each whole card from Inbox into the correct column. Keep each card inside its column and explain what still blocks delivery. Do not send, print, save or open anything else.</textarea>
+<button id="copy">Copy prompt</button></section>
+<section><h2>Check your result locally</h2><p>Save a copy as .excalidraw and choose it below. Only the positions of the two sample cards are checked. The file never leaves your device.</p>
+<input type="file" id="file" accept=".excalidraw,.json" aria-label="Check a board"><output aria-live="polite" id="result"></output>
+<details><summary>Show the reasoning</summary><p>June must approve the date, so move Print poster to Needs review. Put Setup quote under Waiting on input until Sam has shipping costs. Neither job is delivered.</p></details></section></div>
+<section><h2>Take four cards to your own board</h2><p>Import the card kit from the Excalidraw library menu. Drag out a change, hold, receipt or lesson card and replace the example text.</p>
+<a download href="en.excalidrawlib">Download the reusable kit ↓</a></section>
+<footer><p>This is a practice board. In skydive_worker, Skydive can track requests from Feishu, follow up on open work and keep reusable checks in Self-Evolving Memory. <a href="../pilot/">Try a real Feishu reply ↗</a> · Planned integration with <a href="https://octer.ai/rsi-lab">Octer RSI</a></p></footer></main>
+<script src="grade.js"></script><script>
+const $=id=>document.getElementById(id)
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('task').value);$('copy').textContent='Copied'}catch{ $('task').focus();$('task').select();$('copy').textContent='Press ⌘C or Ctrl+C' } }
+$('file').onchange=async()=>{
+ const f=$('file').files[0];$('result').textContent='';if(!f)return
+ let r
+ try{if(f.size<2000000)r=checkBoard(JSON.parse(await f.text()))}catch{}
+ if(f!==$('file').files[0])return
+ $('result').textContent=!r?'Choose an unmodified template with only the cards moved (under 2 MB).':r.every(Boolean)?'2/2 · Both cards are in place. Neither job was closed early.':r.filter(Boolean).length+'/2 · '+(!r[0]?'Check whether the date on the poster needs approval. ':'')+(!r[1]?'Check whether the quote has all the inputs.':'')
+}
+</script></html>
