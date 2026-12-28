@@ -14,7 +14,7 @@ for e in items {
     NSGraphicsContext.saveGraphicsState()
     NSGraphicsContext.current=NSGraphicsContext(bitmapImageRep:img)
     let base=ink(0x0C2F34), light=ink(0xF4F9EF), gray=ink(0xAFCEC6)
-    let accent=ink([4:0xAFE49C,5:0xFFD590,7:0xA8DDFF,11:0x75E7C5][e.number]!)
+    let accent=ink([4:0xAFE49C,5:0xFFD590,7:0xA8DDFF,11:0x75E7C5,13:0xFFBFA3,14:0xCEBCFF][e.number] ?? 0x75E7C5)
     func box(_ x:CGFloat,_ y:CGFloat,_ w:CGFloat,_ h:CGFloat,_ r:CGFloat,_ color:NSColor){
       color.setFill()
       NSBezierPath(roundedRect:NSRect(x:x,y:y,width:w,height:h),xRadius:r,yRadius:r).fill()

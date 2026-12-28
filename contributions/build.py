@@ -26,9 +26,14 @@ for cn in (False, True):
         assert (here / png).is_file()
         alt = f'{handle} · skydive_worker #{n} · {label}'
         md = f'[![{alt}]({base}{png})]({pr})'
+        extra = ''
+        if n == 14:
+            extra = f'<p><a href="../bisect/{t("", "zh.html")}">{t("Try the two-commit Git exercise", "用 Git 找出两次提交")} →</a></p>'
+        if n == 13:
+            extra = f'<p><a href="../retry/{t("", "zh.html")}">{t("Compare two delivery receipts", "对比两种重试的回执")} →</a></p>'
         cards.append(f'''<article id="pr-{n}">
 <a href="{pr}"><img width="1280" height="540" src="{png}" alt="{alt}"></a>
-<section><h2>{label}</h2><p>{desc}</p>
+<section><h2>{label}</h2><p>{desc}</p>{extra}
 <p><a href="{pr}">{handle} · #{n}</a> · <a href="{repo}/commit/{sha}">{sha[:7]}</a> · {item["date"]} UTC</p>
 <div><button hidden>{t("Copy profile Markdown","复制主页 Markdown")}</button>
 <a href="{png}" download>{t("Download PNG","下载 PNG")}</a></div>

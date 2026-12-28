@@ -1,5 +1,25 @@
 [
   {
+    "number": 14,
+    "handle": "eliasravnkilde",
+    "date": "2026-12-28",
+    "sha": "649822eca2220e6b6fdf38b76a71f4a9c97d5d36",
+    "en": "English action labels",
+    "zh": "英文操作名称",
+    "desc": "Checked that three action labels match the English work instructions.",
+    "detail": "核对「查看历史」「添加待办」「保存记忆」三个按钮的英文名称与工作指令是否一致。"
+  },
+  {
+    "number": 13,
+    "handle": "shivam6392",
+    "date": "2026-12-28",
+    "sha": "80bc7bb69f2ad6793471783375d731b163f44a3f",
+    "en": "Partial delivery",
+    "zh": "分批发送恢复",
+    "desc": "Tested that reopening the database keeps one receipt and leaves the missing attachment pending.",
+    "detail": "验证重新打开数据库后，第一份附件的回执仍在，原请求保留待处理状态，直到补发第二份附件。"
+  },
+  {
     "number": 11,
     "handle": "eliasravnkilde",
     "date": "2026-12-27",

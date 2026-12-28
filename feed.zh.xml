@@ -7,6 +7,13 @@
     <language>zh-cn</language>
     <atom:link href="https://octer-ai.github.io/skydive_worker/feed.zh.xml" rel="self" type="application/rss+xml" />
     <item>
+      <title>同一个测试，怎么会找到两个「首次出错」的提交？</title>
+      <link>https://octer-ai.github.io/skydive_worker/bisect/zh.html</link>
+      <guid isPermaLink="true">https://octer-ai.github.io/skydive_worker/bisect/zh.html</guid>
+      <description>下载含九次提交的离线练习包，用两条 Git 命令分别找出改名和合并的提交。演练灵感来自社区贡献 #14。另一份新贡献 #13 验证部分附件送达后重启，原请求仍待处理。</description>
+      <pubDate>Mon, 28 Dec 2026 10:31:35 +0800</pubDate>
+    </item>
+    <item>
       <title>只改了一次人数，哪桌午餐会涨价？</title>
       <link>https://octer-ai.github.io/skydive_worker/clock/?lang=zh</link>
       <guid isPermaLink="true">https://octer-ai.github.io/skydive_worker/clock/?lang=zh</guid>

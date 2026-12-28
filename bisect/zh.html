@@ -1,0 +1,25 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>同一个测试，怎么会找到两个「首次出错」的提交？ · Git bisect · skydive_worker</title><meta name="description" content="按钮改叫「Store lesson」，工作指令却还让数字员工找「Save memory」。哪次修改改了按钮？这次修改又是什么时候进入主分支的？"><style>*{box-sizing:border-box}body{margin:auto;max-width:830px;padding:22px clamp(17px,5vw,49px) 45px;background:#fbfaf5;color:#122f31;font:17px/1.62 system-ui,sans-serif}nav{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;border-bottom:1px solid #ccdad6;padding-bottom:18px;margin-bottom:40px}nav a{font-weight:650;text-decoration:none}h1{font-size:clamp(35px,5vw,55px);line-height:1.15;letter-spacing:-.04em;margin:.25em 0}.intro{font-size:1.2em;line-height:1.5}a{color:#006959;text-underline-offset:4px}.get{display:inline-block;padding:9px 17px;margin:6px 16px 6px 0;background:#006355;color:white;border-radius:9px;text-decoration:none;font-weight:660}small,span{font:600 15px monospace;letter-spacing:.07em;color:#a24224}h2{margin:37px 0 4px;line-height:1.25;font-size:1.45rem}h2 span{margin-right:10px}p{margin:.6em 0 1em}pre{background:#102f33;color:#def5df;line-height:1.7;font-size:15px;border-radius:12px;overflow-x:auto;padding:18px}summary{cursor:pointer;color:#006355;font-weight:650}details{margin-top:32px;padding:20px 0;border-block:1px solid #b3c2be}.plot{margin:15px 0;background:white;border-radius:12px}svg{display:block;width:100%}footer{font-size:15px;margin-top:25px}</style><body><nav><a href="https://github.com/octer-ai/skydive_worker">Octer / skydive_worker</a><a href="./">English</a></nav>
+<main><small>GIT BISECT &nbsp; / &nbsp; 离线练习</small>
+<h1>同一个测试，怎么会找到两个「首次出错」的提交？</h1><p class="intro">按钮改叫「Store lesson」，工作指令却还让数字员工找「Save memory」。哪次修改改了按钮？这次修改又是什么时候进入主分支的？</p>
+<p>这份九次提交的 Git 练习，灵感来自 <a href="https://github.com/octer-ai/skydive_worker/pull/14">eliasravnkilde · PR #14</a>. 练习历史是虚构的。原贡献会核对英文工作指令与三个按钮的名字是否一致。</p>
+<p><a class="get" href="two-commits.zip" download>下载练习包 ↓</a> <a href="https://github.com/octer-ai/skydive_worker/blob/gh-pages/bisect/check.py">查看检查脚本</a></p>
+<p>先阅读检查脚本。将文件解压到新目录，在这个目录打开终端。需要 Git 2.31 以上和 Python 3.9 以上版本。在 Windows 上可将 python3 换成 py -3。练习仓库只包含文本和 JSON，两次查找都在本地裸仓库中离线执行。</p>
+<h2><span>01</span> 看提交图</h2><p>找到分叉与合并的位置。负责按钮文案的人和负责发布的人，会想看同一次提交吗？</p><pre><code>git clone --bare --branch main labels.bundle desk.git
+cd desk.git
+git log --graph --oneline --all</code></pre><h2><span>02</span> 找到改名的提交</h2><p>start 标签对应指令和按钮一致的版本。main 顶端的两者已经不一致。Git 在候选提交间移动 BISECT_HEAD，检查脚本用 git cat-file 读取两份文件。全程无需运行历史版本的代码。</p><pre><code>git bisect start --no-checkout main start --
+git bisect run python3 -I ../check.py
+git bisect reset</code></pre><h2><span>03</span> 找到引入改动的合并提交</h2><p>保留相同的测试与起止点，只加 --first-parent。这个仓库是在 main 上合并功能分支的，所以合并提交的第一父提交沿着主线向前追溯。</p><pre><code>git bisect start --no-checkout --first-parent main start --
+git bisect run python3 -I ../check.py
+git bisect reset</code></pre>
+<details><summary>核对两次查找的结果</summary>
+<div class="plot"><svg role="img" aria-label="两次查找的结果" viewBox="0 0 640 180" xmlns="http://www.w3.org/2000/svg">
+<g fill="none" stroke-width="4" stroke="#93abaf"><path d="M38 65H604"/><path d="M130 65 Q147 130 216 130 H400 Q475 130 505 65"/></g>
+<g fill="#436166"><circle cx="38" cy="65" r="8"/><circle cx="130" cy="65" r="8"/><circle cx="245" cy="65" r="8"/><circle cx="365" cy="65" r="8"/><circle cx="604" cy="65" r="8"/><circle cx="216" cy="130" r="8"/><circle cx="400" cy="130" r="8"/></g>
+<circle cx="308" cy="130" r="12" fill="#b74420"/><circle cx="505" cy="65" r="12" fill="#00675b"/>
+<g font-size="23" font-family="monospace"><text x="20" y="36">main</text><text x="386" y="36" fill="#00675b">02 · 3e1e48b</text><text x="220" y="171" fill="#b74420">01 · d568138</text></g></svg></div>
+<p><strong>d568138</strong> · Refresh the memory button<br><strong>3e1e48b</strong> · Merge the settings refresh</p><p>第一次沿所有可达的提交找到了功能分支上改名的那一步。第二次只走第一父提交，功能分支上的中间改动不在这条路径上，所以首次失败的位置变成了主线的合并提交。</p>
+<p>自己检查父提交的顺序。将合并提交中的按钮名称分别与第一和第二父提交比较，只有第一组能看到改动。</p>
+<pre><code>git diff "3e1e48b^1" 3e1e48b -- labels.json
+git diff "3e1e48b^2" 3e1e48b -- labels.json</code></pre>
+</details></main>
+<footer><a href="https://git-scm.com/docs/git-bisect">git bisect</a> · <a href="https://git-scm.com/docs/git-bundle">git bundle</a> · <a href="https://github.com/octer-ai/skydive_worker/tree/gh-pages/bisect">源码</a> · <a href="../contributions/zh.html#pr-14">社区贡献</a></footer></body></html>

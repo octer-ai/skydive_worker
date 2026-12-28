@@ -7,6 +7,13 @@
     <language>en</language>
     <atom:link href="https://octer-ai.github.io/skydive_worker/feed.en.xml" rel="self" type="application/rss+xml" />
     <item>
+      <title>One test, two first bad commits</title>
+      <link>https://octer-ai.github.io/skydive_worker/bisect/</link>
+      <guid isPermaLink="true">https://octer-ai.github.io/skydive_worker/bisect/</guid>
+      <description>Try both Git searches offline in a nine-commit bundle. A label check contributed in PR #14 inspired the exercise. PR #13 adds a second check for reopening a partially delivered request.</description>
+      <pubDate>Mon, 28 Dec 2026 10:31:35 +0800</pubDate>
+    </item>
+    <item>
       <title>One headcount changes. Which lunch gets pricier?</title>
       <link>https://octer-ai.github.io/skydive_worker/clock/?lang=en</link>
       <guid isPermaLink="true">https://octer-ai.github.io/skydive_worker/clock/?lang=en</guid>
