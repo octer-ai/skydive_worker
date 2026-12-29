@@ -1,5 +1,15 @@
 [
   {
+    "number": 20,
+    "handle": "Alexander683",
+    "date": "2026-12-29",
+    "sha": "bd7a7267cd9918f685bbcbfd03bb26d8ebd130a5",
+    "en": "Same tasks, new revision",
+    "zh": "同一条任务的新版本",
+    "desc": "Confirmed that changing a completed task blocks a stale archive even when both task IDs stay the same.",
+    "detail": "验证已完成条目更新后，即使任务编号没变，旧的归档请求仍会被拒绝。"
+  },
+  {
     "number": 18,
     "handle": "ihprokinguni2042-crypto",
     "date": "2026-12-29",

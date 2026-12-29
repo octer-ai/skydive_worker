@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-oYammwP1qG+oySp7EgJ/0zK9hE28wEkyFYSV3TE8jM0='; style-src 'sha256-GxrSeXvWoR62VfP9tM318nrnkOsIXRiiZk0bJNC8Ry8='; base-uri 'none'; form-action 'none'; connect-src 'none'">
+<meta name="referrer" content="no-referrer"><meta name="description" content="按任务编号找出修改、新增和移除的条目，调换顺序不影响结果。可以离线使用。"><title>两版清单，哪项改了？ · skydive_worker</title>
+<link rel="canonical" href="https://octer-ai.github.io/skydive_worker/changes/zh.html"><style>:root{font:16px/1.52 system-ui,sans-serif;background:#f4f4eb;color:#173638}
+body{margin:0 auto;max-width:940px;padding:1rem max(4vw,14px) 3rem}
+nav,.row,header{display:flex;justify-content:space-between;align-items:center;gap:.8rem;flex-wrap:wrap}
+nav{padding-bottom:.8rem;border-bottom:1px solid #c7d1c9}
+a{color:#00645d;text-underline-offset:.2em}
+nav a:first-child{font-weight:730;text-decoration:none}
+h1{font-size:clamp(2rem,5.2vw,3.7rem);letter-spacing:-.04em;line-height:1.06;margin:.5em 0 .28em}
+.intro{max-width:68ch;margin:.6em 0 1.2em;color:#3b5355}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+section{min-width:0;background:white;padding:1rem;border-radius:15px;border:1px solid #d3dbd4}
+textarea{display:block;resize:vertical;border:0;background:#f6f8f8;color:#183433;width:100%;min-height:128px;box-sizing:border-box;font:1rem/1.6 ui-monospace,monospace;padding:10px;border-radius:7px;margin-top:.7rem}
+button,.choose{display:inline-block;font:inherit;font-size:.88rem;background:transparent;border:1px solid #afc1ba;border-radius:8px;padding:.45em .84em;cursor:pointer;color:#0b544e;font-weight:580}
+button:hover,.choose:hover{background:#ddede3}
+.choose{position:relative}
+.choose input{position:absolute;inset:0;opacity:0;width:100%;cursor:pointer}
+.choose:focus-within,:focus-visible{outline:3px solid #117899}
+#save{background:#156456;color:white}
+#save:disabled{opacity:.54;cursor:default}
+small,footer{display:block;font-size:.9rem;color:#475f60;margin:.9em 0}
+#status{font-size:1.12rem;margin:.2em 0;overflow-wrap:anywhere}
+#status.notice{color:#944320}
+article{margin-top:12px;border-top:1px solid #d8e2dc;padding-top:12px;overflow-wrap:anywhere}
+strong{display:block;margin-bottom:.4em}
+ins,del{display:block;padding:.32rem .65rem;white-space:pre-wrap;text-decoration:none}
+del{background:#fdebe5;color:#813527}ins{background:#e1f5e9;color:#025438}
+details{margin:1.25rem 0}summary{cursor:pointer;font-weight:640}
+footer{border-top:1px solid #c7d1c9;padding-top:1rem}
+@media(max-width:670px){.grid{grid-template-columns:1fr;gap:.65rem}textarea{min-height:88px}section{padding:.75rem}.row{gap:.4rem}body{padding:12px}}
+</style>
+<nav><a href="https://github.com/octer-ai/skydive_worker">Octer / skydive_worker</a>离线版</nav>
+<main><h1>两版清单，哪项改了？</h1><p class="intro">按任务编号找出修改、新增和移除的条目，调换顺序不影响结果。可以离线使用。</p>
+<div class="row"><div>每行一项，同一任务请使用相同编号。 <code>A：任务</code></div><div><button id="sample">恢复示例</button> <button id="clear">清空两栏</button></div></div>
+<p></p><div class="grid"><section><header><label for="old"><b>初稿清单</b></label><label class="choose">选择文件<input aria-label="初稿清单 文件" type="file" id="file0" accept=".txt,.md"></label></header>
+<textarea spellcheck="false" autocorrect="off" autocomplete="off" autocapitalize="off" maxlength="100001" rows="4" id="old">A：会场 12 人
+B：课件已送达</textarea></section><section><header><label for="now"><b>最新清单</b></label><label class="choose">选择文件<input aria-label="最新清单 文件" type="file" id="file1" accept=".txt,.md"></label></header>
+<textarea spellcheck="false" autocorrect="off" autocomplete="off" autocapitalize="off" maxlength="100001" rows="4" id="now">B：课件已送达
+A：会场 18 人</textarea></section></div>
+<small>只在本地比对，导出的文本包含变动前后的内容。</small>
+<section><div class="row"><h2 aria-live="polite" id="status"></h2><button id="save" disabled>导出差异文本 ↓</button></div><div id="items"></div></section>
+<noscript>请开启 JavaScript 以比对清单。</noscript>
+<details><summary>格式和限制</summary><p>编号区分大小写，可用文字、数字和 # _ . -，后跟中英文冒号。也支持 <code>- [x] B：课件已送达</code>。忽略空行和顺序，勾选状态变动算修改。每栏上限 500 项、10 万个文本单位。差异文件包含修改前后的内容，分享前请核对。</p></details>
+<footer>本工具只比对可见文字，不连接工作台。工作台归档前还会核对版本号，所以把内容改回原文时，两者的结果可能不同。<p><a href="https://octer-ai.github.io/skydive_worker/review/zh.html">试试周五交班</a> · <a href="https://github.com/octer-ai/skydive_worker/pull/20">社区测试 #20</a> · <a href="https://github.com/octer-ai/skydive_worker/tree/gh-pages/changes">开源代码</a></p></footer>
+</main><script>'use strict';
+function compare(left, right) {
+  function parse(text, side) {
+    const map = new Map();
+    if (text.length > 100000) throw {side, key:'size'};
+    const lines = text.split(/\r\n?|\n/);
+    for (const [i,raw] of lines.entries()) {
+      const s = raw.trim();
+      if (!s) continue;
+      if (map.size >= 500) throw {side,key:'size'};
+      const part = s.match(/^(?:[-*+]\s+)?(?:\[([ xX])\]\s+)?([\p{L}\p{N}#_.-]{1,64})[：:]\s*(.+)$/u);
+      if (!part) throw {side,key:'format',line:i+1};
+      const [,check,id,body] = part;
+      if (map.has(id)) throw {side,key:'duplicate',line:i+1,id};
+      map.set(id,(check===undefined ? '' : check===' ' ? '[ ] ' : '[x] ')+body.trim());
+    }
+    if (!map.size) throw {side,key:'empty'};
+    return map;
+  }
+  const a = parse(left,0), b = parse(right,1);
+  const rows = [];
+  for (const id of new Set([...a.keys(),...b.keys()])) {
+    const old=a.get(id), next=b.get(id);
+    if (old===next) continue;
+    rows.push({id, old, next, type: old===undefined?'add':next===undefined?'remove':'edit'});
+  }
+  return {a:a.size,b:b.size,rows};
+}
+if (typeof module !== 'undefined') module.exports=compare;
+const $=id=>document.getElementById(id);
+const lang=document.documentElement.lang.startsWith('zh');
+const t=(en,zh)=>lang?zh:en;
+const names=[t('First list','初稿清单'),t('Latest list','最新清单')];
+const sources=[$('old'),$('now')];
+const sample=sources.map(s=>s.value);
+const words={add:t('Added','新增'),remove:t('Removed','移除'),edit:t('Edited','修改')};
+let result='';
+function show(){
+  $('items').replaceChildren();
+  $('save').disabled=true;
+  $('status').className='';
+  result='';
+  let diff;
+  try { diff=compare(...sources.map(s=>s.value)); }
+  catch(e) {
+    const prefix=names[e.side]+(e.line?t(' · line ',' · 第 ')+e.line+t('',' 行'):'')+' · ';
+    const text={duplicate:t('Duplicate ID ','编号重复 ')+e.id,format:t('Use ID: description','请使用 编号：内容'),empty:t('Enter at least one item','请填入至少一项'),size:t('Limit 500 items and 100,000 characters','限 500 项和 10 万个字符')};
+    $('status').textContent=prefix+text[e.key];
+    $('status').className='notice';
+    return;
+  }
+  const {a,b,rows}=diff;
+  const headline=t(a+' → '+b+' items · '+rows.length+' changed',a+' → '+b+' 项 · '+rows.length+' 处变动');
+  $('status').textContent=headline+(rows.length?'':t(' · Same entries regardless of order',' · 忽略顺序后内容一致'));
+  if (!rows.length) return;
+  result=headline+'\n';
+  const node=(tag,txt)=>{const el=document.createElement(tag);el.textContent=txt;return el;};
+  for (const {id,old,next,type} of rows){
+    const item=document.createElement('article');
+    const heading=words[type]+'  ·  '+id;
+    item.append(node('strong',heading));
+    result+='\n'+heading+'\n';
+    for (const [sign,txt] of [['−',old],['+',next]]) {
+      if(txt===undefined)continue;
+      const line=sign+'  '+txt;
+      item.append(node(sign==='+'?'ins':'del',line));
+      result+=line+'\n';
+    }
+    $('items').append(item);
+  }
+  $('save').disabled=false;
+}
+const epoch=[0,0];
+sources.forEach((field,i)=>{
+  field.oninput=()=>{epoch[i]++;show();};
+  const file=$('file'+i);
+  file.onchange=async()=>{
+    const f=file.files[0];
+    file.value='';
+    if (!f)return;
+    const n=++epoch[i];
+    let value;
+    try {
+      if (f.size>400000 || !/\.(md|txt)$/i.test(f.name)) throw Error();
+      value=new TextDecoder('utf-8',{fatal:true}).decode(await f.arrayBuffer());
+      if (value.length>100000 || value.includes('\0')) throw Error();
+    } catch {
+      if(epoch[i]!==n)return;
+      field.value='';
+      show();
+      $('status').textContent=names[i]+t(' · Choose a UTF-8 .txt or .md file up to 100,000 characters',' · 请选择 10 万字符内的 UTF-8 .txt 或 .md 文件');
+      return;
+    }
+    if(epoch[i]===n){field.value=value;show();}
+  };
+});
+for (const key of ['clear','sample']) $(key).onclick=()=>{
+  sources.forEach((field,i)=>{epoch[i]++;field.value=key==='clear'?'':sample[i];});
+  show();sources[0].focus();
+};
+$('save').onclick=()=>{
+  if (!result)return;
+  const href=URL.createObjectURL(new Blob([result],{type:'text/plain;charset=utf-8'}));
+  const a=document.createElement('a');a.href=href;a.download='changes.txt';a.click();
+  setTimeout(()=>URL.revokeObjectURL(href),3000);
+};
+show();
+</script></html>
