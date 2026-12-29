@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="zh"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; base-uri 'none'; form-action 'none'">
+<title>第 51 条消息 · 用 Python 跟踪分批查询</title>
+<meta name="description" content="同事撤回了一条请求，为什么它还在待处理里？对照一次通过和一次失败的 Python 测试，找出漏掉的那次查询。"><link rel="canonical" href="https://octer-ai.github.io/skydive_worker/trace/zh.html">
+<link rel="stylesheet" href="../recall/read.css"><link rel="stylesheet" href="steps.css">
+<nav><a href="https://github.com/octer-ai/skydive_worker">Octer / skydive_worker</a><a href="./">English</a></nav>
+<header><div class="num">PYTHON / SQLITE / PERFETTO</div>
+<h1>第 51 条消息</h1><p>同事撤回了一条请求，为什么它还在待处理里？对照一次通过和一次失败的 Python 测试，找出漏掉的那次查询。</p>
+<div class="by">Octer 团队撰写，AI 辅助。测试贡献者 <a href="https://github.com/octer-ai/skydive_worker/pull/18">ihprokinguni2042-crypto · #18</a></div></header>
+<section><h2>只差一个 ID</h2>
+<p>同事撤回了最新的一条请求。工作台有 51 条待处理消息，每批查 50 条。第一批没有撤回记录。如果就此结束，已取消的工作就会一直挂在收件箱里。</p>
+<div class="lane"><span>查询前</span><span>第一批</span><span>第二批</span><span>查询后</span><span>结果</span></div>
+<div class="lane"><strong>51</strong><strong>1–50</strong><strong>51</strong><strong>50</strong><strong>PASS</strong></div>
+<div class="lane"><strong>51</strong><strong>1–50</strong><strong class="gone">—</strong><strong>51</strong><strong class="fail">FAIL</strong></div>
+<small>上排让工作台自行查询全部请求。下排故意只把前 50 条传给相同的查询。每格代表一个步骤，宽度与耗时无关。</small>
+<a class="go" href="https://ui.perfetto.dev/#!/?url=https://octer-ai.github.io/skydive_worker/trace/recall.json">在 Perfetto 对比两次执行 →</a>
+<a href="recall.json" download>下载跟踪文件</a>
+<p>在 Full inbox 轨道点 Lookup 2。详情中的 first_id 和 last_id 都是 om_51。在 First 50 only 轨道，同一位置为空。分别点两行的 Pending after，对比 unread。</p>
+<small>查看器读取公开的 JSON 文件。如果无法加载，可从 ui.perfetto.dev 打开下载的文件。无需账号或聊天记录。</small></section>
+<section><h2>用 SQL 数一数调用次数</h2>
+<pre>SELECT name, COUNT(*) AS runs
+FROM slice
+WHERE name IN ('Lookup 1', 'Lookup 2')
+GROUP BY name
+ORDER BY name</pre>
+<a href="https://ui.perfetto.dev/#!/?url=https://octer-ai.github.io/skydive_worker/trace/recall.json&amp;query=SELECT%20name%2C%20COUNT%28%2A%29%20AS%20runs%0AFROM%20slice%0AWHERE%20name%20IN%20%28%27Lookup%201%27%2C%20%27Lookup%202%27%29%0AGROUP%20BY%20name%0AORDER%20BY%20name">在 Perfetto 打开查询 →</a>
+<details><summary>展开预期结果和后续排查</summary>
+<pre>Lookup 1    2
+Lookup 2    1</pre>
+<p>两次执行都有第一批，只有一次查询第二批。去掉 WHERE 行可以看到每种结果出现的次数。只数次数能发现少查了一批，查错会话则还需要核对标识。</p></details></section>
+<section><h2>为什么还要核对 ID 和未读数？</h2>
+<p>我们在隔离副本里分别改动四处。省略末批和颠倒批内顺序，都被 ID 列表断言发现。保留普通文本会被消息类型检查发现。一次清掉全群待处理，未读数就变成了 0。只看未读数会漏掉批内顺序的变化。</p>
+<p><a href="https://github.com/octer-ai/skydive_worker/blob/716eb4ee0ee4493bba0b0afc9e436279decd9fea/test_recalls.py#L50-L68">阅读测试</a> · <a href="https://github.com/octer-ai/skydive_worker/blob/716eb4ee0ee4493bba0b0afc9e436279decd9fea/workbench.py#L327-L351">查看循环</a></p>
+<details><summary>在 macOS 或 Linux 复现</summary>
+<p>下载并检查 <a href="capture.py" download>capture.py</a> ，在新文件夹中运行。需要 Git 和带 SQLite 的 Python 3.9+。</p>
+<pre>git init -q worker
+git -C worker fetch --depth 1 https://github.com/octer-ai/skydive_worker.git 716eb4ee0ee4493bba0b0afc9e436279decd9fea
+git -C worker checkout -q --detach FETCH_HEAD
+PYTHONPATH="$PWD/worker" python3 -B capture.py &gt; local.json</pre>
+<p>两次执行都用临时数据库和虚构消息。飞书接口为模拟，测试还会核实没有发出回复。所有步骤按等宽展示，不可用来衡量延迟。</p></details></section>
+<footer><a href="https://github.com/octer-ai/skydive_worker/pull/18">PR #18</a> · <a href="https://perfetto.dev/docs/getting-started/other-formats">Perfetto JSON</a> · <a href="../contributions/zh.html#pr-18">贡献记录</a> · MIT</footer></html>

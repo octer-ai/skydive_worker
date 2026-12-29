@@ -1,0 +1,153 @@
+{
+  "traceEvents": [
+    {
+      "ph": "M",
+      "name": "thread_name",
+      "pid": 1,
+      "tid": 1,
+      "ts": 0,
+      "args": {
+        "name": "Full inbox"
+      }
+    },
+    {
+      "ph": "X",
+      "cat": "inbox",
+      "pid": 1,
+      "tid": 1,
+      "ts": 1000000,
+      "dur": 950000,
+      "name": "Pending before",
+      "args": {
+        "mode": "Full inbox",
+        "unread": 51
+      }
+    },
+    {
+      "ph": "X",
+      "cat": "inbox",
+      "pid": 1,
+      "tid": 1,
+      "ts": 2000000,
+      "dur": 950000,
+      "name": "Lookup 1",
+      "args": {
+        "mode": "Full inbox",
+        "first_id": "om_1",
+        "last_id": "om_50",
+        "requests": 50
+      }
+    },
+    {
+      "ph": "X",
+      "cat": "inbox",
+      "pid": 1,
+      "tid": 1,
+      "ts": 3000000,
+      "dur": 950000,
+      "name": "Lookup 2",
+      "args": {
+        "mode": "Full inbox",
+        "first_id": "om_51",
+        "last_id": "om_51",
+        "requests": 1
+      }
+    },
+    {
+      "ph": "X",
+      "cat": "inbox",
+      "pid": 1,
+      "tid": 1,
+      "ts": 4000000,
+      "dur": 950000,
+      "name": "Pending after",
+      "args": {
+        "mode": "Full inbox",
+        "unread": 50,
+        "recalled": 1,
+        "last_kind": "recalled"
+      }
+    },
+    {
+      "ph": "X",
+      "cat": "inbox",
+      "pid": 1,
+      "tid": 1,
+      "ts": 5000000,
+      "dur": 950000,
+      "name": "PASS",
+      "args": {
+        "mode": "Full inbox",
+        "test": "test_recall_in_second_batch_clears_only_the_last_request",
+        "reply_calls": 0
+      }
+    },
+    {
+      "ph": "M",
+      "name": "thread_name",
+      "pid": 1,
+      "tid": 2,
+      "ts": 0,
+      "args": {
+        "name": "First 50 only"
+      }
+    },
+    {
+      "ph": "X",
+      "cat": "inbox",
+      "pid": 1,
+      "tid": 2,
+      "ts": 1000000,
+      "dur": 950000,
+      "name": "Pending before",
+      "args": {
+        "mode": "First 50 only",
+        "unread": 51
+      }
+    },
+    {
+      "ph": "X",
+      "cat": "inbox",
+      "pid": 1,
+      "tid": 2,
+      "ts": 2000000,
+      "dur": 950000,
+      "name": "Lookup 1",
+      "args": {
+        "mode": "First 50 only",
+        "first_id": "om_1",
+        "last_id": "om_50",
+        "requests": 50
+      }
+    },
+    {
+      "ph": "X",
+      "cat": "inbox",
+      "pid": 1,
+      "tid": 2,
+      "ts": 4000000,
+      "dur": 950000,
+      "name": "Pending after",
+      "args": {
+        "mode": "First 50 only",
+        "unread": 51,
+        "recalled": 0,
+        "last_kind": "text"
+      }
+    },
+    {
+      "ph": "X",
+      "cat": "inbox",
+      "pid": 1,
+      "tid": 2,
+      "ts": 5000000,
+      "dur": 950000,
+      "name": "FAIL",
+      "args": {
+        "mode": "First 50 only",
+        "test": "test_recall_in_second_batch_clears_only_the_last_request",
+        "reply_calls": 0
+      }
+    }
+  ]
+}

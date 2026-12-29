@@ -27,6 +27,8 @@ for cn in (False, True):
         alt = f'{handle} · skydive_worker #{n} · {label}'
         md = f'[![{alt}]({base}{png})]({pr})'
         extra = ''
+        if n == 18:
+            extra = f'<p><a href="../trace/{t("", "zh.html")}">{t("See the 51st message in Perfetto", "在 Perfetto 中查看第 51 条消息")} →</a></p>'
         if n == 16:
             extra = f'<p><a href="../recall/{t("", "zh.html")}">{t("Trace four failures in one test", "跟读同一个测试的四次失败")} →</a></p>'
         if n == 14:

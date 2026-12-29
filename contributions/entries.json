@@ -1,5 +1,15 @@
 [
   {
+    "number": 18,
+    "handle": "ihprokinguni2042-crypto",
+    "date": "2026-12-29",
+    "sha": "716eb4ee0ee4493bba0b0afc9e436279decd9fea",
+    "en": "Recall after the first 50",
+    "zh": "首批 50 条之后的撤回",
+    "desc": "Verified that a recall in the second batch closes exactly one request and leaves the first 50 pending.",
+    "detail": "验证第二批的撤回只关闭对应的一条请求，前 50 条仍待回复。"
+  },
+  {
     "number": 16,
     "handle": "eliasravnkilde",
     "date": "2026-12-28",

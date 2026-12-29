@@ -1,0 +1,10 @@
+.lane{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;margin:0 0 17px}
+.lane strong,.lane span{background:#dceae2;padding:9px 0;border-radius:6px;text-align:center;font:600 clamp(13px,2vw,18px) system-ui}
+.lane strong{background:#134c45;color:white}
+.lane .gone{border:1px dashed #9e6250;color:#89351f;background:transparent}
+.lane .fail{background:#9d3d21;color:white}
+.lane span{color:#435652;background:transparent;font-size:clamp(10px,1.8vw,16px);padding:0}
+.go{background:#124940;color:white;display:inline-block;padding:10px 15px;border-radius:6px;text-decoration:none;margin:8px 10px 12px 0}
+.go:hover{text-decoration:underline}
+pre{overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere}
+small{margin-bottom:18px}

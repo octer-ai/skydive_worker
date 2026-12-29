@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; base-uri 'none'; form-action 'none'">
+<title>The 51st message · Tracing a batch boundary in Python</title>
+<meta name="description" content="A request was withdrawn. Why is it still in the queue? Compare two executions of a Python test, one lookup at a time."><link rel="canonical" href="https://octer-ai.github.io/skydive_worker/trace/">
+<link rel="stylesheet" href="../recall/read.css"><link rel="stylesheet" href="steps.css">
+<nav><a href="https://github.com/octer-ai/skydive_worker">Octer / skydive_worker</a><a href="zh.html">中文</a></nav>
+<header><div class="num">PYTHON / SQLITE / PERFETTO</div>
+<h1>The 51st message</h1><p>A request was withdrawn. Why is it still in the queue? Compare two executions of a Python test, one lookup at a time.</p>
+<div class="by">Octer team, with AI assistance. Test by <a href="https://github.com/octer-ai/skydive_worker/pull/18">ihprokinguni2042-crypto · #18</a></div></header>
+<section><h2>One ID makes the difference</h2>
+<p>A teammate withdraws the newest of 51 requests. The worker checks for recalls in groups of 50. The first lookup finds nothing. If we stop there, a canceled request stays open.</p>
+<div class="lane"><span>Before</span><span>Lookup 1</span><span>Lookup 2</span><span>After</span><span>Test</span></div>
+<div class="lane"><strong>51</strong><strong>1–50</strong><strong>51</strong><strong>50</strong><strong>PASS</strong></div>
+<div class="lane"><strong>51</strong><strong>1–50</strong><strong class="gone">—</strong><strong>51</strong><strong class="fail">FAIL</strong></div>
+<small>Top row uses all requests. Bottom row deliberately feeds only the first 50 into the same lookup. Width represents one step, independent of elapsed time.</small>
+<a class="go" href="https://ui.perfetto.dev/#!/?url=https://octer-ai.github.io/skydive_worker/trace/recall.json">Open both runs in Perfetto →</a>
+<a href="recall.json" download>Download trace</a>
+<p>Select Lookup 2 on the Full inbox track. In the details, first_id and last_id are both om_51. On the First 50 only track the gap occupies the same slot. Select Pending after in each row to compare unread counts.</p>
+<small>The viewer fetches a public JSON file. If it cannot load, open the downloaded trace from ui.perfetto.dev. No chats or account access required.</small></section>
+<section><h2>Count the calls with SQL</h2>
+<pre>SELECT name, COUNT(*) AS runs
+FROM slice
+WHERE name IN ('Lookup 1', 'Lookup 2')
+GROUP BY name
+ORDER BY name</pre>
+<a href="https://ui.perfetto.dev/#!/?url=https://octer-ai.github.io/skydive_worker/trace/recall.json&amp;query=SELECT%20name%2C%20COUNT%28%2A%29%20AS%20runs%0AFROM%20slice%0AWHERE%20name%20IN%20%28%27Lookup%201%27%2C%20%27Lookup%202%27%29%0AGROUP%20BY%20name%0AORDER%20BY%20name">Open the query in Perfetto →</a>
+<details><summary>Expected rows and a follow-up</summary>
+<pre>Lookup 1    2
+Lookup 2    1</pre>
+<p>Both runs make the first call. Only one makes the second. Remove the WHERE line to see how often each test outcome occurs. A missing lookup explains the gap. To catch a lookup sent to the wrong room, you would also have to check the identifiers.</p></details></section>
+<section><h2>Why check the IDs and the badge?</h2>
+<p>We tried four separate changes in disposable copies. Stopping after one call and reversing each batch both failed the ordered ID check. Returning ordinary text instead of a recall failed the message type check. Clearing every request produced zero unread instead of 50. Checking only the final count would miss the ordering change.</p>
+<p><a href="https://github.com/octer-ai/skydive_worker/blob/716eb4ee0ee4493bba0b0afc9e436279decd9fea/test_recalls.py#L50-L68">Read the test</a> · <a href="https://github.com/octer-ai/skydive_worker/blob/716eb4ee0ee4493bba0b0afc9e436279decd9fea/workbench.py#L327-L351">See the loop</a></p>
+<details><summary>Reproduce the trace on macOS or Linux</summary>
+<p>Save and inspect <a href="capture.py" download>capture.py</a> in a new directory. Use Python 3.9+ with SQLite and Git.</p>
+<pre>git init -q worker
+git -C worker fetch --depth 1 https://github.com/octer-ai/skydive_worker.git 716eb4ee0ee4493bba0b0afc9e436279decd9fea
+git -C worker checkout -q --detach FETCH_HEAD
+PYTHONPATH="$PWD/worker" python3 -B capture.py &gt; local.json</pre>
+<p>Both runs use temporary databases and synthetic messages. The test mocks Feishu and asserts zero replies. Each trace slot is padded for comparison. Do not use these durations as latency measurements.</p></details></section>
+<footer><a href="https://github.com/octer-ai/skydive_worker/pull/18">PR #18</a> · <a href="https://perfetto.dev/docs/getting-started/other-formats">Perfetto JSON</a> · <a href="../contributions/#pr-18">Contributor credit</a> · MIT</footer></html>

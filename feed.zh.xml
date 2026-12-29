@@ -7,6 +7,13 @@
     <language>zh-cn</language>
     <atom:link href="https://octer-ai.github.io/skydive_worker/feed.zh.xml" rel="self" type="application/rss+xml" />
     <item>
+      <title>第 51 条消息</title>
+      <link>https://octer-ai.github.io/skydive_worker/trace/zh.html</link>
+      <guid isPermaLink="true">https://octer-ai.github.io/skydive_worker/trace/zh.html</guid>
+      <description>同事撤回了一条请求，为什么它还在待处理里？对照一次通过和一次失败的 Python 测试，找出漏掉的那次查询。</description>
+      <pubDate>Tue, 29 Dec 2026 10:37:32 +0800</pubDate>
+    </item>
+    <item>
       <title>同一句话，还要再回一次吗？</title>
       <link>https://octer-ai.github.io/skydive_worker/pairs/zh.html</link>
       <guid isPermaLink="true">https://octer-ai.github.io/skydive_worker/pairs/zh.html</guid>
