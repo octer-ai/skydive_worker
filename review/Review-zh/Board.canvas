@@ -1,0 +1,118 @@
+{
+  "nodes": [
+    {
+      "id": "0000000000000001",
+      "type": "file",
+      "file": "11-Room.md",
+      "x": 0,
+      "y": 0,
+      "width": 300,
+      "height": 235,
+      "color": "5"
+    },
+    {
+      "id": "0000000000000002",
+      "type": "file",
+      "file": "12-Slides.md",
+      "x": 0,
+      "y": 280,
+      "width": 300,
+      "height": 235,
+      "color": "5"
+    },
+    {
+      "id": "0000000000000003",
+      "type": "file",
+      "file": "20-Friday.md",
+      "x": 400,
+      "y": 45,
+      "width": 370,
+      "height": 410,
+      "color": "4"
+    },
+    {
+      "id": "0000000000000004",
+      "type": "file",
+      "file": "30-Correction.md",
+      "x": 870,
+      "y": 45,
+      "width": 340,
+      "height": 410,
+      "color": "3"
+    },
+    {
+      "id": "0000000000000005",
+      "type": "file",
+      "file": "40-Next.md",
+      "x": 0,
+      "y": 630,
+      "width": 315,
+      "height": 425,
+      "color": "2"
+    },
+    {
+      "id": "0000000000000006",
+      "type": "file",
+      "file": "50-Check.md",
+      "x": 870,
+      "y": 630,
+      "width": 340,
+      "height": 425,
+      "color": "6"
+    },
+    {
+      "id": "0000000000000007",
+      "type": "file",
+      "file": "60-Lesson.md",
+      "x": 400,
+      "y": 630,
+      "width": 370,
+      "height": 425,
+      "color": "4"
+    }
+  ],
+  "edges": [
+    {
+      "id": "0000000000000028",
+      "fromNode": "0000000000000001",
+      "fromSide": "right",
+      "toNode": "0000000000000003",
+      "toSide": "left"
+    },
+    {
+      "id": "0000000000000029",
+      "fromNode": "0000000000000002",
+      "fromSide": "right",
+      "toNode": "0000000000000003",
+      "toSide": "left"
+    },
+    {
+      "id": "000000000000002a",
+      "fromNode": "0000000000000003",
+      "fromSide": "right",
+      "toNode": "0000000000000004",
+      "toSide": "left"
+    },
+    {
+      "id": "000000000000002b",
+      "fromNode": "0000000000000004",
+      "fromSide": "bottom",
+      "toNode": "0000000000000006",
+      "toSide": "top"
+    },
+    {
+      "id": "000000000000002c",
+      "fromNode": "0000000000000006",
+      "fromSide": "left",
+      "toNode": "0000000000000007",
+      "toSide": "right"
+    },
+    {
+      "id": "000000000000002d",
+      "fromNode": "0000000000000007",
+      "fromSide": "left",
+      "toNode": "0000000000000005",
+      "toSide": "right"
+    }
+  ]
+}

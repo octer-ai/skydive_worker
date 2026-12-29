@@ -1,0 +1,25 @@
+{
+  "before": {
+    "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb": 1,
+    "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa": 1
+  },
+  "after": {
+    "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa": 2,
+    "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb": 1
+  },
+  "warning": "已完成的工作有变化，请核对列表后重新提交。总结草稿已保留。",
+  "detail": {
+    "summary": "18 seats. Slides delivered.",
+    "items": [
+      {
+        "stamp": "2027-01-08 17:14:00",
+        "body": "Slides delivered."
+      },
+      {
+        "stamp": "2027-01-08 17:18:00",
+        "body": "Workshop room confirmed. 18 seats."
+      }
+    ]
+  },
+  "todo": "Check caption files with the editor."
+}
