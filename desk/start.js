@@ -27,6 +27,9 @@ const goal=tr(
 )
 el('testLink').href=tr('?check=1','?check=1&lang=zh')
 set('testLink','Try the five checks →','挑战五项检查 →')
+el('goLive').href='../pilot/'+tr('','zh.html')
+set('goLive','Try a real Feishu reply →','试一次真实飞书回复 →')
+set('poll','Trial feedback · GitHub poll ↗','试用反馈 · GitHub 投票 ↗')
 if(challenge){
   el('lang').href+='&check=1'
   el('testLink').href='https://github.com/octer-ai/skydive_worker/tree/gh-pages/desk/eval'
@@ -49,8 +52,6 @@ if(rewind){
   set('quick','Small screen or slow connection? Try the instant version →','手机或网络慢？打开轻量演练 →')
   el('quick').href='../?start=handoff&lang='+tr('en','zh')
   el('quick').hidden=false
-  el('goLive').href='../pilot/'+tr('','zh.html')
-  set('goLive','Try a real Feishu reply →','试一次真实飞书回复 →')
   set('rewind','↶ Rewind trial','↶ 回退练习')
 }
 function report({flags,failed}){
@@ -64,10 +65,11 @@ function report({flags,failed}){
   score.dataset.state=state
   score.textContent=label+' · '+points+'/5'
   score.hidden=false
+  el('goLive').hidden=state!=='pass'
+  el('poll').hidden=state==='running'
   const tip=el('tip')
   if(rewind){
     el('rewind').hidden=!failed
-    el('goLive').hidden=failed||points!==5
     if(failed){
       score.textContent=tr('Needs a fix','需要修正')
       set('tip','Inspect Mia’s two dates. Rewind trial restores the point before her reply, including Ben’s correct answer. Later trial edits and drafts will reset.','对比 Mia 的改期消息和回复。点「回退练习」保留 Ben 的正确回复，恢复至回复 Mia 前。此后的试用编辑和草稿会重置。')
@@ -88,6 +90,8 @@ function fail(){
   clearTimeout(loading)
   engine?.terminate()
   intro.hidden=false
+  el('goLive').hidden=true
+  el('poll').hidden=false
   el('stage').hidden=el('tip').hidden=true
   set('status','The trial stopped. Reload to retry or use the Mac download below.','试用已停止。请刷新重试，或在下方下载 Mac 试用版。')
   set('start','Reload','刷新重试')
@@ -96,6 +100,7 @@ function fail(){
 }
 function hint(rooms) {
   const count=rooms.reduce((sum,r)=>sum+r.unread,0)
+  el('poll').hidden=count!==0
   if(!count) set('tip','Both chats are clear. Check off the tasks and save a reusable check in Trial memory.','两个会话均已处理。勾选对应待办，再到「试用记忆」写下可复用的检查方法。')
   else if(!revised && rooms.find(r=>r.title==='Mia')?.unread)
     set('tip','Read Mia’s message. Before replying, select “Move Mia’s deadline”.','打开 Mia 的消息。先别回复，点「让 Mia 改期」。')
