@@ -26,13 +26,13 @@ if(baseline)
 let shareLink
 $('copy').addEventListener('click',async()=>{
   const link=shareLink
+  $('manual').value=link
+  $('manual').hidden=false
   try{
     await navigator.clipboard.writeText(link)
     if(link===shareLink) $('status').textContent=tr('Copied','已复制')
   }catch{
     if(link!==shareLink) return
-    $('manual').hidden=false
-    $('manual').value=link
     $('manual').select()
     $('status').textContent=tr('Copy the selected link below.','请复制下方选中的链接。')
   }
