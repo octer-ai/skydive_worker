@@ -14,7 +14,27 @@
 <div class="lane"><strong>51</strong><strong>1–50</strong><strong>51</strong><strong>50</strong><strong>PASS</strong></div>
 <div class="lane"><strong>51</strong><strong>1–50</strong><strong class="gone">—</strong><strong>51</strong><strong class="fail">FAIL</strong></div>
 <small>Top row uses all requests. Bottom row deliberately feeds only the first 50 into the same lookup. Width represents one step, independent of elapsed time.</small>
-<a class="go" href="https://ui.perfetto.dev/#!/?url=https://octer-ai.github.io/skydive_worker/trace/recall.json">Open both runs in Perfetto →</a>
+<div class="read"><h3>Inspect each step here</h3><p>Select a step to compare the captured fields from both runs. You can leave several steps open.</p><details id="step-1"><summary>01　Starting count</summary><div class="compare"><div><b>Full inbox</b><pre>Pending before
+unread = 51</pre></div><div><b>First 50 only</b><pre>Pending before
+unread = 51</pre></div></div></details><details id="step-2"><summary>02　First lookup</summary><div class="compare"><div><b>Full inbox</b><pre>Lookup 1
+first_id = om_1
+last_id = om_50
+requests = 50</pre></div><div><b>First 50 only</b><pre>Lookup 1
+first_id = om_1
+last_id = om_50
+requests = 50</pre></div></div></details><details id="step-3"><summary>03　Second lookup</summary><div class="compare"><div><b>Full inbox</b><pre>Lookup 2
+first_id = om_51
+last_id = om_51
+requests = 1</pre></div><div><b>First 50 only</b><pre>No lookup recorded</pre></div></div></details><details id="step-4"><summary>04　Remaining requests</summary><div class="compare"><div><b>Full inbox</b><pre>Pending after
+unread = 50
+recalled = 1
+last_kind = recalled</pre></div><div><b>First 50 only</b><pre>Pending after
+unread = 51
+recalled = 0
+last_kind = text</pre></div></div></details><details id="step-5"><summary>05　Assertion outcome</summary><div class="compare"><div><b>Full inbox</b><pre>PASS
+reply_calls = 0</pre></div><div><b>First 50 only</b><pre>FAIL
+reply_calls = 0</pre></div></div></details></div>
+<a class="go" href="https://ui.perfetto.dev/#!/?url=https://octer-ai.github.io/skydive_worker/trace/recall.json">Optional · Open in Perfetto →</a>
 <a href="recall.json" download>Download trace</a>
 <p>Select Lookup 2 on the Full inbox track. In the details, first_id and last_id are both om_51. On the First 50 only track the gap occupies the same slot. Select Pending after in each row to compare unread counts.</p>
 <small>The viewer fetches a public JSON file. If it cannot load, open the downloaded trace from ui.perfetto.dev. No chats or account access required.</small></section>

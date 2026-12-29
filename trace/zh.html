@@ -14,7 +14,27 @@
 <div class="lane"><strong>51</strong><strong>1–50</strong><strong>51</strong><strong>50</strong><strong>PASS</strong></div>
 <div class="lane"><strong>51</strong><strong>1–50</strong><strong class="gone">—</strong><strong>51</strong><strong class="fail">FAIL</strong></div>
 <small>上排让工作台自行查询全部请求。下排故意只把前 50 条传给相同的查询。每格代表一个步骤，宽度与耗时无关。</small>
-<a class="go" href="https://ui.perfetto.dev/#!/?url=https://octer-ai.github.io/skydive_worker/trace/recall.json">在 Perfetto 对比两次执行 →</a>
+<div class="read"><h3>在本页逐步对比</h3><p>展开任一步，查看两次测试中记录的字段。可以同时展开多步。</p><details id="step-1"><summary>01　初始数量</summary><div class="compare"><div><b>全部请求</b><pre>Pending before
+unread = 51</pre></div><div><b>仅前 50 条</b><pre>Pending before
+unread = 51</pre></div></div></details><details id="step-2"><summary>02　第一批查询</summary><div class="compare"><div><b>全部请求</b><pre>Lookup 1
+first_id = om_1
+last_id = om_50
+requests = 50</pre></div><div><b>仅前 50 条</b><pre>Lookup 1
+first_id = om_1
+last_id = om_50
+requests = 50</pre></div></div></details><details id="step-3"><summary>03　第二批查询</summary><div class="compare"><div><b>全部请求</b><pre>Lookup 2
+first_id = om_51
+last_id = om_51
+requests = 1</pre></div><div><b>仅前 50 条</b><pre>没有查询记录</pre></div></div></details><details id="step-4"><summary>04　剩余请求</summary><div class="compare"><div><b>全部请求</b><pre>Pending after
+unread = 50
+recalled = 1
+last_kind = recalled</pre></div><div><b>仅前 50 条</b><pre>Pending after
+unread = 51
+recalled = 0
+last_kind = text</pre></div></div></details><details id="step-5"><summary>05　测试结果</summary><div class="compare"><div><b>全部请求</b><pre>PASS
+reply_calls = 0</pre></div><div><b>仅前 50 条</b><pre>FAIL
+reply_calls = 0</pre></div></div></details></div>
+<a class="go" href="https://ui.perfetto.dev/#!/?url=https://octer-ai.github.io/skydive_worker/trace/recall.json">可选 · 用 Perfetto 查看 →</a>
 <a href="recall.json" download>下载跟踪文件</a>
 <p>在 Full inbox 轨道点 Lookup 2。详情中的 first_id 和 last_id 都是 om_51。在 First 50 only 轨道，同一位置为空。分别点两行的 Pending after，对比 unread。</p>
 <small>查看器读取公开的 JSON 文件。如果无法加载，可从 ui.perfetto.dev 打开下载的文件。无需账号或聊天记录。</small></section>

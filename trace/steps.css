@@ -8,3 +8,10 @@
 .go:hover{text-decoration:underline}
 pre{overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere}
 small{margin-bottom:18px}
+
+.read{margin:24px 0}
+.compare{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.compare>div{min-width:0;color:#194f46;font-size:16px}
+.compare pre{font-size:14px;white-space:pre-wrap;overflow-wrap:anywhere;margin:6px 0}
+.compare>div+div pre{background:#483227}
+@media(max-width:560px){.compare{grid-template-columns:1fr}}
