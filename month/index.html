@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="description" content="Start a monthly report on January 31. When is the next one due? Compare dates across short months and leap years.">
+<title>Monthly vs. every 30 days · skydive_worker</title>
+<link rel="canonical" href="https://octer-ai.github.io/skydive_worker/month/">
+<link rel="stylesheet" href="theme.css">
+<script defer src="calendar.js"></script>
+<script defer src="ui.js"></script>
+<nav><a href="https://github.com/octer-ai/skydive_worker">Octer / skydive_worker</a><a id="lang" href="zh.html">中文</a></nav>
+<main><h1>Monthly vs. every 30 days</h1>
+<p>Start a monthly report on January 31. When is the next one due? Compare dates across short months and leap years.</p>
+<section>
+<div class="controls">
+<label>First date<input id="start" type="date" min="2000-01-01" max="2099-12-31" value="2027-01-31" required></label>
+<label>Runs<select id="count"><option>3</option><option>6</option><option selected>12</option></select></label>
+<button data-date="2027-01-31">Jan 31, 2027</button>
+<button data-date="2028-01-31">Try a leap year</button>
+</div>
+<noscript>Enable JavaScript or use the spreadsheet below.</noscript>
+<p aria-live="polite" id="insight"></p>
+<table><thead><tr><th>#</th><th>Monthly</th><th>Every 30 days</th><th>Δ days</th></tr></thead>
+<tbody id="runs"></tbody></table>
+<small>* A shorter month uses its last day. The original day returns when available. Positive numbers mean the monthly run is later.</small>
+<div class="line"><a id="share" hidden href="#">Permalink to these dates</a>
+<a class="download" download href="07-Worker-Monthly.xlsx">Offline calculator (.xlsx) ↓</a></div>
+</section>
+<p>To try this in skydive_worker, choose a monthly schedule, set the first date and time on your Mac, then set an end date. The 30-day column is for comparison only. This page previews dates locally and creates no tasks.</p>
+<small>Only the first date and run count go into the link. In the workbook, enter the first date in C5 for a 12-run preview.</small>
+</main><footer><a href="https://github.com/octer-ai/skydive_worker/blob/716eb4e/schedules.py#L68-L95">Scheduling rule</a> · <a href="https://github.com/octer-ai/skydive_worker/tree/gh-pages/month">Calculator source</a> · <a href="https://github.com/octer-ai/skydive_worker">Get skydive_worker</a> · MIT</footer></html>

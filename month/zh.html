@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="description" content="1 月 31 日开始做月报，下一次该哪天交？改一下首日，看看大小月和闰年怎样影响交付日期。">
+<title>每月和每隔 30 天，差几天？ · skydive_worker</title>
+<link rel="canonical" href="https://octer-ai.github.io/skydive_worker/month/zh.html">
+<link rel="stylesheet" href="theme.css">
+<script defer src="calendar.js"></script>
+<script defer src="ui.js"></script>
+<nav><a href="https://github.com/octer-ai/skydive_worker">Octer / skydive_worker</a><a id="lang" href="index.html">English</a></nav>
+<main><h1>每月和每隔 30 天，差几天？</h1>
+<p>1 月 31 日开始做月报，下一次该哪天交？改一下首日，看看大小月和闰年怎样影响交付日期。</p>
+<section>
+<div class="controls">
+<label>首次执行日期<input id="start" type="date" min="2000-01-01" max="2099-12-31" value="2027-01-31" required></label>
+<label>次数<select id="count"><option>3</option><option>6</option><option selected>12</option></select></label>
+<button data-date="2027-01-31">2027 年 1 月 31 日</button>
+<button data-date="2028-01-31">换成 2028 闰年</button>
+</div>
+<noscript>请开启 JavaScript 或下载下方表格。</noscript>
+<p aria-live="polite" id="insight"></p>
+<table><thead><tr><th>#</th><th>按月执行</th><th>每隔 30 天</th><th>差值（天）</th></tr></thead>
+<tbody id="runs"></tbody></table>
+<small>* 当月没有对应日期时取月底，之后仍按最初指定的日期执行。正数表示按月执行更晚。</small>
+<div class="line"><a id="share" hidden href="#">这组日期的固定链接</a>
+<a class="download" download href="07-Worker-Monthly.xlsx">下载离线表格 (.xlsx) ↓</a></div>
+</section>
+<p>在 skydive_worker 的日程中选择每月重复，按 Mac 本地时间设置首次执行时间和截止日期。每隔 30 天一列仅供比较。网页只在本地计算日期，不会创建任务。</p>
+<small>链接只带首日和次数。下载的表格中，在 C5 输入首日即可预览 12 次。</small>
+</main><footer><a href="https://github.com/octer-ai/skydive_worker/blob/716eb4e/schedules.py#L68-L95">调度规则</a> · <a href="https://github.com/octer-ai/skydive_worker/tree/gh-pages/month">计算器源码</a> · <a href="https://github.com/octer-ai/skydive_worker">了解工作台</a> · MIT</footer></html>
