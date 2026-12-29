@@ -7,6 +7,13 @@
     <language>zh-cn</language>
     <atom:link href="https://octer-ai.github.io/skydive_worker/feed.zh.xml" rel="self" type="application/rss+xml" />
     <item>
+      <title>两人八题答案全一样，怎么还会一起错五题？</title>
+      <link>https://octer-ai.github.io/skydive_worker/pairs/zh.html#baseline-b</link>
+      <guid isPermaLink="true">https://octer-ai.github.io/skydive_worker/pairs/zh.html#baseline-b</guid>
+      <description>先与始终选择 B 的固定答案对照，再请同事独立判断。拿到对照链接的人可以读取双方选择。</description>
+      <pubDate>Wed, 30 Dec 2026 06:49:37 +0800</pubDate>
+    </item>
+    <item>
       <title>两版清单，哪项改了？</title>
       <link>https://octer-ai.github.io/skydive_worker/changes/zh.html</link>
       <guid isPermaLink="true">https://octer-ai.github.io/skydive_worker/changes/zh.html</guid>

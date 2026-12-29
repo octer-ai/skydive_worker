@@ -31,3 +31,9 @@ Each run starts from a temporary database, fakes the Feishu calls and reads pend
 将本目录的 replay.py 另存到新文件夹，检查后在该处执行上面的命令。每题用独立的临时数据库，模拟飞书接口，重新打开后读取待回复请求。结果对应聊天中的待处理状态，和工作日志里的手动待办分开计算。只把每题的 input 交给新会话，按 target 逐题判分，再按 metadata.pair 统计两题都答对的组数。两种语言共用场景，请勿当作独立测试集。
 
 MIT · Octer · Made with AI assistance.
+
+## Compare two independent runs
+
+Finish the eight cases, copy an invitation and send it to a teammate. The second person may switch languages before starting. After the last decision, they can copy a link to both results. Look at disagreements and at mistakes both people made. Agreement alone is a poor check.
+
+Links carry one or two sets of eight choices in the fragment. Anyone with the link can read or edit these choices. No identity or chat data is needed. The page makes no API calls and sends no invitations itself. Keep the v1 order of the eight cases stable across languages.
