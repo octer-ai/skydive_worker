@@ -20,5 +20,22 @@
 <section><h2>给自己的助手出题</h2>
 <p>把每条 input 单独交给新会话，不提供 target。分别计算单题与整组得分。始终选 B 可以答对 3/8 题，却拿不到任何一组的分。</p>
 <a href="zh.jsonl" download>下载 8 道题 · JSONL</a> · <a href="https://github.com/octer-ai/skydive_worker/tree/gh-pages/pairs">用 Python 复现 ↗</a>
-<p class="hint">答案取自工作台重开后的临时 SQLite 数据库，飞书接口为模拟。练习只考判断，不衡量真实投递或模型表现。</p></section></main>
-<footer><a href="https://github.com/octer-ai/skydive_worker/blob/5288e2a/workbench.py">skydive_worker · 5288e2a</a> · <a href="https://arxiv.org/abs/2004.02709">为什么用成对测试？</a></footer><script src="pair.js?v=3"></script></html>
+<p class="hint">答案取自工作台重开后的临时 SQLite 数据库，飞书接口为模拟。练习只考判断，不衡量真实投递或模型表现。</p></section>
+<section id="step">
+<span class="kicker">重启之后   /   PYTHON TUTOR</span>
+<h2>两条一模一样的消息，哪条会被漏掉？</h2>
+<p>重启前，你已经回复了 A。现在系统重发 A，同事又发来内容完全相同的 B。逐行运行两种过滤方法，看看哪种能留下 B。</p>
+<div class="actions">
+<a href="https://pythontutor.com/visualize.html?via=ai#code=%23%20skydive_worker%20%2323%20%7C%20one%20chat%20after%20restart%0A%23%20Message%20A%20was%20answered%20before%20restart.%0Aseen%20%3D%20%7B%22A%22%3A%20%22Any%20update%3F%22%7D%0Apending%20%3D%20%5B%5D%0Aevents%20%3D%20%5B%28%22A%22%2C%20%22Any%20update%3F%22%29%2C%20%28%22B%22%2C%20%22Any%20update%3F%22%29%5D%0A%0Afor%20mid%2C%20text%20in%20events%3A%0A%20%20%20%20if%20text%20in%20seen.values%28%29%3A%0A%20%20%20%20%20%20%20%20continue%0A%20%20%20%20seen%5Bmid%5D%20%3D%20text%0A%20%20%20%20pending.append%28mid%29%0A%0Aprint%28%22Still%20waiting%3A%22%2C%20pending%29%0A&amp;mode=display&amp;py=311" target="_blank" rel="noopener noreferrer">1 · 跟着文字判断 ↗</a>
+<a href="https://pythontutor.com/visualize.html?via=ai#code=%23%20skydive_worker%20%2323%20%7C%20one%20chat%20after%20restart%0A%23%20Message%20A%20was%20answered%20before%20restart.%0Aseen%20%3D%20%7B%22A%22%3A%20%22Any%20update%3F%22%7D%0Apending%20%3D%20%5B%5D%0Aevents%20%3D%20%5B%28%22A%22%2C%20%22Any%20update%3F%22%29%2C%20%28%22B%22%2C%20%22Any%20update%3F%22%29%5D%0A%0Afor%20mid%2C%20text%20in%20events%3A%0A%20%20%20%20if%20mid%20in%20seen%3A%0A%20%20%20%20%20%20%20%20continue%0A%20%20%20%20seen%5Bmid%5D%20%3D%20text%0A%20%20%20%20pending.append%28mid%29%0A%0Aprint%28%22Still%20waiting%3A%22%2C%20pending%29%0A&amp;mode=display&amp;py=311" target="_blank" rel="noopener noreferrer">2 · 跟着消息编号判断 ↗</a>
+</div>
+<p>点击 Next 和 Prev，留意第二次循环。试着在第一段程序里只改 B 的文字，看它能否通过。它的编号变了吗？</p>
+<details><summary>核对你的判断</summary>
+<p>按文字过滤会跳过两条消息。按编号过滤只跳过重发的 A，保留 B。改写 B 的内容后，文字过滤也能通过，这正是普通测试容易漏掉的问题。</p>
+<p>工作台在 SQLite 中记录消息编号。SatyaA27 的测试会重开数据库，检查待回复的是谁、之前的回执又关联了谁。</p>
+<a href="https://github.com/octer-ai/skydive_worker/blob/6859b93/test_bridge.py#L240-L259">查看回归测试</a> · <a href="https://github.com/octer-ai/skydive_worker/pull/23">PR #23</a>
+</details>
+<p class="hint">以上简化示例在 Python Tutor 服务器上运行，请只用虚构数据。也可以保存 <a download href="repeat.py">Python 示例</a> 后在本地运行。</p>
+</section>
+</main>
+<footer><a href="https://github.com/octer-ai/skydive_worker/blob/5288e2a/workbench.py">skydive_worker · 5288e2a</a> · <a href="https://arxiv.org/abs/2004.02709">为什么用成对测试？</a></footer><script src="pair.js?v=4"></script></html>

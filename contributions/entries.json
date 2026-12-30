@@ -1,5 +1,15 @@
 [
   {
+    "number": 23,
+    "handle": "SatyaA27",
+    "date": "2026-12-30",
+    "sha": "6859b939d19c1f34c887324a0ef1540b3b39519a",
+    "en": "Same words, new request",
+    "zh": "同一句话，新的请求",
+    "desc": "Verified that a replay stays closed after a restart while the same question with a new message ID still needs a reply.",
+    "detail": "验证重启后，重放已回复的原消息不会再提醒。内容相同、消息编号不同的新请求仍需回复。"
+  },
+  {
     "number": 20,
     "handle": "Alexander683",
     "date": "2026-12-29",

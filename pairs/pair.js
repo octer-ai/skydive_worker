@@ -10,7 +10,7 @@ const baseline=location.hash==='#baseline-b'
 const invitation=/^#v1-([0-3]{8})(?:-([0-3]{8}))?$/.exec(baseline?'#v1-11111111':location.hash)
 const language=document.querySelector('nav a:last-child')
 const peer=invitation?.[1], returned=invitation?.[2]
-if(invitation) language.hash=location.hash
+if(invitation || location.hash==='#step') language.hash=location.hash
 else if(location.hash.startsWith('#v1-')){
   $('intro').textContent=tr('Incomplete link. You can still play solo or ask for the full link.',
     '链接不完整。可以先单人作答，也可以让同事重发完整链接。')
