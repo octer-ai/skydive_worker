@@ -8,6 +8,8 @@ https://github.com/user-attachments/assets/1747b48d-72d7-4c16-9e68-9cac5db12da8
 
 [30-second overview](../README.md) · [30 秒中文短片](../README.zh-CN.md)
 
+[Rewind the simulated desk and fix a stale reply](https://octer-ai.github.io/skydive_worker/desk/?rewind=1) · [回到回复前，纠正一条过时的回复](https://octer-ai.github.io/skydive_worker/desk/?rewind=1&lang=zh)
+
 [Media kit · 中英文媒体素材包（ZIP）](https://codeload.github.com/octer-ai/skydive_worker/zip/refs/heads/media-kit) · 16∶9 / 9∶16 · MP4 + SRT
 
 ### Run a team exercise · 团队练习

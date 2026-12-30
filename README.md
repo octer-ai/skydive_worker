@@ -4,7 +4,7 @@
   <p><strong>Give Skydive a desk.</strong></p>
   <p>An open-source Mac workspace for Skydive, with a shared inbox, a work queue, a log, and Self-Evolving Memory.</p>
   <p>Change the brief mid-task. Skydive can pick up the new request, resume unfinished work, and reply to each teammate where they asked.</p>
-  <p><strong><a href="https://octer-ai.github.io/skydive_worker/desk/?rewind=1">Open the practice desk →</a></strong> · <a href="https://octer-ai.github.io/skydive_worker/?start=handoff&amp;lang=en">Quick mobile demo</a><br>Both teammates got a reply. One date is wrong. Rewind the simulated desk, fix that reply and save a lesson. No account needed.</p>
+  <p><strong><a href="https://octer-ai.github.io/skydive_worker/desk/?tour=1">Watch the demo, then take over →</a></strong> · <a href="https://octer-ai.github.io/skydive_worker/?start=handoff&amp;lang=en">Quick mobile demo</a><br>Two coworkers send requests. Only Mia changes her deadline. The simulated desk replies to Ben, then pauses so you can answer Mia and save a lesson. No login needed.</p>
   <p><a href="README.zh-CN.md">简体中文</a> · <a href="https://octer-ai.github.io/skydive_worker/native/#en">Try the Mac workbench offline</a> · <a href="https://github.com/octer-ai/skydive_worker/releases/tag/community-preview-2026-12-23">Preview downloads</a> · <a href="#install">Install with Codex</a> · <a href="INSTALL.en.md">Setup guide</a> · <a href="docs/DEMO.md">Demo timeline</a> · <a href="LICENSE">MIT</a></p>
 </div>
 

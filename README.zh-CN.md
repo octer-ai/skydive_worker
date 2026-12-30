@@ -4,7 +4,7 @@
   <p><strong>给 Skydive 一张办公桌</strong></p>
   <p>为 Skydive 打造的开源办公软件，把同事的消息、工作队列、工作日志和自进化记忆放在同一张办公桌上。</p>
   <p>同事随时能追加任务、修改要求。Skydive 可以接下新活，回头继续没做完的事，再把结果交回各自的会话。</p>
-  <p><strong><a href="https://octer-ai.github.io/skydive_worker/desk/?rewind=1&amp;lang=zh">打开试用工作台 →</a></strong> · <a href="https://octer-ai.github.io/skydive_worker/?start=handoff&amp;lang=zh">手机轻量演练</a><br>两名同事都收到了回复，其中一个日期错了。回退模拟工作台，改正这一条，再记下一条经验。无需登录。</p>
+  <p><strong><a href="https://octer-ai.github.io/skydive_worker/desk/?tour=1&amp;lang=zh">先看演示，再接手 →</a></strong> · <a href="https://octer-ai.github.io/skydive_worker/?start=handoff&amp;lang=zh">手机轻量演练</a><br>两位同事同时派活，只有 Mia 改了交期。模拟工作台回复 Ben 后会暂停，等你接手回复 Mia、保存经验。无需登录。</p>
   <p><a href="README.md">English</a> · <a href="https://octer-ai.github.io/skydive_worker/native/#zh">离线试用 Mac 工作台</a> · <a href="https://github.com/octer-ai/skydive_worker/releases/tag/community-preview-2026-12-23">预览版下载</a> · <a href="#安装">交给 Codex 安装</a> · <a href="INSTALL.md">独立安装指南</a> · <a href="docs/USAGE.md">使用手册</a> · <a href="#路线图">路线图</a> · <a href="LICENSE">MIT</a></p>
 </div>
 
