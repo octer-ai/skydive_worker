@@ -1,5 +1,15 @@
 [
   {
+    "number": 25,
+    "handle": "Alexander683",
+    "date": "2026-12-30",
+    "sha": "76f0f2087cc4fa8d6df589019f593b123a5f9344",
+    "en": "A minute at month-end",
+    "zh": "月末相差一分钟",
+    "desc": "Tested a monthly report due at 09:00 on February 28. An 08:59 cutoff excludes it, while a 09:00 cutoff keeps it.",
+    "detail": "验证每月 31 日的任务在二月底回退至 28 日时，截止于 08:59 不再执行，截止于 09:00 则保留 09:00 这一次。"
+  },
+  {
     "number": 23,
     "handle": "SatyaA27",
     "date": "2026-12-30",

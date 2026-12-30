@@ -27,6 +27,8 @@ for cn in (False, True):
         alt = f'{handle} · skydive_worker #{n} · {label}'
         md = f'[![{alt}]({base}{png})]({pr})'
         extra = ''
+        if n == 25:
+            extra = f'<p><a href="../study/{t("", "zh.html")}">{t("Practice this cutoff and ten other decisions", "试试这道截止时间题和另外十个判断")} →</a></p>'
         if n == 20:
             extra = f'<p><a href="../changes/{t("", "zh.html")}">{t("Compare two checklists locally", "在本地比对两版清单")} →</a></p>'
         if n == 18:

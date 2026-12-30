@@ -1,0 +1,13 @@
+#separator:tab
+#html:true
+2027 年 1 月 31 日 09:00 开始的月报，截止到 2 月 28 日 08:59。二月还会跑吗？	不会。二月底的执行时间比截止时间晚一分钟。把截止时间改为 09:00，就会保留这次执行。<br><br><a href="https://github.com/octer-ai/skydive_worker/pull/25">Alexander683 #25</a>
+重启前已回复一条请求。重启后收到两条同文消息，一条沿用原编号，一条有新编号。哪条待回复？	只有新编号那条。旧编号代表系统重放了已答复的消息。<br><br><a href="https://github.com/octer-ai/skydive_worker/pull/23">SatyaA27 #23</a>
+说明文件已发出，视频还没发，同事撤回原消息。两份附件怎么办？	保留说明文件的回执，停止发送视频。另一个会话里的待处理请求不受影响。<br><br><a href="https://github.com/octer-ai/skydive_worker/pull/16">eliasravnkilde #16</a>
+周总结刚写完，一条已完成任务被改了，编号没变。能沿用旧草稿归档吗？	不能。任务版本已经变化。核对新内容，更新总结后再归档。<br><br><a href="https://github.com/octer-ai/skydive_worker/pull/20">Alexander683 #20</a>
+同一群里昨天和今天的日报都等回复。回复今天的编号后，昨天那条会一起结束吗？	不会。每次执行都有独立编号。昨天那条需要单独核对。<br><br><a href="https://github.com/octer-ai/skydive_worker/pull/7">VENKATESH7569 #7</a>
+月报从 2026 年 12 月 31 日开始。经过短二月后，以后都改在 28 日执行吗？	不会。接下来是 1 月 31 日、2 月 28 日、3 月 31 日。每月优先使用最初的日期。<br><br><a href="https://github.com/octer-ai/skydive_worker/pull/4">dantebo3010 #4</a>
+说明文件有回执，视频上传失败。重开工作台后，还要处理哪个文件？	视频。先核实第一份回执，只重试缺失的附件。原请求仍待处理。<br><br><a href="https://github.com/octer-ai/skydive_worker/pull/13">shivam6392 #13</a>
+昨天的每日提醒还在等待提交给 Skydive，又到了今天的执行时间。队列里应该有几条这项提醒？	一条。下次执行时间照常推进。如果昨天那条已经提交，今天则可以有单独的编号。<br><br><a href="https://github.com/octer-ai/skydive_worker/pull/5">Ashwani-Kumar-2508 #5</a>
+51 条待处理消息只有最后一条撤回。首批只查了 50 条。完整核对后应留下多少条？	前 50 条保持待处理。还要检查第二批，只关闭被撤回的那一条。<br><br><a href="https://github.com/octer-ai/skydive_worker/pull/18">ihprokinguni2042-crypto #18</a>
+MOV 文件名中有逗号和方向控制符。上传时和历史记录里应显示不同的名字吗？	不应该。临时保存、上传和历史记录使用同一个清理后的文件名，保留 MOV 扩展名。<br><br><a href="https://github.com/octer-ai/skydive_worker/pull/11">eliasravnkilde #11</a>
+英文工作台中，「查看历史」「添加待办」和「保存记忆」分别叫什么？	Show history、Add task、Save memory。工作指令中的动作名称应和按钮一致。<br><br><a href="https://github.com/octer-ai/skydive_worker/pull/14">eliasravnkilde #14</a>

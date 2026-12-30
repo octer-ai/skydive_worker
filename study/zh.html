@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'">
+<title>接手工作台，练习 11 个判断 | skydive_worker</title>
+<meta name="description" content="用 11 次社区贡献练习交接。先判断你会怎么处理，再看答案和原始提交。">
+<link rel="stylesheet" href="style.css"><script defer src="study.js"></script>
+<nav><a href="https://github.com/octer-ai/skydive_worker">Octer / skydive_worker</a><a href="./">English</a></nav>
+<h1>接手工作台，练习 11 个判断</h1><p>用 11 次社区贡献练习交接。先判断你会怎么处理，再看答案和原始提交。</p>
+<main>
+<div id="status" role="status" tabindex="-1"></div>
+<article id="pr-25"><small>01 / 11</small><h2>2027 年 1 月 31 日 09:00 开始的月报，截止到 2 月 28 日 08:59。二月还会跑吗？</h2><details><summary>答案</summary><p>不会。二月底的执行时间比截止时间晚一分钟。把截止时间改为 09:00，就会保留这次执行。</p><a href="https://github.com/octer-ai/skydive_worker/pull/25">Alexander683 #25</a></details></article><article id="pr-23"><small>02 / 11</small><h2>重启前已回复一条请求。重启后收到两条同文消息，一条沿用原编号，一条有新编号。哪条待回复？</h2><details><summary>答案</summary><p>只有新编号那条。旧编号代表系统重放了已答复的消息。</p><a href="https://github.com/octer-ai/skydive_worker/pull/23">SatyaA27 #23</a></details></article><article id="pr-16"><small>03 / 11</small><h2>说明文件已发出，视频还没发，同事撤回原消息。两份附件怎么办？</h2><details><summary>答案</summary><p>保留说明文件的回执，停止发送视频。另一个会话里的待处理请求不受影响。</p><a href="https://github.com/octer-ai/skydive_worker/pull/16">eliasravnkilde #16</a></details></article><article id="pr-20"><small>04 / 11</small><h2>周总结刚写完，一条已完成任务被改了，编号没变。能沿用旧草稿归档吗？</h2><details><summary>答案</summary><p>不能。任务版本已经变化。核对新内容，更新总结后再归档。</p><a href="https://github.com/octer-ai/skydive_worker/pull/20">Alexander683 #20</a></details></article><article id="pr-7"><small>05 / 11</small><h2>同一群里昨天和今天的日报都等回复。回复今天的编号后，昨天那条会一起结束吗？</h2><details><summary>答案</summary><p>不会。每次执行都有独立编号。昨天那条需要单独核对。</p><a href="https://github.com/octer-ai/skydive_worker/pull/7">VENKATESH7569 #7</a></details></article><article id="pr-4"><small>06 / 11</small><h2>月报从 2026 年 12 月 31 日开始。经过短二月后，以后都改在 28 日执行吗？</h2><details><summary>答案</summary><p>不会。接下来是 1 月 31 日、2 月 28 日、3 月 31 日。每月优先使用最初的日期。</p><a href="https://github.com/octer-ai/skydive_worker/pull/4">dantebo3010 #4</a></details></article><article id="pr-13"><small>07 / 11</small><h2>说明文件有回执，视频上传失败。重开工作台后，还要处理哪个文件？</h2><details><summary>答案</summary><p>视频。先核实第一份回执，只重试缺失的附件。原请求仍待处理。</p><a href="https://github.com/octer-ai/skydive_worker/pull/13">shivam6392 #13</a></details></article><article id="pr-5"><small>08 / 11</small><h2>昨天的每日提醒还在等待提交给 Skydive，又到了今天的执行时间。队列里应该有几条这项提醒？</h2><details><summary>答案</summary><p>一条。下次执行时间照常推进。如果昨天那条已经提交，今天则可以有单独的编号。</p><a href="https://github.com/octer-ai/skydive_worker/pull/5">Ashwani-Kumar-2508 #5</a></details></article><article id="pr-18"><small>09 / 11</small><h2>51 条待处理消息只有最后一条撤回。首批只查了 50 条。完整核对后应留下多少条？</h2><details><summary>答案</summary><p>前 50 条保持待处理。还要检查第二批，只关闭被撤回的那一条。</p><a href="https://github.com/octer-ai/skydive_worker/pull/18">ihprokinguni2042-crypto #18</a></details></article><article id="pr-11"><small>10 / 11</small><h2>MOV 文件名中有逗号和方向控制符。上传时和历史记录里应显示不同的名字吗？</h2><details><summary>答案</summary><p>不应该。临时保存、上传和历史记录使用同一个清理后的文件名，保留 MOV 扩展名。</p><a href="https://github.com/octer-ai/skydive_worker/pull/11">eliasravnkilde #11</a></details></article><article id="pr-14"><small>11 / 11</small><h2>英文工作台中，「查看历史」「添加待办」和「保存记忆」分别叫什么？</h2><details><summary>答案</summary><p>Show history、Add task、Save memory。工作指令中的动作名称应和按钮一致。</p><a href="https://github.com/octer-ai/skydive_worker/pull/14">eliasravnkilde #14</a></details></article>
+<div id="panel" hidden>
+<button id="show">看答案</button>
+<div id="choices" hidden><button id="again">再练 · 1 分钟后</button><button id="known">答对了</button></div>
+<p id="next"></p><small id="saveStatus">复习进度只留在此浏览器，两种语言分开记录，无需登录。</small>
+<div><button id="reset" hidden>重置这套题</button></div>
+<div id="confirm" hidden><p>清空这套题的本地进度？</p>
+<button id="restart">确认重置</button> <button id="cancel">取消</button></div>
+</div></main>
+<section><h2>按自己的节奏复习</h2>
+<p>在 Anki 中打开牌组，可按记忆情况安排这 11 道题的复习。进度与网页分开。也可以用文本版，导入时选基础题型并允许 HTML。两种格式选一种即可。</p>
+<div class="row"><a download href="Worker-zh.apkg" class="primary">下载 Anki 牌组 ↓</a><a download href="Worker-zh.txt">制表符文本</a>
+<a href="https://docs.ankiweb.net/importing/packaged-decks.html">导入指南</a></div></section>
+<footer><a href="../desk/?tour=1&amp;lang=zh">接手模拟工作台</a>
+<a href="../contributions/zh.html">查看贡献记录</a>
+<a href="https://github.com/octer-ai/skydive_worker/tree/gh-pages/study">源码</a></footer>
+</html>
