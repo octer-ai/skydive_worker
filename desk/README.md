@@ -6,6 +6,16 @@ Read Mia’s request. Move her deadline before replying. Reply to the new poster
 
 先读 Mia 的消息，让她改期。回复新的海报需求，再到 Ben 的会话确认邀请函日期。分别勾选待办，在试用记忆里写下下次处理改期的方法。
 
+## Watch first, then take over
+
+[Guided shift](https://octer-ai.github.io/skydive_worker/desk/?tour=1) · [引导演示](https://octer-ai.github.io/skydive_worker/desk/?tour=1&lang=zh)
+
+A script updates the disposable desk while you watch. It pauses before the poster reply. **Take over** stops the script for this run and leaves the existing requests, receipt and tasks in place. **Watch the rest** completes the simulation and saves a rule for this session. The five checks read the trial database. They do not measure AI performance. Reduced motion starts paused.
+
+脚本在临时工作台里演示改期、回复、完成待办和更新试用记忆。回复海报日期前会暂停。点「我来接手」会结束本轮脚本，保留当前消息、回执和待办。点「继续观看」会演示余下步骤。五项检查只读取模拟数据库，不能衡量 AI 表现。开启减少动态效果时默认暂停。
+
+To check both languages and all six handoff points with a local Pyodide distribution, run `node desk/eval/tour.mjs /path/to/runtime` from the site root. See [runtime requirements](eval/REPRODUCE.md).
+
 ## Rewind a stale reply
 
 [Open a failed shift](https://octer-ai.github.io/skydive_worker/desk/?rewind=1) · [回到出错前](https://octer-ai.github.io/skydive_worker/desk/?rewind=1&lang=zh)

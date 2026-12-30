@@ -30,19 +30,24 @@ footer{font-size:14px}footer a{margin-left:auto}
 #goLive{font-weight:bold}
 #tip{line-height:1.45}
 #quick{display:block;margin:12px 0}
+#tourLink{display:inline-block;margin:8px 0 0 10px}
+#guide{display:flex;gap:8px;flex-wrap:wrap}
+#guide button{padding:7px 12px;background:#d3f0e3;color:#103d35;font-size:15px}
+#guide #take{background:#ffdc8e;color:#38280b}
 </style>
 <main>
-<header><strong>Octer　/　skydive_worker</strong><span id="mode"></span><button hidden id="rewind"></button><output id="score" hidden></output><a id="lang"></a><a href="https://github.com/octer-ai/skydive_worker" target="_blank" rel="noopener">GitHub ↗</a></header>
+<header><strong>Octer　/　skydive_worker</strong><span id="mode"></span><button hidden id="rewind"></button><div id="guide" hidden><button id="pause"></button><button id="forward"></button><button id="take"></button></div><output id="score" hidden></output><a id="lang"></a><a href="https://github.com/octer-ai/skydive_worker" target="_blank" rel="noopener">GitHub ↗</a></header>
 <article>
 <strong id="kicker"></strong><h1></h1>
 <p id="brief"></p><p id="tech"></p>
-<button id="start"></button>
+<button id="start"></button> <a id="tourLink" hidden></a>
 <small role="status" id="status"></small><a id="quick" hidden></a>
 <a id="video"></a> <a id="testLink"></a>
 </article>
 <div id="tip" role="status" hidden></div>
 <div id="stage" hidden><iframe title="skydive_worker"></iframe></div>
-<footer><a hidden id="goLive"></a><span id="notice"></span><a hidden id="poll" href="https://github.com/octer-ai/skydive_worker/discussions/21" target="_blank" rel="noopener noreferrer"></a><a id="source" href="https://github.com/octer-ai/skydive_worker/tree/gh-pages/desk" target="_blank" rel="noopener"></a><a href="../native/" id="mac"></a></footer>
+<footer><a id="retryTour" hidden></a><a hidden id="goLive"></a><span id="notice"></span><a hidden id="poll" href="https://github.com/octer-ai/skydive_worker/discussions/21" target="_blank" rel="noopener noreferrer"></a><a id="source" href="https://github.com/octer-ai/skydive_worker/tree/gh-pages/desk" target="_blank" rel="noopener"></a><a href="../native/" id="mac"></a></footer>
 </main>
-<script src="start.js?v=4"></script>
+<script src="tour.js?v=1"></script>
+<script src="start.js?v=5"></script>
 </html>

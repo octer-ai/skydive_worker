@@ -20,7 +20,9 @@ set('source','Source ↗','查看源码 ↗')
 set('mac','Mac version','Mac 试用版')
 el('mac').href+=tr('#en','#zh')
 const rewind=new URLSearchParams(location.search).get('rewind')==='1'
-const challenge=rewind||new URLSearchParams(location.search).get('check')==='1'
+const tour=!rewind&&new URLSearchParams(location.search).get('tour')==='1'
+let guided=tour, started=false
+const challenge=tour||rewind||new URLSearchParams(location.search).get('check')==='1'
 const goal=tr(
   'Select “Move Mia’s deadline” before sending. Reply once per chat with just the latest weekday in full. Check off both tasks. Save this exact rule in Trial memory: Check each chat for the latest date.',
   '先点「让 Mia 改期」。每个会话只回一次，只写最新的星期几（格式如「周一」）。勾选两项待办，在试用记忆里原样保存这句规则「逐个会话核对最新日期。」'
@@ -54,6 +56,29 @@ if(rewind){
   el('quick').hidden=false
   set('rewind','↶ Rewind trial','↶ 回退练习')
 }
+if(!tour){
+  el('tourLink').hidden=false
+  el('tourLink').href=tr('?tour=1','?tour=1&lang=zh')
+  set('tourLink','Watch first, then take over →','先看演示，再接手 →')
+}
+if(tour){
+  el('lang').href=tr('?tour=1&lang=zh','?tour=1&lang=en')
+  set('mode','Guided run · simulation','引导演示 · 模拟操作')
+  set('kicker','Two teammates　/　One deadline change','两位同事　/　一次临时改期')
+  document.querySelector('h1').textContent=tr('Watch the handoff. Then take over.','先看工作台处理，再接手。')
+  set('brief','Watch Ben get his answer while Mia changes her deadline. Pause at any step or finish the shift yourself. The tour stops before Mia’s reply.',
+    'Mia 改了交期，Ben 也在等答复。你可以随时暂停或接手。轮到回复 Mia 时，演示会停下来等你。')
+  set('tech','A scripted walkthrough using the Mac practice interface and a temporary Python queue. No AI calls, real messages or account required.',
+    '脚本驱动 Mac 试用界面和临时 Python 队列。无需账号，不调用 AI，不收发真实消息。')
+  set('start','Start guided run →','开始引导演示 →')
+  set('take','Take over','我来接手')
+  set('testLink','Start on your own','自己动手')
+  set('retryTour','Try it yourself →','自己试一次 →')
+  el('retryTour').href=el('testLink').href=tr('?check=1','?check=1&lang=zh')
+  el('quick').hidden=false
+  el('quick').href='../?start=handoff&lang='+tr('en','zh')
+  set('quick','Small screen? Open the mobile version →','屏幕小？打开手机版 →')
+}
 function report({flags,failed}){
   const score=el('score')
   const points=flags.filter(Boolean).length
@@ -67,6 +92,17 @@ function report({flags,failed}){
   score.hidden=false
   el('goLive').hidden=state!=='pass'
   el('poll').hidden=state==='running'
+  if(guided)return
+  if(tour&&!failed&&points<5){
+    if(!flags[0])el('tip').textContent=goal
+    else if(!flags[1]&&flags[2])set('tip','Reply to Mia’s latest request with the weekday alone. Then check off her task.',
+        '在 Mia 最新的消息下只回复星期几（如「周一」），再勾选她的待办。')
+    else if(!flags[1]||!flags[2])set('tip','Reply once per outstanding request with the latest weekday alone. Then check off both tasks.',
+        '给每条待处理请求只回复最新的星期几（如「周一」），然后勾选两项待办。')
+    else if(!flags[3])set('tip','Mark both original tasks complete.','勾选两条原始待办。')
+    else set('tip','Save this line in Trial memory → Check each chat for the latest date.','在「试用记忆」中原样保存 → 逐个会话核对最新日期。')
+    return
+  }
   const tip=el('tip')
   if(rewind){
     el('rewind').hidden=!failed
@@ -89,6 +125,7 @@ let engine, loading, revised=false
 function fail(){
   clearTimeout(loading)
   engine?.terminate()
+  el('guide').hidden=true
   intro.hidden=false
   el('goLive').hidden=true
   el('poll').hidden=false
@@ -146,8 +183,9 @@ el('start').onclick=async()=>{
           el('rewind').disabled=false
           el('rewind').hidden=true
         }
+        if(tour)content=content.replace("let chat='',count=50","let chat='oc_Mia',count=50")
         restoring=false
-        frame.inert=false
+        frame.inert=tour
         frame.srcdoc=content
         return
       }
@@ -161,6 +199,10 @@ el('start').onclick=async()=>{
         el('stage').hidden=el('tip').hidden=false
       }
       frame.contentWindow.receive(data)
+      if(guided&&!started&&data.value?.messages?.length){
+        started=true
+        guideDesk(frame.contentWindow,fail)
+      }
     }
     engine.postMessage({lang:tr('en','zh'),challenge,rewind})
   }catch(e){fail()}
