@@ -1,0 +1,7 @@
+textarea{display:block;box-sizing:border-box;width:100%;font:clamp(.81rem,2.7vw,1rem)/1.55 ui-monospace,monospace;margin:.4rem 0 .8rem;padding:.6rem;resize:vertical;border-radius:.45rem;border:1px solid #9eaead;background:#f7f9f7;color:inherit}
+button#go{background:#006457;color:white}button#go:hover{background:#123e3a}
+input{max-width:100%;width:100%;margin-bottom:.6rem;font-size:.9rem}
+details{margin-top:1.1rem}summary{cursor:pointer;font-weight:650}
+hr{margin:1rem 0;border:0;border-top:1px solid #d8e2dc}
+td:nth-child(2){background:#eff8f1}
+.short td:nth-child(3){background:#fff4dd}

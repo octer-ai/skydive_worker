@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>What happens to the 31st in February? | skydive_worker</title>
+<meta name="description" content="Compare one monthly iCalendar rule with the same start date in Skydive Worker. Worker uses the last day of a short month. The calendar rule skips missing dates.">
+<link rel="canonical" href="https://octer-ai.github.io/skydive_worker/month/compare.html">
+<link rel="stylesheet" href="theme.css">
+<link rel="stylesheet" href="compare.css">
+<script defer src="calendar.js"></script>
+<script defer src="compare.js"></script>
+<script defer src="local.js"></script>
+<nav><a href="https://github.com/octer-ai/skydive_worker">Octer / skydive_worker</a><a href="compare-zh.html">中文</a></nav>
+<main>
+<h1>What happens to the 31st in February?</h1>
+<p>Compare one monthly iCalendar rule with the same start date in Skydive Worker. Worker uses the last day of a short month. The calendar rule skips missing dates.</p>
+<section>
+<label>Paste just DTSTART and RRULE<textarea id="rule" rows="2" maxlength="512" spellcheck="false" autocomplete="off" autocorrect="off" autocapitalize="off">DTSTART;VALUE=DATE:20270131
+RRULE:FREQ=MONTHLY;COUNT=6</textarea></label>
+<div class="controls"><button id="go">Compare dates</button>
+<button data-start="20270131">Jan 31</button>
+<button data-start="20280229">Leap day</button>
+<button data-start="20270128">Jan 28</button>
+<button id="clear">Clear</button></div>
+<hr>
+<label>Or open one .ics event locally<input type="file" accept=".ics,text/calendar" id="file"></label>
+<small>No upload, no storage and no calendar changes. One event up to 128 KiB. <a href="sample.ics" download>Download a sample .ics</a></small>
+<noscript>JavaScript is required.</noscript>
+<p aria-live="polite" id="insight"></p>
+<div id="result" hidden>
+<table><thead><tr><th>#</th><th>Worker</th><th>iCalendar</th></tr></thead><tbody id="runs"></tbody></table>
+<small>Each row compares the same occurrence number, including the first date. At most 12 runs. Assume the Worker end date covers the preview.</small>
+</div>
+<details><summary>Which rules are supported?</summary>
+<p>Use one all-day or floating local event starting in 2000–2099, with zero seconds. Use FREQ=MONTHLY, optionally INTERVAL=1, COUNT or BYMONTHDAY matching the start day. No time zones, alarms, exceptions, end dates or weekday filters. For complex exports, try two example lines instead.</p>
+<p>This preview compares dates only. It does not validate the file, simulate delivery or model missed runs. Worker does not import calendars.</p></details>
+</section>
+<p>Try the same schedule on a Mac. Choose Monthly and set the first and final dates. To avoid skipped months in both systems, try the 28th.</p>
+<div class="line"><a href="index.html">Compare with every 30 days</a><a href="../desk/?tour=1&amp;lang=en">Try the simulated workbench →</a></div>
+</main>
+<footer><a href="https://www.rfc-editor.org/rfc/rfc5545.html#section-3.3.10">RFC 5545 §3.3.10</a> · <a href="https://github.com/octer-ai/skydive_worker/blob/041dd10/schedules.py#L68-L95">Worker rule</a> · <a href="https://github.com/octer-ai/skydive_worker/tree/gh-pages/month">Source</a></footer></html>

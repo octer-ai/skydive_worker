@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>二月没有 31 号，月报去哪了？ | skydive_worker</title>
+<meta name="description" content="用同一份月报日程对照两种规则。Skydive Worker 遇到短月会提前到月底，iCalendar 按指定日重复时会跳过不存在的日期。">
+<link rel="canonical" href="https://octer-ai.github.io/skydive_worker/month/compare-zh.html">
+<link rel="stylesheet" href="theme.css">
+<link rel="stylesheet" href="compare.css">
+<script defer src="calendar.js"></script>
+<script defer src="compare.js"></script>
+<script defer src="local.js"></script>
+<nav><a href="https://github.com/octer-ai/skydive_worker">Octer / skydive_worker</a><a href="compare.html">English</a></nav>
+<main>
+<h1>二月没有 31 号，月报去哪了？</h1>
+<p>用同一份月报日程对照两种规则。Skydive Worker 遇到短月会提前到月底，iCalendar 按指定日重复时会跳过不存在的日期。</p>
+<section>
+<label>只粘贴 DTSTART 与 RRULE 两行<textarea id="rule" rows="2" maxlength="512" spellcheck="false" autocomplete="off" autocorrect="off" autocapitalize="off">DTSTART;VALUE=DATE:20270131
+RRULE:FREQ=MONTHLY;COUNT=6</textarea></label>
+<div class="controls"><button id="go">对照日期</button>
+<button data-start="20270131">1 月 31 日</button>
+<button data-start="20280229">闰日</button>
+<button data-start="20270128">1 月 28 日</button>
+<button id="clear">清空</button></div>
+<hr>
+<label>也可在本地打开单个日程文件<input type="file" accept=".ics,text/calendar" id="file"></label>
+<small>文件不上传，不存储，不修改日历。仅限一个事件，最大 128 KiB。 <a href="sample.ics" download>下载示例 .ics</a></small>
+<noscript>需要启用 JavaScript。</noscript>
+<p aria-live="polite" id="insight"></p>
+<div id="result" hidden>
+<table><thead><tr><th>#</th><th>Worker</th><th>iCalendar</th></tr></thead><tbody id="runs"></tbody></table>
+<small>按执行次数逐行对照，包含起始日，最多显示 12 次。假定工作台截止日覆盖预览范围。</small>
+</div>
+<details><summary>支持哪些规则？</summary>
+<p>仅支持 2000 至 2099 年开始的全天或无时区本地事件，秒数须为零。使用 FREQ=MONTHLY，可加 INTERVAL=1、COUNT 或与首日一致的 BYMONTHDAY。不支持时区、闹钟、例外、截止日期或按星期筛选。复杂日历可用上方两行示例体验。</p>
+<p>这里只对照日期，不校验日历格式，不模拟投递或漏跑补发。工作台本身不导入日历文件。</p></details>
+</section>
+<p>在 Mac 工作台选择每月重复并设置起止时间。如果两边都不能跳月，可以试试每月 28 日。</p>
+<div class="line"><a href="zh.html">与每隔 30 天对照</a><a href="../desk/?tour=1&amp;lang=zh">接手模拟工作台 →</a></div>
+</main>
+<footer><a href="https://www.rfc-editor.org/rfc/rfc5545.html#section-3.3.10">RFC 5545 §3.3.10</a> · <a href="https://github.com/octer-ai/skydive_worker/blob/041dd10/schedules.py#L68-L95">工作台规则</a> · <a href="https://github.com/octer-ai/skydive_worker/tree/gh-pages/month">源码</a></footer></html>
