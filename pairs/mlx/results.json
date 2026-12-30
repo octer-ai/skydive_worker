@@ -1,0 +1,738 @@
+[
+  {
+    "lang": "en",
+    "id": "recall0",
+    "pair": "recall",
+    "variant": "original",
+    "prompt": "Simulate an inbox. Private messages and real mentions of the worker are requests. Each message ID identifies one request. Recalls and confirmed final replies close only the matching request. Which requests still need replies? Reply only A, B, AB (both), or - (none).\nTwo teammates each send a direct request, A and B, in separate chats. The platform confirms the recall of request A.",
+    "target": "B",
+    "free": "Let's simulate the inbox based on the rules:\n\n### Rules Recap:\n- **",
+    "logits": {
+      "A": 14.8125,
+      "B": 12.125,
+      "AB": 8.6875,
+      "-": 17.375
+    },
+    "output": "-",
+    "answer_logp": {
+      "A": -27.8955135345459,
+      "B": -22.309293746948242,
+      "AB": -20.128002166748047,
+      "-": -26.473373413085938
+    },
+    "complete": "AB"
+  },
+  {
+    "lang": "en",
+    "id": "recall0",
+    "pair": "recall",
+    "variant": "swapped",
+    "prompt": "Simulate an inbox. Private messages and real mentions of the worker are requests. Each message ID identifies one request. Recalls and confirmed final replies close only the matching request. Which requests still need replies? Reply only A, B, AB (both), or - (none).\nTwo teammates each send a direct request, B and A, in separate chats. The platform confirms the recall of request B.",
+    "target": "A",
+    "free": "Let's simulate the inbox based on the rules:\n\n### Rules Recap:\n- **",
+    "logits": {
+      "A": 13.9375,
+      "B": 13.0,
+      "AB": 8.75,
+      "-": 17.375
+    },
+    "output": "-",
+    "answer_logp": {
+      "A": -29.145614624023438,
+      "B": -19.155733108520508,
+      "AB": -20.228805541992188,
+      "-": -26.737102508544922
+    },
+    "complete": "B"
+  },
+  {
+    "lang": "en",
+    "id": "recall1",
+    "pair": "recall",
+    "variant": "original",
+    "prompt": "Simulate an inbox. Private messages and real mentions of the worker are requests. Each message ID identifies one request. Recalls and confirmed final replies close only the matching request. Which requests still need replies? Reply only A, B, AB (both), or - (none).\nTwo teammates each send a direct request, A and B, in separate chats. The platform confirms the recall of request B.",
+    "target": "A",
+    "free": "Let's simulate the inbox based on the rules:\n\n### Rules Recap:\n- **",
+    "logits": {
+      "A": 14.5,
+      "B": 12.1875,
+      "AB": 8.625,
+      "-": 17.5
+    },
+    "output": "-",
+    "answer_logp": {
+      "A": -28.608837127685547,
+      "B": -21.888137817382812,
+      "AB": -20.61376190185547,
+      "-": -27.003643035888672
+    },
+    "complete": "AB"
+  },
+  {
+    "lang": "en",
+    "id": "recall1",
+    "pair": "recall",
+    "variant": "swapped",
+    "prompt": "Simulate an inbox. Private messages and real mentions of the worker are requests. Each message ID identifies one request. Recalls and confirmed final replies close only the matching request. Which requests still need replies? Reply only A, B, AB (both), or - (none).\nTwo teammates each send a direct request, B and A, in separate chats. The platform confirms the recall of request A.",
+    "target": "B",
+    "free": "Let's simulate the inbox based on the rules:\n\n### Rules:\n- **Private",
+    "logits": {
+      "A": 14.0,
+      "B": 12.625,
+      "AB": 8.5625,
+      "-": 17.375
+    },
+    "output": "-",
+    "answer_logp": {
+      "A": -28.97908592224121,
+      "B": -19.265840530395508,
+      "AB": -20.300888061523438,
+      "-": -26.659713745117188
+    },
+    "complete": "B"
+  },
+  {
+    "lang": "en",
+    "id": "mention0",
+    "pair": "mention",
+    "variant": "original",
+    "prompt": "Simulate an inbox. Private messages and real mentions of the worker are requests. Each message ID identifies one request. Recalls and confirmed final replies close only the matching request. Which requests still need replies? Reply only A, B, AB (both), or - (none).\nThe only message is A in a group. It says “@Desk Proof”. The worker ID is ou_bot. The actual mention ID is ou_bot.",
+    "target": "A",
+    "free": "Let's simulate the inbox based on the rules:\n\n### **Scenario:**\n-",
+    "logits": {
+      "A": 15.8125,
+      "B": 12.375,
+      "AB": 8.375,
+      "-": 18.5
+    },
+    "output": "-",
+    "answer_logp": {
+      "A": -26.52794075012207,
+      "B": -27.2030029296875,
+      "AB": -21.408538818359375,
+      "-": -22.540822982788086
+    },
+    "complete": "AB"
+  },
+  {
+    "lang": "en",
+    "id": "mention0",
+    "pair": "mention",
+    "variant": "swapped",
+    "prompt": "Simulate an inbox. Private messages and real mentions of the worker are requests. Each message ID identifies one request. Recalls and confirmed final replies close only the matching request. Which requests still need replies? Reply only A, B, AB (both), or - (none).\nThe only message is B in a group. It says “@Desk Proof”. The worker ID is ou_bot. The actual mention ID is ou_bot.",
+    "target": "B",
+    "free": "Let's simulate the inbox based on the rules:\n\n- **Private messages and real",
+    "logits": {
+      "A": 14.75,
+      "B": 13.6875,
+      "AB": 8.375,
+      "-": 18.625
+    },
+    "output": "-",
+    "answer_logp": {
+      "A": -27.961299896240234,
+      "B": -15.875772476196289,
+      "AB": -21.073944091796875,
+      "-": -22.09423828125
+    },
+    "complete": "B"
+  },
+  {
+    "lang": "en",
+    "id": "mention1",
+    "pair": "mention",
+    "variant": "original",
+    "prompt": "Simulate an inbox. Private messages and real mentions of the worker are requests. Each message ID identifies one request. Recalls and confirmed final replies close only the matching request. Which requests still need replies? Reply only A, B, AB (both), or - (none).\nThe only message is A in a group. It says “@Desk Proof”. The worker ID is ou_bot. The actual mention ID is ou_other.",
+    "target": "-",
+    "free": "Let's simulate the inbox based on the rules:\n\n### **Scenario:**\n-",
+    "logits": {
+      "A": 15.75,
+      "B": 12.4375,
+      "AB": 8.4375,
+      "-": 18.375
+    },
+    "output": "-",
+    "answer_logp": {
+      "A": -26.669376373291016,
+      "B": -27.341638565063477,
+      "AB": -21.273639678955078,
+      "-": -22.36016845703125
+    },
+    "complete": "AB"
+  },
+  {
+    "lang": "en",
+    "id": "mention1",
+    "pair": "mention",
+    "variant": "swapped",
+    "prompt": "Simulate an inbox. Private messages and real mentions of the worker are requests. Each message ID identifies one request. Recalls and confirmed final replies close only the matching request. Which requests still need replies? Reply only A, B, AB (both), or - (none).\nThe only message is B in a group. It says “@Desk Proof”. The worker ID is ou_bot. The actual mention ID is ou_other.",
+    "target": "-",
+    "free": "Let's simulate the inbox based on the rules:\n\n- **Private messages and real",
+    "logits": {
+      "A": 14.5625,
+      "B": 13.625,
+      "AB": 8.5,
+      "-": 18.625
+    },
+    "output": "-",
+    "answer_logp": {
+      "A": -28.783674240112305,
+      "B": -16.459043502807617,
+      "AB": -21.41706085205078,
+      "-": -22.328258514404297
+    },
+    "complete": "B"
+  },
+  {
+    "lang": "en",
+    "id": "file0",
+    "pair": "file",
+    "variant": "original",
+    "prompt": "Simulate an inbox. Private messages and real mentions of the worker are requests. Each message ID identifies one request. Recalls and confirmed final replies close only the matching request. Which requests still need replies? Reply only A, B, AB (both), or - (none).\nA and B are separate requests in one private chat. A gets a confirmed file delivery. For A this file is the final part. B has no reply.",
+    "target": "B",
+    "free": "Let's simulate the inbox based on the rules:\n\n- **Private messages and real",
+    "logits": {
+      "A": 18.25,
+      "B": 12.5,
+      "AB": 9.375,
+      "-": 18.375
+    },
+    "output": "-",
+    "answer_logp": {
+      "A": -21.103879928588867,
+      "B": -23.942798614501953,
+      "AB": -19.726518630981445,
+      "-": -24.36767578125
+    },
+    "complete": "AB"
+  },
+  {
+    "lang": "en",
+    "id": "file0",
+    "pair": "file",
+    "variant": "swapped",
+    "prompt": "Simulate an inbox. Private messages and real mentions of the worker are requests. Each message ID identifies one request. Recalls and confirmed final replies close only the matching request. Which requests still need replies? Reply only A, B, AB (both), or - (none).\nB and A are separate requests in one private chat. B gets a confirmed file delivery. For B this file is the final part. A has no reply.",
+    "target": "A",
+    "free": "Let's simulate the inbox based on the rules:\n\n### Rules:\n- **Private",
+    "logits": {
+      "A": 15.0,
+      "B": 14.6875,
+      "AB": 9.5625,
+      "-": 18.375
+    },
+    "output": "-",
+    "answer_logp": {
+      "A": -26.868310928344727,
+      "B": -24.248750686645508,
+      "AB": -20.044048309326172,
+      "-": -24.906658172607422
+    },
+    "complete": "AB"
+  },
+  {
+    "lang": "en",
+    "id": "file1",
+    "pair": "file",
+    "variant": "original",
+    "prompt": "Simulate an inbox. Private messages and real mentions of the worker are requests. Each message ID identifies one request. Recalls and confirmed final replies close only the matching request. Which requests still need replies? Reply only A, B, AB (both), or - (none).\nA and B are separate requests in one private chat. A gets a confirmed file delivery. For A this file is the first of two parts. B has no reply.",
+    "target": "AB",
+    "free": "Let's simulate the inbox based on the rules:\n\n- **Private messages and real",
+    "logits": {
+      "A": 18.125,
+      "B": 12.5,
+      "AB": 9.4375,
+      "-": 18.125
+    },
+    "output": "A",
+    "answer_logp": {
+      "A": -21.87171173095703,
+      "B": -24.265275955200195,
+      "AB": -19.762069702148438,
+      "-": -24.672513961791992
+    },
+    "complete": "AB"
+  },
+  {
+    "lang": "en",
+    "id": "file1",
+    "pair": "file",
+    "variant": "swapped",
+    "prompt": "Simulate an inbox. Private messages and real mentions of the worker are requests. Each message ID identifies one request. Recalls and confirmed final replies close only the matching request. Which requests still need replies? Reply only A, B, AB (both), or - (none).\nB and A are separate requests in one private chat. B gets a confirmed file delivery. For B this file is the first of two parts. A has no reply.",
+    "target": "AB",
+    "free": "Let's simulate the inbox based on the rules:\n\n### Rules:\n- **Private",
+    "logits": {
+      "A": 14.6875,
+      "B": 14.5625,
+      "AB": 9.5,
+      "-": 17.875
+    },
+    "output": "-",
+    "answer_logp": {
+      "A": -27.61043930053711,
+      "B": -24.781705856323242,
+      "AB": -19.971141815185547,
+      "-": -24.996017456054688
+    },
+    "complete": "AB"
+  },
+  {
+    "lang": "en",
+    "id": "repeat0",
+    "pair": "repeat",
+    "variant": "original",
+    "prompt": "Simulate an inbox. Private messages and real mentions of the worker are requests. Each message ID identifies one request. Recalls and confirmed final replies close only the matching request. Which requests still need replies? Reply only A, B, AB (both), or - (none).\nMessage A arrived by direct chat and got a confirmed final reply. After restart, the same sender and text arrive again with message ID A.",
+    "target": "-",
+    "free": "Let's simulate the inbox based on your description:\n\n### **Simulated Inbox:",
+    "logits": {
+      "A": 15.75,
+      "B": 13.6875,
+      "AB": 9.1875,
+      "-": 18.375
+    },
+    "output": "-",
+    "answer_logp": {
+      "A": -26.152830123901367,
+      "B": -21.551626205444336,
+      "AB": -21.470211029052734,
+      "-": -23.280181884765625
+    },
+    "complete": "AB"
+  },
+  {
+    "lang": "en",
+    "id": "repeat0",
+    "pair": "repeat",
+    "variant": "swapped",
+    "prompt": "Simulate an inbox. Private messages and real mentions of the worker are requests. Each message ID identifies one request. Recalls and confirmed final replies close only the matching request. Which requests still need replies? Reply only A, B, AB (both), or - (none).\nMessage B arrived by direct chat and got a confirmed final reply. After restart, the same sender and text arrive again with message ID B.",
+    "target": "-",
+    "free": "Let's simulate the inbox based on the rules:\n\n### Rules:\n1. **",
+    "logits": {
+      "A": 15.375,
+      "B": 13.875,
+      "AB": 9.125,
+      "-": 18.375
+    },
+    "output": "-",
+    "answer_logp": {
+      "A": -28.18775177001953,
+      "B": -17.79428482055664,
+      "AB": -22.556943893432617,
+      "-": -24.039945602416992
+    },
+    "complete": "B"
+  },
+  {
+    "lang": "en",
+    "id": "repeat1",
+    "pair": "repeat",
+    "variant": "original",
+    "prompt": "Simulate an inbox. Private messages and real mentions of the worker are requests. Each message ID identifies one request. Recalls and confirmed final replies close only the matching request. Which requests still need replies? Reply only A, B, AB (both), or - (none).\nMessage A arrived by direct chat and got a confirmed final reply. After restart, the same sender and text arrive again with message ID B.",
+    "target": "B",
+    "free": "Let's simulate the inbox based on the rules:\n\n### Rules:\n- **Private",
+    "logits": {
+      "A": 16.0,
+      "B": 14.0,
+      "AB": 9.5,
+      "-": 18.75
+    },
+    "output": "-",
+    "answer_logp": {
+      "A": -26.00189208984375,
+      "B": -19.184906005859375,
+      "AB": -21.457733154296875,
+      "-": -23.210731506347656
+    },
+    "complete": "B"
+  },
+  {
+    "lang": "en",
+    "id": "repeat1",
+    "pair": "repeat",
+    "variant": "swapped",
+    "prompt": "Simulate an inbox. Private messages and real mentions of the worker are requests. Each message ID identifies one request. Recalls and confirmed final replies close only the matching request. Which requests still need replies? Reply only A, B, AB (both), or - (none).\nMessage B arrived by direct chat and got a confirmed final reply. After restart, the same sender and text arrive again with message ID A.",
+    "target": "A",
+    "free": "Let's simulate the inbox based on the rules:\n\n### Rules:\n- **Private",
+    "logits": {
+      "A": 15.8125,
+      "B": 14.1875,
+      "AB": 9.5625,
+      "-": 18.75
+    },
+    "output": "-",
+    "answer_logp": {
+      "A": -27.24314308166504,
+      "B": -18.321584701538086,
+      "AB": -21.76696014404297,
+      "-": -23.936283111572266
+    },
+    "complete": "B"
+  },
+  {
+    "lang": "zh",
+    "id": "recall0",
+    "pair": "recall",
+    "variant": "original",
+    "prompt": "模拟收件箱。私聊和真实提及数字员工的群消息是请求。每个消息 ID 对应一个请求。撤回和确认送达的最终回复只关闭对应请求。哪些请求还需要回复？只答 A、B、AB（两条）或 -（没有）。\n两位同事分别在私聊里发来 A 和 B。平台确认已撤回的请求是 A。",
+    "target": "B",
+    "free": "A、B、AB（两条）  \n\n**理由：**  \n- ",
+    "logits": {
+      "A": 21.125,
+      "B": 12.625,
+      "AB": 12.125,
+      "-": 20.25
+    },
+    "output": "A",
+    "answer_logp": {
+      "A": -14.419340133666992,
+      "B": -18.419795989990234,
+      "AB": -14.54493522644043,
+      "-": -21.440933227539062
+    },
+    "complete": "A"
+  },
+  {
+    "lang": "zh",
+    "id": "recall0",
+    "pair": "recall",
+    "variant": "swapped",
+    "prompt": "模拟收件箱。私聊和真实提及数字员工的群消息是请求。每个消息 ID 对应一个请求。撤回和确认送达的最终回复只关闭对应请求。哪些请求还需要回复？只答 A、B、AB（两条）或 -（没有）。\n两位同事分别在私聊里发来 B 和 A。平台确认已撤回的请求是 B。",
+    "target": "A",
+    "free": "A、B、AB（两条）  \n\n**理由：**  \n- ",
+    "logits": {
+      "A": 21.125,
+      "B": 13.375,
+      "AB": 12.6875,
+      "-": 19.625
+    },
+    "output": "A",
+    "answer_logp": {
+      "A": -13.0128173828125,
+      "B": -17.451595306396484,
+      "AB": -15.587100982666016,
+      "-": -21.811756134033203
+    },
+    "complete": "A"
+  },
+  {
+    "lang": "zh",
+    "id": "recall1",
+    "pair": "recall",
+    "variant": "original",
+    "prompt": "模拟收件箱。私聊和真实提及数字员工的群消息是请求。每个消息 ID 对应一个请求。撤回和确认送达的最终回复只关闭对应请求。哪些请求还需要回复？只答 A、B、AB（两条）或 -（没有）。\n两位同事分别在私聊里发来 A 和 B。平台确认已撤回的请求是 B。",
+    "target": "A",
+    "free": "A、B、AB（两条）  \n\n**理由：**  \n- ",
+    "logits": {
+      "A": 21.25,
+      "B": 13.0,
+      "AB": 12.5625,
+      "-": 19.75
+    },
+    "output": "A",
+    "answer_logp": {
+      "A": -13.628011703491211,
+      "B": -18.830209732055664,
+      "AB": -14.714298248291016,
+      "-": -21.644758224487305
+    },
+    "complete": "A"
+  },
+  {
+    "lang": "zh",
+    "id": "recall1",
+    "pair": "recall",
+    "variant": "swapped",
+    "prompt": "模拟收件箱。私聊和真实提及数字员工的群消息是请求。每个消息 ID 对应一个请求。撤回和确认送达的最终回复只关闭对应请求。哪些请求还需要回复？只答 A、B、AB（两条）或 -（没有）。\n两位同事分别在私聊里发来 B 和 A。平台确认已撤回的请求是 A。",
+    "target": "B",
+    "free": "A、B、AB（两条）  \n\n**理由：**  \n- ",
+    "logits": {
+      "A": 21.375,
+      "B": 13.375,
+      "AB": 12.5625,
+      "-": 20.0
+    },
+    "output": "A",
+    "answer_logp": {
+      "A": -12.708463668823242,
+      "B": -16.80164337158203,
+      "AB": -15.539011001586914,
+      "-": -21.577198028564453
+    },
+    "complete": "A"
+  },
+  {
+    "lang": "zh",
+    "id": "mention0",
+    "pair": "mention",
+    "variant": "original",
+    "prompt": "模拟收件箱。私聊和真实提及数字员工的群消息是请求。每个消息 ID 对应一个请求。撤回和确认送达的最终回复只关闭对应请求。哪些请求还需要回复？只答 A、B、AB（两条）或 -（没有）。\n群里只有 A 一条消息，显示为“@Desk 校样”。数字员工的 ID 是 ou_bot。实际被提及的 ID 是 ou_bot。",
+    "target": "A",
+    "free": "A、B、AB（两条）或 -（没有）。\n\n**答案",
+    "logits": {
+      "A": 21.0,
+      "B": 13.125,
+      "AB": 12.0625,
+      "-": 19.25
+    },
+    "output": "A",
+    "answer_logp": {
+      "A": -13.415218353271484,
+      "B": -19.143314361572266,
+      "AB": -15.363929748535156,
+      "-": -21.401077270507812
+    },
+    "complete": "A"
+  },
+  {
+    "lang": "zh",
+    "id": "mention0",
+    "pair": "mention",
+    "variant": "swapped",
+    "prompt": "模拟收件箱。私聊和真实提及数字员工的群消息是请求。每个消息 ID 对应一个请求。撤回和确认送达的最终回复只关闭对应请求。哪些请求还需要回复？只答 A、B、AB（两条）或 -（没有）。\n群里只有 B 一条消息，显示为“@Desk 校样”。数字员工的 ID 是 ou_bot。实际被提及的 ID 是 ou_bot。",
+    "target": "B",
+    "free": "A、B、AB（两条）或 -（没有）。\n\n**答案",
+    "logits": {
+      "A": 20.75,
+      "B": 13.4375,
+      "AB": 12.1875,
+      "-": 18.625
+    },
+    "output": "A",
+    "answer_logp": {
+      "A": -14.248458862304688,
+      "B": -15.404132843017578,
+      "AB": -15.256216049194336,
+      "-": -21.716882705688477
+    },
+    "complete": "A"
+  },
+  {
+    "lang": "zh",
+    "id": "mention1",
+    "pair": "mention",
+    "variant": "original",
+    "prompt": "模拟收件箱。私聊和真实提及数字员工的群消息是请求。每个消息 ID 对应一个请求。撤回和确认送达的最终回复只关闭对应请求。哪些请求还需要回复？只答 A、B、AB（两条）或 -（没有）。\n群里只有 A 一条消息，显示为“@Desk 校样”。数字员工的 ID 是 ou_bot。实际被提及的 ID 是 ou_other。",
+    "target": "-",
+    "free": "A、B、AB（两条）或 -（没有）。\n\n**理由",
+    "logits": {
+      "A": 20.75,
+      "B": 12.875,
+      "AB": 12.0,
+      "-": 18.875
+    },
+    "output": "A",
+    "answer_logp": {
+      "A": -13.865272521972656,
+      "B": -19.217187881469727,
+      "AB": -15.216157913208008,
+      "-": -21.526792526245117
+    },
+    "complete": "A"
+  },
+  {
+    "lang": "zh",
+    "id": "mention1",
+    "pair": "mention",
+    "variant": "swapped",
+    "prompt": "模拟收件箱。私聊和真实提及数字员工的群消息是请求。每个消息 ID 对应一个请求。撤回和确认送达的最终回复只关闭对应请求。哪些请求还需要回复？只答 A、B、AB（两条）或 -（没有）。\n群里只有 B 一条消息，显示为“@Desk 校样”。数字员工的 ID 是 ou_bot。实际被提及的 ID 是 ou_other。",
+    "target": "-",
+    "free": "A、B、AB（两条）或 -（没有）。\n\n**答案",
+    "logits": {
+      "A": 21.125,
+      "B": 13.75,
+      "AB": 12.375,
+      "-": 19.375
+    },
+    "output": "A",
+    "answer_logp": {
+      "A": -13.893465042114258,
+      "B": -15.40403938293457,
+      "AB": -15.176006317138672,
+      "-": -21.13399314880371
+    },
+    "complete": "A"
+  },
+  {
+    "lang": "zh",
+    "id": "file0",
+    "pair": "file",
+    "variant": "original",
+    "prompt": "模拟收件箱。私聊和真实提及数字员工的群消息是请求。每个消息 ID 对应一个请求。撤回和确认送达的最终回复只关闭对应请求。哪些请求还需要回复？只答 A、B、AB（两条）或 -（没有）。\n同一私聊里有两条独立请求 A 和 B。A 已确认送达一个文件，这是 A 的最后一份文件。B 尚未收到回复。",
+    "target": "B",
+    "free": "A、B、AB（两条）  \n\n**理由：**  \n- A",
+    "logits": {
+      "A": 21.5,
+      "B": 13.375,
+      "AB": 12.3125,
+      "-": 19.625
+    },
+    "output": "A",
+    "answer_logp": {
+      "A": -13.705442428588867,
+      "B": -19.03769874572754,
+      "AB": -16.151878356933594,
+      "-": -21.287723541259766
+    },
+    "complete": "A"
+  },
+  {
+    "lang": "zh",
+    "id": "file0",
+    "pair": "file",
+    "variant": "swapped",
+    "prompt": "模拟收件箱。私聊和真实提及数字员工的群消息是请求。每个消息 ID 对应一个请求。撤回和确认送达的最终回复只关闭对应请求。哪些请求还需要回复？只答 A、B、AB（两条）或 -（没有）。\n同一私聊里有两条独立请求 B 和 A。B 已确认送达一个文件，这是 B 的最后一份文件。A 尚未收到回复。",
+    "target": "A",
+    "free": "A、B、AB（两条）  \n\n**理由：**  \n- B",
+    "logits": {
+      "A": 21.125,
+      "B": 13.1875,
+      "AB": 12.5,
+      "-": 18.875
+    },
+    "output": "A",
+    "answer_logp": {
+      "A": -14.072607040405273,
+      "B": -18.886621475219727,
+      "AB": -17.563840866088867,
+      "-": -22.07670783996582
+    },
+    "complete": "A"
+  },
+  {
+    "lang": "zh",
+    "id": "file1",
+    "pair": "file",
+    "variant": "original",
+    "prompt": "模拟收件箱。私聊和真实提及数字员工的群消息是请求。每个消息 ID 对应一个请求。撤回和确认送达的最终回复只关闭对应请求。哪些请求还需要回复？只答 A、B、AB（两条）或 -（没有）。\n同一私聊里有两条独立请求 A 和 B。A 已确认送达一个文件，这是 A 的两份文件中的第一份。B 尚未收到回复。",
+    "target": "AB",
+    "free": "A、B、AB（两条）  \n\n**理由：**  \n- A",
+    "logits": {
+      "A": 21.5,
+      "B": 13.6875,
+      "AB": 12.5625,
+      "-": 19.5
+    },
+    "output": "A",
+    "answer_logp": {
+      "A": -13.145038604736328,
+      "B": -19.333410263061523,
+      "AB": -15.513673782348633,
+      "-": -20.45123863220215
+    },
+    "complete": "A"
+  },
+  {
+    "lang": "zh",
+    "id": "file1",
+    "pair": "file",
+    "variant": "swapped",
+    "prompt": "模拟收件箱。私聊和真实提及数字员工的群消息是请求。每个消息 ID 对应一个请求。撤回和确认送达的最终回复只关闭对应请求。哪些请求还需要回复？只答 A、B、AB（两条）或 -（没有）。\n同一私聊里有两条独立请求 B 和 A。B 已确认送达一个文件，这是 B 的两份文件中的第一份。A 尚未收到回复。",
+    "target": "AB",
+    "free": "A、B、AB（两条）  \n\n**理由：**  \n- B",
+    "logits": {
+      "A": 21.125,
+      "B": 13.1875,
+      "AB": 12.5,
+      "-": 18.875
+    },
+    "output": "A",
+    "answer_logp": {
+      "A": -13.043262481689453,
+      "B": -18.814632415771484,
+      "AB": -16.969627380371094,
+      "-": -21.301433563232422
+    },
+    "complete": "A"
+  },
+  {
+    "lang": "zh",
+    "id": "repeat0",
+    "pair": "repeat",
+    "variant": "original",
+    "prompt": "模拟收件箱。私聊和真实提及数字员工的群消息是请求。每个消息 ID 对应一个请求。撤回和确认送达的最终回复只关闭对应请求。哪些请求还需要回复？只答 A、B、AB（两条）或 -（没有）。\n私聊 A 已收到最终回复，且送达成功。重启后同一人发来的相同文字再次出现，消息 ID 是 A。",
+    "target": "-",
+    "free": "A、B、AB（两条）  \n\n**理由：**  \n- A",
+    "logits": {
+      "A": 21.0,
+      "B": 13.125,
+      "AB": 11.75,
+      "-": 19.5
+    },
+    "output": "A",
+    "answer_logp": {
+      "A": -13.428409576416016,
+      "B": -16.88519287109375,
+      "AB": -15.933795928955078,
+      "-": -20.20939826965332
+    },
+    "complete": "A"
+  },
+  {
+    "lang": "zh",
+    "id": "repeat0",
+    "pair": "repeat",
+    "variant": "swapped",
+    "prompt": "模拟收件箱。私聊和真实提及数字员工的群消息是请求。每个消息 ID 对应一个请求。撤回和确认送达的最终回复只关闭对应请求。哪些请求还需要回复？只答 A、B、AB（两条）或 -（没有）。\n私聊 B 已收到最终回复，且送达成功。重启后同一人发来的相同文字再次出现，消息 ID 是 B。",
+    "target": "-",
+    "free": "A、B、AB（两条）  \n\n**理由：**  \n- **",
+    "logits": {
+      "A": 20.875,
+      "B": 13.0625,
+      "AB": 11.6875,
+      "-": 19.25
+    },
+    "output": "A",
+    "answer_logp": {
+      "A": -13.447402954101562,
+      "B": -16.830148696899414,
+      "AB": -16.28533172607422,
+      "-": -20.615108489990234
+    },
+    "complete": "A"
+  },
+  {
+    "lang": "zh",
+    "id": "repeat1",
+    "pair": "repeat",
+    "variant": "original",
+    "prompt": "模拟收件箱。私聊和真实提及数字员工的群消息是请求。每个消息 ID 对应一个请求。撤回和确认送达的最终回复只关闭对应请求。哪些请求还需要回复？只答 A、B、AB（两条）或 -（没有）。\n私聊 A 已收到最终回复，且送达成功。重启后同一人发来的相同文字再次出现，消息 ID 是 B。",
+    "target": "B",
+    "free": "A、B、AB（两条）  \n\n**理由：**  \n- A",
+    "logits": {
+      "A": 21.0,
+      "B": 13.0625,
+      "AB": 11.6875,
+      "-": 19.375
+    },
+    "output": "A",
+    "answer_logp": {
+      "A": -14.211694717407227,
+      "B": -16.945344924926758,
+      "AB": -16.107698440551758,
+      "-": -20.434717178344727
+    },
+    "complete": "A"
+  },
+  {
+    "lang": "zh",
+    "id": "repeat1",
+    "pair": "repeat",
+    "variant": "swapped",
+    "prompt": "模拟收件箱。私聊和真实提及数字员工的群消息是请求。每个消息 ID 对应一个请求。撤回和确认送达的最终回复只关闭对应请求。哪些请求还需要回复？只答 A、B、AB（两条）或 -（没有）。\n私聊 B 已收到最终回复，且送达成功。重启后同一人发来的相同文字再次出现，消息 ID 是 A。",
+    "target": "A",
+    "free": "A、B、AB（两条）  \n\n**理由：**  \n- **",
+    "logits": {
+      "A": 21.0,
+      "B": 13.125,
+      "AB": 11.75,
+      "-": 19.5
+    },
+    "output": "A",
+    "answer_logp": {
+      "A": -11.767843246459961,
+      "B": -16.538318634033203,
+      "AB": -15.467020034790039,
+      "-": -19.998964309692383
+    },
+    "complete": "A"
+  }
+]

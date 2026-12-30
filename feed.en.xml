@@ -7,6 +7,13 @@
     <language>en</language>
     <atom:link href="https://octer-ai.github.io/skydive_worker/feed.en.xml" rel="self" type="application/rss+xml" />
     <item>
+      <title>Which teammate would a local model miss?</title>
+      <link>https://octer-ai.github.io/skydive_worker/pairs/#mlx</link>
+      <guid isPermaLink="true">https://octer-ai.github.io/skydive_worker/pairs/#mlx</guid>
+      <description>Choose first. After eight cases, compare your decisions with two ways of scoring the same Qwen3-0.6B model. Recorded on a Mac.</description>
+      <pubDate>Thu, 31 Dec 2026 06:53:58 +0800</pubDate>
+    </item>
+    <item>
       <title>Turn a monthly schedule into a checklist on Mac</title>
       <link>https://octer-ai.github.io/skydive_worker/month/#launcher</link>
       <guid isPermaLink="true">https://octer-ai.github.io/skydive_worker/month/#launcher</guid>

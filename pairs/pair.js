@@ -10,7 +10,14 @@ const baseline=location.hash==='#baseline-b'
 const invitation=/^#v1-([0-3]{8})(?:-([0-3]{8}))?$/.exec(baseline?'#v1-11111111':location.hash)
 const language=document.querySelector('nav a:last-child')
 const peer=invitation?.[1], returned=invitation?.[2]
-if(invitation || location.hash==='#step') language.hash=location.hash
+const localModel = location.hash==='#mlx'
+$('challenge').hidden=localModel || Boolean(invitation)
+if(localModel){
+  const main=document.querySelector('main')
+  document.querySelector('h1').textContent=main.dataset.title
+  $('intro').textContent=main.dataset.intro
+}
+if(invitation || localModel || location.hash==='#step') language.hash=location.hash
 else if(location.hash.startsWith('#v1-')){
   $('intro').textContent=tr('Incomplete link. You can still play solo or ask for the full link.',
     '链接不完整。可以先单人作答，也可以让同事重发完整链接。')
@@ -93,6 +100,13 @@ function finish(){
         tr(' · P2 ',' · 第 2 位 ')+actual+tr(' · Worker ',' · 工作台 ')+expected
     }
     row.append(tag)
+    if(localModel){
+      const extra=document.createElement('p')
+      extra.textContent=tr('First token ','首词法 ')+row.dataset.token+
+        tr(' · Complete label ',' · 完整法 ')+row.dataset.end
+      extra.className='hint'
+      row.append(extra)
+    }
   }
   $('score').textContent=en?hits+'/8 decisions · '+(4-misses.size)+'/4 complete pairs':
     '单题 '+hits+'/8 · 整组 '+(4-misses.size)+'/4'
@@ -102,6 +116,13 @@ function finish(){
       tr(' · Same mistake on ',' · 一起答错 ')+bothWrong+'/8'
     $('summary').textContent=tr('Player 1 ','第 1 位 ')+otherHits+'/8'+tr(' · Player 2 ',' · 第 2 位 ')+hits+
       '/8'+(same<8?tr(' · Look for “Split” below.',' · 下方已标出分歧。'):'')
+  }
+  if(localModel){
+    const changed=key=>rows.filter(row=>answers.get(row)!==row.dataset[key]).length
+    $('mine').textContent=tr('Your choices differed from the first-token result on ','你的答案和首词法有 ')+
+      changed('token')+tr('/8 and from the complete-label result on ',' 处分歧，和完整法有 ')+
+      changed('end')+tr('/8.',' 处分歧。')
+    $('localModel').hidden=false
   }
   $('game').hidden=true
   $('review').hidden=false

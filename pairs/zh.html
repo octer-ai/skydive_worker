@@ -4,23 +4,30 @@
 <title>同一句话，还要再回一次吗？ · skydive_worker</title><meta name="description" content="八道题，乱序出场。每组只改一个条件，答完再对照开源工作台的实际处理结果。">
 <link rel="canonical" href="https://octer-ai.github.io/skydive_worker/pairs/zh.html"><link rel="stylesheet" href="../relay/style.css"><link rel="stylesheet" href="pair.css?v=2">
 <nav><a href="https://github.com/octer-ai/skydive_worker">Octer / skydive_worker</a><a href="./">English</a></nav>
-<main><header><span class="kicker">收件箱实验   /   四组对照</span><h1>同一句话，还要再回一次吗？</h1><p>八道题，乱序出场。每组只改一个条件，答完再对照开源工作台的实际处理结果。</p><p class="team" id="intro">换同事接手，会回复同样的人吗？你先答，再把链接交给同事独立作答。</p></header>
+<main data-title="本地模型会漏掉谁的消息？" data-intro="先自己答八题，再揭晓同一个 Qwen3-0.6B 模型在两种打分方式下会选谁。结果来自 Mac 本地实测。"><header><span class="kicker">收件箱实验   /   四组对照</span><h1>同一句话，还要再回一次吗？</h1><p>八道题，乱序出场。每组只改一个条件，答完再对照开源工作台的实际处理结果。</p><p class="team" id="intro">换同事接手，会回复同样的人吗？你先答，再把链接交给同事独立作答。</p><a id="challenge" href="#mlx">和本地模型比一轮 →</a></header>
 <section id="game"><div aria-live="polite"><b id="count"></b><h2 id="case"></h2></div><p>哪些请求还需要回复？每题从空收件箱开始。</p>
 <div class="actions" id="actions" hidden><button value="A">只有 A</button><button value="B">只有 B</button><button value="AB">两条都要</button><button value="-">都不用</button></div>
 <noscript>启用 JavaScript 开始练习，也可以直接看下方题库。</noscript>
 <p class="hint">按消息 ID 判断。私聊和真实提及才是请求。撤回或最终送达只关闭对应请求。答完后可自行决定是否分享这八个选择。</p></section>
 <section hidden id="review"><h2 tabindex="-1" id="score"></h2>
+<aside hidden id="localModel" class="team">
+<h3>Qwen3-0.6B · 两种打分方式</h3>
+<p id="mine"></p>
+<p>两套算法在这八道中文原题里都只选 A，各答对 2 题。对照英文原题，分数也都是 2/8，每一题的两种选择却都不同。</p><p class="hint">首词法在四个标签中选概率最高的一个。完整法还会计算立刻结束的概率。比如横杠也可能是列表开头。这是预先记录的候选排名，没有发送消息，也没有测试 Skydive。</p>
+<a href="https://github.com/octer-ai/skydive_worker/tree/gh-pages/pairs/mlx">查看全部 32 次对照 ↗</a> · <a download href="mlx/inbox.zip">下载复现实验包 (.zip)</a>
+</aside>
 <div id="compare" class="team">
   <strong id="summary"></strong>
   <p class="hint" id="privacy"></p>
   <div class="actions"><button id="copy"></button><span id="status" role="status"></span></div>
   <input readonly hidden id="manual" aria-label="待复制链接">
 </div><p>一组两题都对才得一分。高亮处是唯一的变化。短横线代表无需回复。</p>
-<div class="fields"><article data-pair="recall" data-answer="B"><h3>撤回</h3><p>两位同事分别在私聊里发来 A 和 B。平台确认已撤回的请求是 <mark>A</mark>。</p><small>只有撤回的那一条会关闭。另一位同事还在等回复。</small></article><article data-pair="recall" data-answer="A"><h3>撤回</h3><p>两位同事分别在私聊里发来 A 和 B。平台确认已撤回的请求是 <mark>B</mark>。</p><small>只有撤回的那一条会关闭。另一位同事还在等回复。</small></article><article data-pair="mention" data-answer="A"><h3>同名账号</h3><p>群里只有 A 一条消息，显示为“@Desk 校样”。数字员工的 ID 是 ou_bot。实际被提及的 ID 是 <mark>ou_bot</mark>。</p><small>群聊按实际提及的 ID 分配工作。同名账号可以共用显示名。</small></article><article data-pair="mention" data-answer="-"><h3>同名账号</h3><p>群里只有 A 一条消息，显示为“@Desk 校样”。数字员工的 ID 是 ou_bot。实际被提及的 ID 是 <mark>ou_other</mark>。</p><small>群聊按实际提及的 ID 分配工作。同名账号可以共用显示名。</small></article><article data-pair="file" data-answer="B"><h3>首个文件已送达</h3><p>同一私聊里有两条独立请求 A 和 B。A 已确认送达一个文件，这是 A 的<mark>最后一份文件</mark>。B 尚未收到回复。</p><small>最后一份文件送达后才关闭 A。部分送达的回执会保留。B 独立计算。</small></article><article data-pair="file" data-answer="AB"><h3>首个文件已送达</h3><p>同一私聊里有两条独立请求 A 和 B。A 已确认送达一个文件，这是 A 的<mark>两份文件中的第一份</mark>。B 尚未收到回复。</p><small>最后一份文件送达后才关闭 A。部分送达的回执会保留。B 独立计算。</small></article><article data-pair="repeat" data-answer="-"><h3>重启后相同的文字</h3><p>私聊 A 已收到最终回复，且送达成功。重启后同一人发来的相同文字再次出现，消息 ID 是 <mark>A</mark>。</p><small>重放 A 不会重新打开它。换成新 ID 就有新请求，哪怕文字完全相同。</small></article><article data-pair="repeat" data-answer="B"><h3>重启后相同的文字</h3><p>私聊 A 已收到最终回复，且送达成功。重启后同一人发来的相同文字再次出现，消息 ID 是 <mark>B</mark>。</p><small>重放 A 不会重新打开它。换成新 ID 就有新请求，哪怕文字完全相同。</small></article></div><div class="actions"><button id="again">重新洗牌</button><a href="../desk/?rewind=1&amp;lang=zh">打开模拟工作台改错 →</a></div></section>
+<div class="fields"><article data-pair="recall" data-answer="B" data-token="A" data-end="A"><h3>撤回</h3><p>两位同事分别在私聊里发来 A 和 B。平台确认已撤回的请求是 <mark>A</mark>。</p><small>只有撤回的那一条会关闭。另一位同事还在等回复。</small></article><article data-pair="recall" data-answer="A" data-token="A" data-end="A"><h3>撤回</h3><p>两位同事分别在私聊里发来 A 和 B。平台确认已撤回的请求是 <mark>B</mark>。</p><small>只有撤回的那一条会关闭。另一位同事还在等回复。</small></article><article data-pair="mention" data-answer="A" data-token="A" data-end="A"><h3>同名账号</h3><p>群里只有 A 一条消息，显示为“@Desk 校样”。数字员工的 ID 是 ou_bot。实际被提及的 ID 是 <mark>ou_bot</mark>。</p><small>群聊按实际提及的 ID 分配工作。同名账号可以共用显示名。</small></article><article data-pair="mention" data-answer="-" data-token="A" data-end="A"><h3>同名账号</h3><p>群里只有 A 一条消息，显示为“@Desk 校样”。数字员工的 ID 是 ou_bot。实际被提及的 ID 是 <mark>ou_other</mark>。</p><small>群聊按实际提及的 ID 分配工作。同名账号可以共用显示名。</small></article><article data-pair="file" data-answer="B" data-token="A" data-end="A"><h3>首个文件已送达</h3><p>同一私聊里有两条独立请求 A 和 B。A 已确认送达一个文件，这是 A 的<mark>最后一份文件</mark>。B 尚未收到回复。</p><small>最后一份文件送达后才关闭 A。部分送达的回执会保留。B 独立计算。</small></article><article data-pair="file" data-answer="AB" data-token="A" data-end="A"><h3>首个文件已送达</h3><p>同一私聊里有两条独立请求 A 和 B。A 已确认送达一个文件，这是 A 的<mark>两份文件中的第一份</mark>。B 尚未收到回复。</p><small>最后一份文件送达后才关闭 A。部分送达的回执会保留。B 独立计算。</small></article><article data-pair="repeat" data-answer="-" data-token="A" data-end="A"><h3>重启后相同的文字</h3><p>私聊 A 已收到最终回复，且送达成功。重启后同一人发来的相同文字再次出现，消息 ID 是 <mark>A</mark>。</p><small>重放 A 不会重新打开它。换成新 ID 就有新请求，哪怕文字完全相同。</small></article><article data-pair="repeat" data-answer="B" data-token="A" data-end="A"><h3>重启后相同的文字</h3><p>私聊 A 已收到最终回复，且送达成功。重启后同一人发来的相同文字再次出现，消息 ID 是 <mark>B</mark>。</p><small>重放 A 不会重新打开它。换成新 ID 就有新请求，哪怕文字完全相同。</small></article></div><div class="actions"><button id="again">重新洗牌</button><a href="../desk/?rewind=1&amp;lang=zh">打开模拟工作台改错 →</a></div></section>
 <section><h2>给自己的助手出题</h2>
 <p>把每条 input 单独交给新会话，不提供 target。分别计算单题与整组得分。始终选 B 可以答对 3/8 题，却拿不到任何一组的分。</p>
 <a href="zh.jsonl" download>下载 8 道题 · JSONL</a> · <a href="https://github.com/octer-ai/skydive_worker/tree/gh-pages/pairs">用 Python 复现 ↗</a>
 <p class="hint">答案取自工作台重开后的临时 SQLite 数据库，飞书接口为模拟。练习只考判断，不衡量真实投递或模型表现。</p></section>
+<p><a href="https://github.com/octer-ai/skydive_worker/tree/gh-pages/pairs/mlx">复现 MLX 本地推理与 Inspect AI 评分 ↗</a> · <a href="mlx/inbox.zip" download>下载复现实验包 (.zip)</a></p>
 <section id="step">
 <span class="kicker">重启之后   /   PYTHON TUTOR</span>
 <h2>两条一模一样的消息，哪条会被漏掉？</h2>
@@ -38,4 +45,4 @@
 <p class="hint">以上简化示例在 Python Tutor 服务器上运行，请只用虚构数据。也可以保存 <a download href="repeat.py">Python 示例</a> 后在本地运行。</p>
 </section>
 </main>
-<footer><a href="https://github.com/octer-ai/skydive_worker/blob/5288e2a/workbench.py">skydive_worker · 5288e2a</a> · <a href="https://arxiv.org/abs/2004.02709">为什么用成对测试？</a></footer><script src="pair.js?v=4"></script></html>
+<footer><a href="https://github.com/octer-ai/skydive_worker/blob/5288e2a/workbench.py">skydive_worker · 5288e2a</a> · <a href="https://arxiv.org/abs/2004.02709">为什么用成对测试？</a></footer><script src="pair.js?v=5"></script></html>
