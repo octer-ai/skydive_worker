@@ -141,6 +141,18 @@ class ScheduleTests(unittest.TestCase):
         self.tick('2027-03-31T08:30')
         self.assertIsNone(self.items()[0]['next_at'])
 
+    def test_monthly_short_february_stops_before_cutoff_minute(self):
+        self.save(start='2027-01-31T09:00', cadence='monthly', end='2027-02-28T08:59')
+        self.tick('2027-01-31T09:00')
+        self.assertIsNone(self.items()[0]['next_at'])
+
+    def test_monthly_short_february_runs_at_exact_cutoff_minute(self):
+        self.save(start='2027-01-31T09:00', cadence='monthly', end='2027-02-28T09:00')
+        self.tick('2027-01-31T09:00')
+        self.assertEqual(self.items()[0]['next_at'], '2027-02-28T09:00')
+        self.tick('2027-02-28T09:00')
+        self.assertIsNone(self.items()[0]['next_at'])
+
     @patch('sky.time.sleep')
     @patch('sky.focus')
     @patch('sky.synced',return_value=True)
