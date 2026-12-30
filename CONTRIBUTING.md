@@ -4,6 +4,8 @@
 
 You can check how a monthly reminder moves through February or spot a confusing instruction without connecting a chat account. The browser demo uses sample conversations. The tests below use local fixtures and send no messages.
 
+A monthly report is due at 09:00 on the last day of February. Does an 08:59 cutoff still include it? [Try this and ten more cases from merged changes](https://octer-ai.github.io/skydive_worker/study/). Reveal an answer to open the contributor’s patch. You can review again in your browser or take the deck into Anki.
+
 [Run the scheduler in Colab](https://colab.research.google.com/github/octer-ai/skydive_worker/blob/main/docs/schedule-lab.ipynb) or [read the saved results](docs/schedule-lab.ipynb). Change the year or reminder state and run all cells. Colab may require Google sign-in.
 
 [Reproduce a routing bug without real chats](docs/routing.md). Copy the replay link and describe the step where the pending count differed from what you expected. Keep private messages and logs out of public reports.
@@ -62,6 +64,8 @@ For a live end-to-end test, follow the [installation guide](INSTALL.en.md). The 
 ## 首次贡献
 
 [选一个新手任务](https://github.com/octer-ai/skydive_worker/labels/good%20first%20issue) · [用示例会话体验一次改需求](https://octer-ai.github.io/skydive_worker/?start=handoff&lang=zh)
+
+月报原定二月底 09:00 执行，截止时间提前到 08:59，二月还会跑吗？[从这道题开始，试试 11 个社区案例](https://octer-ai.github.io/skydive_worker/study/zh.html)。展开答案可查看贡献者的原始改动。可以在浏览器里复习，也可将牌组导入 Anki。
 
 [查看已合并的贡献示例](https://octer-ai.github.io/skydive_worker/contributions/zh.html)，了解其他人如何写测试、改指南。如果页面收录了你的贡献，也可以复制卡片到 GitHub 个人主页 README。
 
