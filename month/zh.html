@@ -30,4 +30,13 @@
 <p><a href="compare-zh.html">日历文件会跳过二月吗？本地对照 .ics →</a></p>
 <p>在 skydive_worker 的日程中选择每月重复，按 Mac 本地时间设置首次执行时间和截止日期。每隔 30 天一列仅供比较。网页只在本地计算日期，不会创建任务。</p>
 <small>链接只带首日和次数。下载的表格中，在 C5 输入首日即可预览 12 次。</small>
+<section id="launcher">
+<h2>在 Mac 上把每月日程变成待办清单</h2>
+<p>解压后在该目录打开终端，运行下方命令。把 08:59 改成 09:00，清单里就会多出 2 月 29 日。可将清单复制到笔记，不会创建提醒。</p>
+<pre><code>/bin/bash preview-monthly-dates.sh 2028-01-31 '2028-02-29 08:59'</code></pre>
+<div class="line"><a class="download" href="monthly-mac.zip" download>下载 Mac 版 (.zip) ↓</a>
+<a href="https://github.com/octer-ai/skydive_worker/blob/gh-pages/month/preview-monthly-dates.sh">查看 Bash 源码</a>
+<a href="terminal.svg">终端实测</a></div>
+<small>Raycast 用户可将脚本放入 Script Commands 目录，搜索 Preview Monthly Dates。仅实测过 macOS 命令行。</small>
+</section>
 </main><footer><a href="https://github.com/octer-ai/skydive_worker/blob/716eb4e/schedules.py#L68-L95">调度规则</a> · <a href="https://github.com/octer-ai/skydive_worker/tree/gh-pages/month">计算器源码</a> · <a href="https://github.com/octer-ai/skydive_worker">了解工作台</a> · MIT</footer></html>

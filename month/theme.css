@@ -21,3 +21,5 @@ td:nth-child(2){font-weight:700}
 small{display:block;margin:.8rem 0}
 footer{margin:2rem 0;font-size:.9rem}
 .download{font-weight:700}
+
+#launcher{margin-top:2rem}#launcher pre{white-space:pre-wrap;overflow-wrap:anywhere;padding:1rem;background:#edf4ef}

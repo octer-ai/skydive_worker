@@ -1,0 +1,20 @@
+# Preview Monthly Dates · 月度清单
+
+Run in macOS Terminal from the unzipped folder. 在解压后的目录使用 macOS 终端运行。
+
+    /bin/bash preview-monthly-dates.sh 2027-01-31 2027-03-31
+    /bin/bash preview-monthly-dates.sh 2028-01-31 '2028-02-29 08:59'
+    /bin/bash preview-monthly-dates.sh 2028-01-31 '2028-02-29 09:00'
+
+The last two examples differ by one minute. Only the final one includes February 29.
+后两组只差一分钟，只有最后一组包含 2 月 29 日。
+
+Raycast users can put the .sh file in a Script Commands directory and search for Preview Monthly Dates. Enter each date in its own field without quotes. Tested in macOS Terminal only.
+使用 Raycast 时，将 .sh 文件放入 Script Commands 目录，搜索 Preview Monthly Dates。两个日期分栏输入，不加引号。目前只验证过 macOS 命令行。
+https://github.com/raycast/script-commands
+
+Start / optional inclusive cutoff use YYYY-MM-DD or YYYY-MM-DD HH:MM in local time. Default times are 09:00 and 23:59. Copy up to twelve checklist lines into your notes. An asterisk marks a shorter month. This offline preview creates no reminders.
+起始和截止时间均用本地时间，格式为 YYYY-MM-DD 或 YYYY-MM-DD HH:MM。默认分别为 09:00 和 23:59。截止可留空，包含截止那一分钟。最多显示 12 次，星号表示短月末，可复制到笔记。本地预览不会创建提醒。
+
+Monthly schedule behavior in skydive_worker · 对照数字员工的每月日程
+https://octer-ai.github.io/skydive_worker/month/
