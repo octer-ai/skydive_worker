@@ -238,6 +238,27 @@ class TestDesk(unittest.TestCase):
         self.assertFalse(rows['om_2']['handled'])
 
     @patch('transport.verify')
+    @patch('transport.reply',return_value='om_sent')
+    def test_replay_after_reopen_ignores_only_the_original_id(self, send, verify):
+        question = event(content='Any update?')
+        self.assertTrue(self.desk.receive(question))
+        self.assertEqual(self.desk.action(dict(self.request,text='All done.')),'om_sent')
+
+        reopened = Desk(self.cfg,self.db)
+        self.assertFalse(reopened.receive(question))
+        self.assertTrue(reopened.receive(dict(question,message_id='om_2')))
+        snapshot = reopened.snapshot('oc_a',50)
+        self.assertEqual(snapshot['rooms'][0]['unread'],1)
+        rows = snapshot['messages']
+        self.assertCountEqual([(m['mid'],m['handled']) for m in rows if not m['own']],
+                              [('om_1',1),('om_2',0)])
+        self.assertEqual([m['mid'] for m in rows if m['notice']=='pending' and not m['handled']],
+                         ['om_2'])
+        receipt, = [m for m in rows if m['own']]
+        self.assertEqual((receipt['mid'],receipt['parent']),('om_sent','om_1'))
+        send.assert_called_once_with('om_1','c'*32,text='All done.')
+
+    @patch('transport.verify')
     @patch('transport.reply',side_effect=TimeoutError())
     def test_failure_does_not_mark_done(self, send, verify):
         self.desk.receive(event())
