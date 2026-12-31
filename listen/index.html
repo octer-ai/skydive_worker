@@ -1,0 +1,33 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Two requests. Three voice cues. · Octer skydive_worker</title><meta name="description" content="Mia needs a video. Ben needs a quote. Listen to three clips from our demo and decide what Peter should do."><link rel="icon" href="../media/mark.svg">
+<style>
+*{box-sizing:border-box}body{margin:auto;padding:22px 18px 48px;max-width:696px;background:#f7f6f0;color:#13283b;font:17px/1.47 system-ui,sans-serif}nav,.row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}a{color:#07585d;text-underline-offset:4px}nav a:first-child{text-decoration:none;font-weight:730}h1{font-size:clamp(28px,5vw,42px);line-height:1.14;letter-spacing:-.025em;margin:40px 0 10px}p{margin:10px 0 20px}main{background:white;border-radius:20px;padding:clamp(16px,4vw,30px);box-shadow:0 5px 35px #2221}audio{width:100%;margin:12px 0 2px}button{display:block;width:100%;background:white;text-align:left;color:inherit;border-radius:12px;border:1px solid #bdc9cd;padding:12px 14px;font:inherit;cursor:pointer;margin:8px 0}button:hover:not(:disabled),button:focus-visible{background:#f2f5fd;border-color:#436dbe}button:disabled{cursor:auto;opacity:.8}button.yes,#next:not(:hover){background:#095553;color:white}button.no{background:#fff2e0}button[hidden]{display:none}summary{cursor:pointer;font-size:15px;color:#37686c}h2{font-size:21px;line-height:1.38;outline:none}footer{font-size:14px;margin-top:24px;color:#47586a}select{font:inherit;border-radius:8px;background:white;padding:4px;color:inherit}small{font-weight:700;letter-spacing:.06em;color:#07585d}#note:not(:empty){margin:14px 0}footer p{margin-bottom:8px}
+</style>
+<nav><a href="https://github.com/octer-ai/skydive_worker">Octer / skydive_worker</a><a href="zh.html">中文</a></nav>
+<h1>Two requests. Three voice cues.</h1><p>Mia needs a video. Ben needs a quote. Listen to three clips from our demo and decide what Peter should do.</p>
+<main><div id="cue"><div class="row"><small id="step"></small><label>Speed <select id="rate"><option value="1">1×</option><option value="0.78">0.78×</option></select></label></div>
+<audio controls preload="metadata"></audio><details><summary>Read the transcript</summary><div id="words"></div></details></div>
+<h2 tabindex="-1"></h2><div id="answers"></div><div role="status" id="note"></div><button id="next" hidden></button>
+<div id="done" hidden><p>Try the same handoff in the simulated workbench. No Feishu account needed.</p><p><a href="../?start=handoff&amp;lang=en">Take over the desk →</a></p></div>
+</main>
+<footer><div class="row"><a href="../watch/">Watch the 30s demo ↗</a><a download href="worker-en.h5p">Download H5P dictation ↓</a></div>
+<p>Clips from our AI-narrated demo. Answers stay on this page. Trainers can import the optional dictation package into a platform with H5P Dictation 1.3 installed. The host platform controls scoring records.</p>
+<p>Self-Evolving Memory is local. Octer RSI integration is planned. <a href="https://octer.ai/rsi-lab">Octer RSI ↗</a></p></footer>
+<script>
+const d={"q": [["Mia moves the event to the 19th. What happens to Ben’s quote?", ["Move it to the 19th", "Keep it as requested", "Cancel it"], "Only Mia changed her brief. Update the end card and keep Ben’s task open."], ["Ben just messaged. The video is ready. Where does it go?", ["Mia’s original chat", "Ben’s newest chat", "Both chats"], "Match each result to the request that produced it. Ben still needs his quote."], ["What should Peter keep in Self-Evolving Memory?", ["Use the 19th for every video", "Copy both conversations", "Check the exported ending against the latest brief"], "Keep the check. The date belongs to this job."]], "lines": ["Change the brief? The task updates.", "Each result goes back to the chat it came from.", "Next time it sends a video, it knows to check the ending."], "lang": "en"},$=s=>document.querySelector(s),el=$('audio'),h=$('h2'),next=$('#next'),ans=$('#answers'),note=$('#note')
+let i=0,score=0
+function speed(){el.playbackRate=Number($('#rate').value)}
+$('#rate').onchange=speed;el.onloadedmetadata=speed
+function render(){
+ el.pause();ans.replaceChildren();note.textContent='';$('#done').hidden=i<3;$('#cue').hidden=i===3;next.hidden=i<3
+ if(i===3){h.textContent='Decisions matched '+score+' / 3';next.textContent='Play again';return}
+ let [q,opts,why]=d.q[i];h.textContent=q;$('#step').textContent='CUE 0'+(i+1)+' / 03';$('details').open=false;$('#words').textContent=d.lines[i];el.src=d.lang+'-'+[3,4,7][i]+'.mp3';el.setAttribute('aria-label',$('#step').textContent)
+ opts.forEach((o,j)=>{let b=document.createElement('button');b.textContent='ABC'[j]+'　'+o;ans.append(b);b.onclick=()=>{
+ el.pause();let right=[1,0,2][i];score+=Number(right===j)
+ for(let x of ans.children)x.disabled=true
+ b.className='no';ans.children[right].className='yes'
+ note.textContent=(j===right?'Correct. ':'The answer is '+'ABC'[right]+ '. ')+why
+ next.textContent=i===2?'Show score →':'Next cue →';next.hidden=false;next.focus({preventScroll:true})}})
+}
+next.onclick=()=>{if(i===3){i=0;score=0}else i++;render();h.focus({preventScroll:true});$('#cue').parentElement.scrollIntoView({block:'nearest'})};render()
+</script></html>

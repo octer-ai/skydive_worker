@@ -7,6 +7,13 @@
     <language>en</language>
     <atom:link href="https://octer-ai.github.io/skydive_worker/feed.en.xml" rel="self" type="application/rss+xml" />
     <item>
+      <title>Two requests. Three voice cues.</title>
+      <link>https://octer-ai.github.io/skydive_worker/listen/</link>
+      <guid isPermaLink="false">octer-listen-en-1</guid>
+      <description>Mia needs a video. Ben needs a quote. Listen to three clips from our demo and decide what Peter should do.</description>
+      <pubDate>Fri, 01 Jan 2027 07:09:56 +0800</pubDate>
+    </item>
+    <item>
       <title>Two chats. Who is still waiting?</title>
       <link>https://octer-ai.github.io/skydive_worker/team/</link>
       <guid isPermaLink="false">octer-team-en-1</guid>
