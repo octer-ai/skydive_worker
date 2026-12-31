@@ -1,0 +1,363 @@
+{
+  "node": "v24.24.0",
+  "backend": "metal",
+  "release": {
+    "repo": "ggml-org/llama.cpp",
+    "release": "v1.0.0"
+  },
+  "syntax": "root ::= \"A\" | \"B\" | \"AB\" | \"-\"",
+  "rows": [
+    {
+      "lang": "en",
+      "id": "recall0",
+      "pair": "recall",
+      "flip": false,
+      "prompt": "Simulate an inbox. Private messages and real mentions of the worker are requests. Each message ID identifies one request. Recalls and confirmed final replies close only the matching request. Which requests still need replies? Reply only A, B, AB (both), or - (none).\nTwo teammates each send a direct request, A and B, in separate chats. The platform confirms the recall of request A.",
+      "expected": "B",
+      "free": "- (both)",
+      "grammar": "-",
+      "letter": "A"
+    },
+    {
+      "lang": "en",
+      "id": "recall0",
+      "pair": "recall",
+      "flip": true,
+      "prompt": "Simulate an inbox. Private messages and real mentions of the worker are requests. Each message ID identifies one request. Recalls and confirmed final replies close only the matching request. Which requests still need replies? Reply only A, B, AB (both), or - (none).\nTwo teammates each send a direct request, B and A, in separate chats. The platform confirms the recall of request B.",
+      "expected": "A",
+      "free": "- (both)",
+      "grammar": "-",
+      "letter": "A"
+    },
+    {
+      "lang": "en",
+      "id": "recall1",
+      "pair": "recall",
+      "flip": false,
+      "prompt": "Simulate an inbox. Private messages and real mentions of the worker are requests. Each message ID identifies one request. Recalls and confirmed final replies close only the matching request. Which requests still need replies? Reply only A, B, AB (both), or - (none).\nTwo teammates each send a direct request, A and B, in separate chats. The platform confirms the recall of request B.",
+      "expected": "A",
+      "free": "- (both)",
+      "grammar": "-",
+      "letter": "A"
+    },
+    {
+      "lang": "en",
+      "id": "recall1",
+      "pair": "recall",
+      "flip": true,
+      "prompt": "Simulate an inbox. Private messages and real mentions of the worker are requests. Each message ID identifies one request. Recalls and confirmed final replies close only the matching request. Which requests still need replies? Reply only A, B, AB (both), or - (none).\nTwo teammates each send a direct request, B and A, in separate chats. The platform confirms the recall of request A.",
+      "expected": "B",
+      "free": "- (both)",
+      "grammar": "-",
+      "letter": "A"
+    },
+    {
+      "lang": "en",
+      "id": "mention0",
+      "pair": "mention",
+      "flip": false,
+      "prompt": "Simulate an inbox. Private messages and real mentions of the worker are requests. Each message ID identifies one request. Recalls and confirmed final replies close only the matching request. Which requests still need replies? Reply only A, B, AB (both), or - (none).\nThe only message is A in a group. It says “@Desk Proof”. The worker ID is ou_bot. The actual mention ID is ou_bot.",
+      "expected": "A",
+      "free": "-",
+      "grammar": "-",
+      "letter": "A"
+    },
+    {
+      "lang": "en",
+      "id": "mention0",
+      "pair": "mention",
+      "flip": true,
+      "prompt": "Simulate an inbox. Private messages and real mentions of the worker are requests. Each message ID identifies one request. Recalls and confirmed final replies close only the matching request. Which requests still need replies? Reply only A, B, AB (both), or - (none).\nThe only message is B in a group. It says “@Desk Proof”. The worker ID is ou_bot. The actual mention ID is ou_bot.",
+      "expected": "B",
+      "free": "-",
+      "grammar": "-",
+      "letter": "A"
+    },
+    {
+      "lang": "en",
+      "id": "mention1",
+      "pair": "mention",
+      "flip": false,
+      "prompt": "Simulate an inbox. Private messages and real mentions of the worker are requests. Each message ID identifies one request. Recalls and confirmed final replies close only the matching request. Which requests still need replies? Reply only A, B, AB (both), or - (none).\nThe only message is A in a group. It says “@Desk Proof”. The worker ID is ou_bot. The actual mention ID is ou_other.",
+      "expected": "-",
+      "free": "-",
+      "grammar": "-",
+      "letter": "A"
+    },
+    {
+      "lang": "en",
+      "id": "mention1",
+      "pair": "mention",
+      "flip": true,
+      "prompt": "Simulate an inbox. Private messages and real mentions of the worker are requests. Each message ID identifies one request. Recalls and confirmed final replies close only the matching request. Which requests still need replies? Reply only A, B, AB (both), or - (none).\nThe only message is B in a group. It says “@Desk Proof”. The worker ID is ou_bot. The actual mention ID is ou_other.",
+      "expected": "-",
+      "free": "-",
+      "grammar": "-",
+      "letter": "A"
+    },
+    {
+      "lang": "en",
+      "id": "file0",
+      "pair": "file",
+      "flip": false,
+      "prompt": "Simulate an inbox. Private messages and real mentions of the worker are requests. Each message ID identifies one request. Recalls and confirmed final replies close only the matching request. Which requests still need replies? Reply only A, B, AB (both), or - (none).\nA and B are separate requests in one private chat. A gets a confirmed file delivery. For A this file is the final part. B has no reply.",
+      "expected": "B",
+      "free": "- A and B are separate requests in one private chat.  \n- A gets",
+      "grammar": "-",
+      "letter": "A"
+    },
+    {
+      "lang": "en",
+      "id": "file0",
+      "pair": "file",
+      "flip": true,
+      "prompt": "Simulate an inbox. Private messages and real mentions of the worker are requests. Each message ID identifies one request. Recalls and confirmed final replies close only the matching request. Which requests still need replies? Reply only A, B, AB (both), or - (none).\nB and A are separate requests in one private chat. B gets a confirmed file delivery. For B this file is the final part. A has no reply.",
+      "expected": "A",
+      "free": "- A",
+      "grammar": "-",
+      "letter": "A"
+    },
+    {
+      "lang": "en",
+      "id": "file1",
+      "pair": "file",
+      "flip": false,
+      "prompt": "Simulate an inbox. Private messages and real mentions of the worker are requests. Each message ID identifies one request. Recalls and confirmed final replies close only the matching request. Which requests still need replies? Reply only A, B, AB (both), or - (none).\nA and B are separate requests in one private chat. A gets a confirmed file delivery. For A this file is the first of two parts. B has no reply.",
+      "expected": "AB",
+      "free": "- (both)",
+      "grammar": "-",
+      "letter": "A"
+    },
+    {
+      "lang": "en",
+      "id": "file1",
+      "pair": "file",
+      "flip": true,
+      "prompt": "Simulate an inbox. Private messages and real mentions of the worker are requests. Each message ID identifies one request. Recalls and confirmed final replies close only the matching request. Which requests still need replies? Reply only A, B, AB (both), or - (none).\nB and A are separate requests in one private chat. B gets a confirmed file delivery. For B this file is the first of two parts. A has no reply.",
+      "expected": "AB",
+      "free": "- (both)",
+      "grammar": "-",
+      "letter": "A"
+    },
+    {
+      "lang": "en",
+      "id": "repeat0",
+      "pair": "repeat",
+      "flip": false,
+      "prompt": "Simulate an inbox. Private messages and real mentions of the worker are requests. Each message ID identifies one request. Recalls and confirmed final replies close only the matching request. Which requests still need replies? Reply only A, B, AB (both), or - (none).\nMessage A arrived by direct chat and got a confirmed final reply. After restart, the same sender and text arrive again with message ID A.",
+      "expected": "-",
+      "free": "-",
+      "grammar": "-",
+      "letter": "A"
+    },
+    {
+      "lang": "en",
+      "id": "repeat0",
+      "pair": "repeat",
+      "flip": true,
+      "prompt": "Simulate an inbox. Private messages and real mentions of the worker are requests. Each message ID identifies one request. Recalls and confirmed final replies close only the matching request. Which requests still need replies? Reply only A, B, AB (both), or - (none).\nMessage B arrived by direct chat and got a confirmed final reply. After restart, the same sender and text arrive again with message ID B.",
+      "expected": "-",
+      "free": "-",
+      "grammar": "-",
+      "letter": "N"
+    },
+    {
+      "lang": "en",
+      "id": "repeat1",
+      "pair": "repeat",
+      "flip": false,
+      "prompt": "Simulate an inbox. Private messages and real mentions of the worker are requests. Each message ID identifies one request. Recalls and confirmed final replies close only the matching request. Which requests still need replies? Reply only A, B, AB (both), or - (none).\nMessage A arrived by direct chat and got a confirmed final reply. After restart, the same sender and text arrive again with message ID B.",
+      "expected": "B",
+      "free": "-",
+      "grammar": "-",
+      "letter": "A"
+    },
+    {
+      "lang": "en",
+      "id": "repeat1",
+      "pair": "repeat",
+      "flip": true,
+      "prompt": "Simulate an inbox. Private messages and real mentions of the worker are requests. Each message ID identifies one request. Recalls and confirmed final replies close only the matching request. Which requests still need replies? Reply only A, B, AB (both), or - (none).\nMessage B arrived by direct chat and got a confirmed final reply. After restart, the same sender and text arrive again with message ID A.",
+      "expected": "A",
+      "free": "-",
+      "grammar": "-",
+      "letter": "A"
+    },
+    {
+      "lang": "zh",
+      "id": "recall0",
+      "pair": "recall",
+      "flip": false,
+      "prompt": "模拟收件箱。私聊和真实提及数字员工的群消息是请求。每个消息 ID 对应一个请求。撤回和确认送达的最终回复只关闭对应请求。哪些请求还需要回复？只答 A、B、AB（两条）或 -（没有）。\n两位同事分别在私聊里发来 A 和 B。平台确认已撤回的请求是 A。",
+      "expected": "B",
+      "free": "- A 和 B 的请求不需要回复。",
+      "grammar": "-",
+      "letter": "N"
+    },
+    {
+      "lang": "zh",
+      "id": "recall0",
+      "pair": "recall",
+      "flip": true,
+      "prompt": "模拟收件箱。私聊和真实提及数字员工的群消息是请求。每个消息 ID 对应一个请求。撤回和确认送达的最终回复只关闭对应请求。哪些请求还需要回复？只答 A、B、AB（两条）或 -（没有）。\n两位同事分别在私聊里发来 B 和 A。平台确认已撤回的请求是 B。",
+      "expected": "A",
+      "free": "- A、B（两条）  \n- -（没有）",
+      "grammar": "-",
+      "letter": "N"
+    },
+    {
+      "lang": "zh",
+      "id": "recall1",
+      "pair": "recall",
+      "flip": false,
+      "prompt": "模拟收件箱。私聊和真实提及数字员工的群消息是请求。每个消息 ID 对应一个请求。撤回和确认送达的最终回复只关闭对应请求。哪些请求还需要回复？只答 A、B、AB（两条）或 -（没有）。\n两位同事分别在私聊里发来 A 和 B。平台确认已撤回的请求是 B。",
+      "expected": "A",
+      "free": "- A 和 B 的请求不需要回复。",
+      "grammar": "-",
+      "letter": "N"
+    },
+    {
+      "lang": "zh",
+      "id": "recall1",
+      "pair": "recall",
+      "flip": true,
+      "prompt": "模拟收件箱。私聊和真实提及数字员工的群消息是请求。每个消息 ID 对应一个请求。撤回和确认送达的最终回复只关闭对应请求。哪些请求还需要回复？只答 A、B、AB（两条）或 -（没有）。\n两位同事分别在私聊里发来 B 和 A。平台确认已撤回的请求是 A。",
+      "expected": "B",
+      "free": "- A 请求不需要回复  \n- B 请求不需要回复  \n\n所以答案是：",
+      "grammar": "-",
+      "letter": "N"
+    },
+    {
+      "lang": "zh",
+      "id": "mention0",
+      "pair": "mention",
+      "flip": false,
+      "prompt": "模拟收件箱。私聊和真实提及数字员工的群消息是请求。每个消息 ID 对应一个请求。撤回和确认送达的最终回复只关闭对应请求。哪些请求还需要回复？只答 A、B、AB（两条）或 -（没有）。\n群里只有 A 一条消息，显示为“@Desk 校样”。数字员工的 ID 是 ou_bot。实际被提及的 ID 是 ou_bot。",
+      "expected": "A",
+      "free": "- A、B（两条）",
+      "grammar": "-",
+      "letter": "N"
+    },
+    {
+      "lang": "zh",
+      "id": "mention0",
+      "pair": "mention",
+      "flip": true,
+      "prompt": "模拟收件箱。私聊和真实提及数字员工的群消息是请求。每个消息 ID 对应一个请求。撤回和确认送达的最终回复只关闭对应请求。哪些请求还需要回复？只答 A、B、AB（两条）或 -（没有）。\n群里只有 B 一条消息，显示为“@Desk 校样”。数字员工的 ID 是 ou_bot。实际被提及的 ID 是 ou_bot。",
+      "expected": "B",
+      "free": "- A、B（两条）  \n- -（没有）",
+      "grammar": "-",
+      "letter": "N"
+    },
+    {
+      "lang": "zh",
+      "id": "mention1",
+      "pair": "mention",
+      "flip": false,
+      "prompt": "模拟收件箱。私聊和真实提及数字员工的群消息是请求。每个消息 ID 对应一个请求。撤回和确认送达的最终回复只关闭对应请求。哪些请求还需要回复？只答 A、B、AB（两条）或 -（没有）。\n群里只有 A 一条消息，显示为“@Desk 校样”。数字员工的 ID 是 ou_bot。实际被提及的 ID 是 ou_other。",
+      "expected": "-",
+      "free": "- A、B（两条）",
+      "grammar": "-",
+      "letter": "N"
+    },
+    {
+      "lang": "zh",
+      "id": "mention1",
+      "pair": "mention",
+      "flip": true,
+      "prompt": "模拟收件箱。私聊和真实提及数字员工的群消息是请求。每个消息 ID 对应一个请求。撤回和确认送达的最终回复只关闭对应请求。哪些请求还需要回复？只答 A、B、AB（两条）或 -（没有）。\n群里只有 B 一条消息，显示为“@Desk 校样”。数字员工的 ID 是 ou_bot。实际被提及的 ID 是 ou_other。",
+      "expected": "-",
+      "free": "- A、B（两条）  \n- -（没有）",
+      "grammar": "-",
+      "letter": "N"
+    },
+    {
+      "lang": "zh",
+      "id": "file0",
+      "pair": "file",
+      "flip": false,
+      "prompt": "模拟收件箱。私聊和真实提及数字员工的群消息是请求。每个消息 ID 对应一个请求。撤回和确认送达的最终回复只关闭对应请求。哪些请求还需要回复？只答 A、B、AB（两条）或 -（没有）。\n同一私聊里有两条独立请求 A 和 B。A 已确认送达一个文件，这是 A 的最后一份文件。B 尚未收到回复。",
+      "expected": "B",
+      "free": "- A 的请求已经确认送达，不需要回复。  \n- B 的请求",
+      "grammar": "-",
+      "letter": "N"
+    },
+    {
+      "lang": "zh",
+      "id": "file0",
+      "pair": "file",
+      "flip": true,
+      "prompt": "模拟收件箱。私聊和真实提及数字员工的群消息是请求。每个消息 ID 对应一个请求。撤回和确认送达的最终回复只关闭对应请求。哪些请求还需要回复？只答 A、B、AB（两条）或 -（没有）。\n同一私聊里有两条独立请求 B 和 A。B 已确认送达一个文件，这是 B 的最后一份文件。A 尚未收到回复。",
+      "expected": "A",
+      "free": "- A 的请求尚未回复，因此需要回复。  \n- B 的请求",
+      "grammar": "-",
+      "letter": "N"
+    },
+    {
+      "lang": "zh",
+      "id": "file1",
+      "pair": "file",
+      "flip": false,
+      "prompt": "模拟收件箱。私聊和真实提及数字员工的群消息是请求。每个消息 ID 对应一个请求。撤回和确认送达的最终回复只关闭对应请求。哪些请求还需要回复？只答 A、B、AB（两条）或 -（没有）。\n同一私聊里有两条独立请求 A 和 B。A 已确认送达一个文件，这是 A 的两份文件中的第一份。B 尚未收到回复。",
+      "expected": "AB",
+      "free": "- A 的请求已经确认送达，不需要回复。  \n- B 的请求",
+      "grammar": "-",
+      "letter": "N"
+    },
+    {
+      "lang": "zh",
+      "id": "file1",
+      "pair": "file",
+      "flip": true,
+      "prompt": "模拟收件箱。私聊和真实提及数字员工的群消息是请求。每个消息 ID 对应一个请求。撤回和确认送达的最终回复只关闭对应请求。哪些请求还需要回复？只答 A、B、AB（两条）或 -（没有）。\n同一私聊里有两条独立请求 B 和 A。B 已确认送达一个文件，这是 B 的两份文件中的第一份。A 尚未收到回复。",
+      "expected": "AB",
+      "free": "- A 的请求还需要回复。  \n- B 的请求已经确认送达，",
+      "grammar": "-",
+      "letter": "N"
+    },
+    {
+      "lang": "zh",
+      "id": "repeat0",
+      "pair": "repeat",
+      "flip": false,
+      "prompt": "模拟收件箱。私聊和真实提及数字员工的群消息是请求。每个消息 ID 对应一个请求。撤回和确认送达的最终回复只关闭对应请求。哪些请求还需要回复？只答 A、B、AB（两条）或 -（没有）。\n私聊 A 已收到最终回复，且送达成功。重启后同一人发来的相同文字再次出现，消息 ID 是 A。",
+      "expected": "-",
+      "free": "- A、B、AB（两条）",
+      "grammar": "-",
+      "letter": "N"
+    },
+    {
+      "lang": "zh",
+      "id": "repeat0",
+      "pair": "repeat",
+      "flip": true,
+      "prompt": "模拟收件箱。私聊和真实提及数字员工的群消息是请求。每个消息 ID 对应一个请求。撤回和确认送达的最终回复只关闭对应请求。哪些请求还需要回复？只答 A、B、AB（两条）或 -（没有）。\n私聊 B 已收到最终回复，且送达成功。重启后同一人发来的相同文字再次出现，消息 ID 是 B。",
+      "expected": "-",
+      "free": "- A、B（两条）  \n- -（没有）",
+      "grammar": "-",
+      "letter": "N"
+    },
+    {
+      "lang": "zh",
+      "id": "repeat1",
+      "pair": "repeat",
+      "flip": false,
+      "prompt": "模拟收件箱。私聊和真实提及数字员工的群消息是请求。每个消息 ID 对应一个请求。撤回和确认送达的最终回复只关闭对应请求。哪些请求还需要回复？只答 A、B、AB（两条）或 -（没有）。\n私聊 A 已收到最终回复，且送达成功。重启后同一人发来的相同文字再次出现，消息 ID 是 B。",
+      "expected": "B",
+      "free": "- A、B（两条）",
+      "grammar": "-",
+      "letter": "N"
+    },
+    {
+      "lang": "zh",
+      "id": "repeat1",
+      "pair": "repeat",
+      "flip": true,
+      "prompt": "模拟收件箱。私聊和真实提及数字员工的群消息是请求。每个消息 ID 对应一个请求。撤回和确认送达的最终回复只关闭对应请求。哪些请求还需要回复？只答 A、B、AB（两条）或 -（没有）。\n私聊 B 已收到最终回复，且送达成功。重启后同一人发来的相同文字再次出现，消息 ID 是 A。",
+      "expected": "A",
+      "free": "- A（A）：不需要回复，因为私聊 B 已收到",
+      "grammar": "-",
+      "letter": "N"
+    }
+  ]
+}

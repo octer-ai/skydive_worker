@@ -7,6 +7,13 @@
     <language>zh-cn</language>
     <atom:link href="https://octer-ai.github.io/skydive_worker/feed.zh.xml" rel="self" type="application/rss+xml" />
     <item>
+      <title>换一个符号，15 次收件箱判断变了</title>
+      <link>https://octer-ai.github.io/skydive_worker/pairs/grammar/zh.html</link>
+      <guid isPermaLink="false">octer-local-grammar-zh-1</guid>
+      <description>还有谁在等回复？我们在提示词和输出规则里同时把“无人”的代号从横杠换成 N。这个本地模型的 16 次英文判断有 15 次改变，16 次中文判断全部保持原样。</description>
+      <pubDate>Thu, 31 Dec 2026 19:05:57 +0800</pubDate>
+    </item>
+    <item>
       <title>重试收到回执，第一次发送成功了吗？</title>
       <link>https://octer-ai.github.io/skydive_worker/lab/?lang=zh#orders</link>
       <guid isPermaLink="false">octer-worker-node-red-zh-1</guid>
