@@ -7,6 +7,13 @@
     <language>zh-cn</language>
     <atom:link href="https://octer-ai.github.io/skydive_worker/feed.zh.xml" rel="self" type="application/rss+xml" />
     <item>
+      <title>用 Homebrew 打开 Mac 试用工作台</title>
+      <link>https://octer-ai.github.io/skydive_worker/native/#zh</link>
+      <guid isPermaLink="false">octer-homebrew-zh-1</guid>
+      <description>在原生窗口接手两段虚构会话。试用不需要绑定机器人，也不会向真实会话发送消息。</description>
+      <pubDate>Thu, 31 Dec 2026 23:07:24 +0800</pubDate>
+    </item>
+    <item>
       <title>换一个符号，15 次收件箱判断变了</title>
       <link>https://octer-ai.github.io/skydive_worker/pairs/grammar/zh.html</link>
       <guid isPermaLink="false">octer-local-grammar-zh-1</guid>

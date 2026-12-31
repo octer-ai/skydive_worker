@@ -3,6 +3,7 @@
 <title>Try skydive_worker offline on a Mac · Octer 离线试用</title>
 <style>
 *{box-sizing:border-box}body{margin:auto;max-width:1000px;padding:4vw;color:#142f34;background:#f7f6f0;font:17px/1.55 system-ui,sans-serif}nav,footer{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}nav{padding:14px 0;border-bottom:1px solid #c1c9c5}a{color:#07594d;text-underline-offset:4px}section{display:grid;grid-template-columns:1.1fr 1fr;gap:5%;align-items:center;padding:38px 0}aside{background:white;border:1px solid #cbd5cf;border-radius:18px;padding:22px;box-shadow:0 7px 0 #e0e4dc}h1{font-size:clamp(38px,5vw,59px);letter-spacing:-.045em;line-height:1.11;margin:18px 0}h2{font-size:21px;margin:0}small{font-size:14px}code{display:block;font:14px/1.6 monospace;overflow-wrap:anywhere;background:#ecf1ee;padding:12px;border-radius:8px}b{color:#116354}.btn{display:inline-block;color:white;border-radius:9px;background:#116354;text-decoration:none;padding:12px 20px;font-weight:650}hr{border:0;border-top:1px solid #c1c9c5}footer{font-size:14px;margin-top:32px}#zh{display:none}#zh:target{display:grid}#zh:target~#en{display:none}#zh h1{line-height:1.3}a:hover{text-decoration:underline}@media(max-width:740px){section,#zh:target{display:block;padding-top:12px}aside{margin-top:24px}}
+code{white-space:pre-wrap}aside{min-width:0}details{margin:14px 0}summary{color:#07594d;font-weight:600;cursor:pointer}aside p{margin:10px 0}aside small{display:block;margin:10px 0}section{grid-template-columns:minmax(0,1fr) minmax(0,1.16fr)}
 </style>
 <nav><strong>Octer / skydive_worker</strong><span><a href="#en">English</a>　<a href="#zh">简体中文</a></span></nav>
 <section lang="zh-CN" id="zh"><div><b>Mac 离线试用　/　你来当数字员工</b>
@@ -10,14 +11,32 @@
 <p>在真实工作台窗口里接手两条虚构消息，分开回复，勾选待办，再把经验写进试用记忆。正常退出即重置。</p>
 <a class="btn" href="04-Worker-Mac-Practice.zip" download>下载试用源码　↓ 59 KB</a>
 <p><small>无需飞书或 Skydive。消息与记忆同步为模拟，不调用 AI，不发送到外部。仅支持虚构文字，不执行日程。</small></p></div>
-<aside><h2>在 Mac 上打开</h2><p>需要 macOS 26+ 与当前版 Xcode 命令行工具。解压、检查源码，在 Worker-Practice 目录打开终端，运行</p>
-<code>/usr/bin/python3 -IB try.py --lang zh</code><p>读完消息，回复前点「让 Mia 改期」。给两位同事分别确认日期，看看未读数字如何变化。</p><hr><a href="../desk/?lang=zh">没有 Mac？在浏览器打开同款工作台 →</a></aside></section>
+<aside><h2>在 Mac 上打开</h2>
+<small>需要 macOS 26+ 和新版 Xcode 命令行工具。</small>
+<details open><summary>用 Homebrew 试用</summary>
+<p>请先查看 <a href="https://github.com/octer-ai/skydive_worker/blob/main/Formula/skydive-worker.rb">Octer 配方</a>。安装会信任这份配方，首次添加仓库会下载 Git 历史，本机实测约 140 MB。</p>
+<code>brew tap octer-ai/worker https://github.com/octer-ai/skydive_worker.git
+brew install octer-ai/worker/skydive-worker
+skydive-worker try --lang zh</code>
+<small><a href="https://github.com/octer-ai/skydive_worker/blob/main/INSTALL.md#用-homebrew-试用">卸载方法</a> · <a href="https://github.com/octer-ai/skydive_worker/blob/main/docs/Worker.Brewfile">团队 Brewfile</a></small></details>
+<details><summary>用 59 KB 压缩包试用</summary>
+<p>解压并检查源码，在 Worker-Practice 目录打开终端，运行下面的命令。</p>
+<code>/usr/bin/python3 -IB try.py --lang zh</code></details><p>读完消息，回复前点「让 Mia 改期」。给两位同事分别确认日期，看看未读数字如何变化。</p><hr><a href="../desk/?lang=zh">没有 Mac？在浏览器打开同款工作台 →</a></aside></section>
 <section id="en"><div><b>OFFLINE ON MAC　/　YOU PLAY THE TEAMMATE</b>
 <h1>Two jobs due Thursday.<br>Which one just moved to Friday?</h1>
 <p>Take over two fictional chats in the native workbench. Reply in each, check off the tasks and save one lesson. Quit to reset.</p>
 <a class="btn" href="04-Worker-Mac-Practice.zip" download>Get the source kit　↓ 59 KB</a>
 <p><small>No Feishu or Skydive required. Messaging and memory sync are simulated. Fictional text only. No AI, outbound delivery or scheduled runs.</small></p></div>
-<aside><h2>Open on a Mac</h2><p>Requires macOS 26+ and current Xcode Command Line Tools. Unzip, review the source and run this in Terminal inside Worker-Practice.</p>
-<code>/usr/bin/python3 -IB try.py --lang en</code><p>Read both messages. Before replying, click <b>Move Mia’s deadline</b>. Confirm each date and watch the unread counts.</p><hr><a href="../desk/">No Mac? Open the same desk in your browser →</a></aside></section>
+<aside><h2>Open on a Mac</h2>
+<small>macOS 26+ and current Xcode Command Line Tools required.</small>
+<details open><summary>With Homebrew</summary>
+<p>Review the <a href="https://github.com/octer-ai/skydive_worker/blob/main/Formula/skydive-worker.rb">Octer formula</a> before trusting it. The tap clones the project history, about 140 MB in our test.</p>
+<code>brew tap octer-ai/worker https://github.com/octer-ai/skydive_worker.git
+brew install octer-ai/worker/skydive-worker
+skydive-worker try --lang en</code>
+<small><a href="https://github.com/octer-ai/skydive_worker/blob/main/INSTALL.en.md#try-with-homebrew">Uninstall instructions</a> · <a href="https://github.com/octer-ai/skydive_worker/blob/main/docs/Worker.Brewfile">Team Brewfile</a></small></details>
+<details><summary>From the 59 KB ZIP</summary>
+<p>Extract the ZIP, review the code and run this in Terminal from Worker-Practice.</p>
+<code>/usr/bin/python3 -IB try.py --lang en</code></details><p>Read both messages. Before replying, click <b>Move Mia’s deadline</b>. Confirm each date and watch the unread counts.</p><hr><a href="../desk/">No Mac? Open the same desk in your browser →</a></aside></section>
 <details><summary>SHA-256 · 04-Worker-Mac-Practice.zip</summary><code>58c9ef6a12f3ca6cb3edb12f2e057852439522f23554a4f3a3d4bb35177485ba</code></details>
 <footer><a href="../menu/">Try the 72-hour check · 模拟待办跟进</a><a href="https://github.com/octer-ai/skydive_worker/tree/gh-pages/native/kit">Inspect source · 查看源码</a><a href="https://github.com/octer-ai/skydive_worker">Get the full project · 完整项目 ↗</a></footer></html>
