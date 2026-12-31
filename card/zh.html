@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'">
+<title>待回复清零，哪轮能确认已发送？ · skydive_worker</title>
+<meta name="description" content="制作群 A 要通告单，私聊 B 要场地图。两轮都成功回复了 B。 哪一轮有证据确认通告单发到了群里？">
+<link rel="canonical" href="https://octer-ai.github.io/skydive_worker/card/zh.html"><link rel="stylesheet" href="quiz.css">
+<script src="quiz.js" defer></script>
+<nav><a href="https://github.com/octer-ai/skydive_worker">Octer / skydive_worker</a><a id="lang" href="./">English</a></nav>
+<main><span class="kicker">飞书卡片演练  /  01</span>
+<h1>待回复清零，哪轮能确认已发送？</h1><p>制作群 A 要通告单，私聊 B 要场地图。两轮都成功回复了 B。</p>
+<div class="runs"><article><h2>第一轮</h2><ol><li>群里收到通告单，回执已到</li><li>同事撤回群里的请求</li><li>私聊的场地图送达</li></ol><small>最后待回复 · A 0 / B 0</small></article><article><h2>第二轮</h2><ol><li>发通告单时超时，未收到回执</li><li>同事撤回群里的请求</li><li>私聊的场地图送达</li></ol><small>最后待回复 · A 0 / B 0</small></article></div>
+<h2>哪一轮有证据确认通告单发到了群里？</h2>
+<div class="choices"><a href="#first" data-explain="答对了，只有第一轮有送达回执。">只有第一轮</a><a href="#both" data-explain="第二轮缺一张回执。">两轮都能确认</a><a href="#neither" data-explain="第一轮的回执在撤回前就到了。">两轮都无法确认</a></div>
+<noscript>答对了，只有第一轮有送达回执。</noscript>
+<div role="status" aria-live="polite"><div id="feedback" hidden><h2 id="verdict"></h2>
+<p>同事撤回的是请求。第一轮，已经送达的通告单仍然发出过。第二轮，超时可能是回复没发出去，也可能只是回执没回来。两轮都从待回复里消失了，只有第一轮能确认送达。</p>
+<p><strong>留给下次的经验</strong> · 先对原消息和回执。请求已撤回就停止处理，避免重发。</p>
+</div></div>
+<details><summary>改变顺序，在工作台里复跑</summary>
+<p>如果撤回先到了，工作台会跳过群回复，私聊照常处理。点开任一组，再点「复现 3 步」。浏览器会从 jsDelivr 加载 Python 和 SQLite。</p>
+<div class="bar"><a href="../lab/?lang=zh#arb">先送达</a><a href="../lab/?lang=zh#frb">先超时</a><a href="../lab/?lang=zh#rab">先撤回</a></div></details>
+<aside><h2>把题目放进飞书</h2>
+<p>下载飞书卡片 JSON 2.0，用已有机器人的开发工具预览。三个选项只打开本页，无需配置回调。页面不记录选择，链接末尾会显示所选项。</p>
+<div class="bar"><a href="worker-zh.json" download>下载中文卡片 ↓</a><a href="https://github.com/octer-ai/skydive_worker/tree/gh-pages/card">双语操作说明</a></div>
+<details><summary>只检查请求，不发送</summary>
+<p>在下载目录使用已配置的飞书 CLI，保留虚构的群 ID 和 --dry-run。输出可能含本机账号信息，请勿公开。</p>
+<pre>lark-cli im +messages-send --as bot --chat-id oc_00000000000000000000000000000000 --msg-type interactive --content - --dry-run &lt; worker-zh.json</pre></details>
+</aside></main>
+<footer><small>工作台本地代码实测，消息和投递均为模拟。</small><a href="traces.json">原始记录</a><a href="../desk/?tour=1&amp;lang=zh">接手一轮工作 →</a></footer></html>

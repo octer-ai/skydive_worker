@@ -1,0 +1,67 @@
+{
+  "schema": "2.0",
+  "header": {
+    "template": "wathet",
+    "title": {
+      "tag": "plain_text",
+      "content": "Zero pending. Which delivery is confirmed?"
+    }
+  },
+  "body": {
+    "elements": [
+      {
+        "tag": "markdown",
+        "content": "Group A asks for a call sheet. B privately requests a map. B gets the map in both runs.\n\n**First**  Reply delivered to A → A recalls its request\n**Second**  Reply to A times out → A recalls its request\n\nIn which run can you confirm delivery to the group?"
+      },
+      {
+        "tag": "button",
+        "type": "default",
+        "width": "fill",
+        "text": {
+          "tag": "plain_text",
+          "content": "Only the first run"
+        },
+        "behaviors": [
+          {
+            "type": "open_url",
+            "default_url": "https://octer-ai.github.io/skydive_worker/card/#first"
+          }
+        ]
+      },
+      {
+        "tag": "button",
+        "type": "default",
+        "width": "fill",
+        "text": {
+          "tag": "plain_text",
+          "content": "Both runs"
+        },
+        "behaviors": [
+          {
+            "type": "open_url",
+            "default_url": "https://octer-ai.github.io/skydive_worker/card/#both"
+          }
+        ]
+      },
+      {
+        "tag": "button",
+        "type": "default",
+        "width": "fill",
+        "text": {
+          "tag": "plain_text",
+          "content": "Neither run"
+        },
+        "behaviors": [
+          {
+            "type": "open_url",
+            "default_url": "https://octer-ai.github.io/skydive_worker/card/#neither"
+          }
+        ]
+      },
+      {
+        "tag": "markdown",
+        "content": "Octer · skydive_worker simulation. Buttons open a web page. No messages are sent."
+      }
+    ]
+  }
+}

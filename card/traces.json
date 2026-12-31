@@ -1,0 +1,128 @@
+{
+  "arb": [
+    {
+      "action": "",
+      "outcome": "start",
+      "a": "pending",
+      "b": "pending",
+      "queue": [
+        1,
+        1
+      ]
+    },
+    {
+      "action": "a",
+      "outcome": "sent",
+      "a": "answered",
+      "b": "pending",
+      "queue": [
+        0,
+        1
+      ]
+    },
+    {
+      "action": "r",
+      "outcome": "removed",
+      "a": "recalled",
+      "b": "pending",
+      "queue": [
+        0,
+        1
+      ]
+    },
+    {
+      "action": "b",
+      "outcome": "sent",
+      "a": "recalled",
+      "b": "answered",
+      "queue": [
+        0,
+        0
+      ]
+    }
+  ],
+  "rab": [
+    {
+      "action": "",
+      "outcome": "start",
+      "a": "pending",
+      "b": "pending",
+      "queue": [
+        1,
+        1
+      ]
+    },
+    {
+      "action": "r",
+      "outcome": "removed",
+      "a": "recalled",
+      "b": "pending",
+      "queue": [
+        0,
+        1
+      ]
+    },
+    {
+      "action": "a",
+      "outcome": "skip",
+      "a": "recalled",
+      "b": "pending",
+      "queue": [
+        0,
+        1
+      ]
+    },
+    {
+      "action": "b",
+      "outcome": "sent",
+      "a": "recalled",
+      "b": "answered",
+      "queue": [
+        0,
+        0
+      ]
+    }
+  ],
+  "frb": [
+    {
+      "action": "",
+      "outcome": "start",
+      "a": "pending",
+      "b": "pending",
+      "queue": [
+        1,
+        1
+      ]
+    },
+    {
+      "action": "f",
+      "outcome": "timeout",
+      "a": "pending",
+      "b": "pending",
+      "queue": [
+        1,
+        1
+      ]
+    },
+    {
+      "action": "r",
+      "outcome": "removed",
+      "a": "recalled",
+      "b": "pending",
+      "queue": [
+        0,
+        1
+      ]
+    },
+    {
+      "action": "b",
+      "outcome": "sent",
+      "a": "recalled",
+      "b": "answered",
+      "queue": [
+        0,
+        0
+      ]
+    }
+  ]
+}

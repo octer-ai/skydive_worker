@@ -1,0 +1,32 @@
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:auto;padding:0 20px 46px;max-width:850px;font:17px/1.6 system-ui,sans-serif;color:#172f30;background:#f6f7f3}
+nav,footer,.choices,.bar{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+nav{justify-content:space-between;border-bottom:1px solid #d6dfdb;padding:19px 0}
+a{color:#126252;text-underline-offset:.2em}
+nav a:first-child{font-weight:750;color:#173b35;text-decoration:none}
+main{padding:35px 0 22px}
+h1,h2,p{margin:0 0 14px}
+h1{font-size:clamp(32px,5vw,48px);line-height:1.18;letter-spacing:-.03em;text-wrap:balance}
+h2{font-size:22px;line-height:1.35}
+label,small,.kicker{color:#47635c;font-size:14px}
+.kicker{display:block;font:700 14px ui-monospace,monospace;letter-spacing:.08em;margin:0 0 14px}
+.runs{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:19px 0}
+article,aside{background:#fff;border:1px solid #cedcd7;padding:20px;border-radius:16px}
+article ol{padding-left:1.5em;margin:0}
+article li{margin:.35em 0}
+article small{display:block;margin:14px 0 0;font-weight:650}
+.choices{gap:8px}
+.choices a,button{cursor:pointer;font:inherit;border:1px solid #3e715e;color:#105848;text-decoration:none;background:white;border-radius:9px;padding:11px 16px;font-weight:650;text-align:center}
+.choices a{flex:1}
+.choices a:hover,button:hover{background:#e0f2e9}
+.choices a[aria-current]{background:#125642;color:#fff}
+:focus-visible{outline:3px solid #d88714;outline-offset:4px}
+#feedback{background:#e3f0e7;border-left:5px solid #287152;padding:20px;margin:18px 0}
+#feedback p:last-child{margin-bottom:0}
+.bar span{color:#27584a}
+aside{margin-top:28px}
+summary{cursor:pointer;color:#155b4d;margin:18px 0 10px;font-weight:650}
+pre{white-space:pre-wrap;word-break:break-word;font-size:14px;background:#eff4f3;padding:14px}
+footer{border-top:1px solid #d6dfdb;padding-top:16px;font-size:15px}
+@media(max-width:610px){.runs{grid-template-columns:1fr}article,aside{padding:15px}.choices a{flex:auto;padding:10px;font-size:15px}main{padding-top:24px}}

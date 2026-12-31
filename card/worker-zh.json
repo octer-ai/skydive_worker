@@ -1,0 +1,67 @@
+{
+  "schema": "2.0",
+  "header": {
+    "template": "wathet",
+    "title": {
+      "tag": "plain_text",
+      "content": "待回复清零，哪轮能确认已发送？"
+    }
+  },
+  "body": {
+    "elements": [
+      {
+        "tag": "markdown",
+        "content": "制作群 A 要通告单，私聊 B 要场地图。两轮都成功回复了 B。\n\n**第一轮**  回复 A 收到回执 → A 撤回请求\n**第二轮**  回复 A 超时 → A 撤回请求\n\n哪一轮有证据确认通告单发到了群里？"
+      },
+      {
+        "tag": "button",
+        "type": "default",
+        "width": "fill",
+        "text": {
+          "tag": "plain_text",
+          "content": "只有第一轮"
+        },
+        "behaviors": [
+          {
+            "type": "open_url",
+            "default_url": "https://octer-ai.github.io/skydive_worker/card/zh.html#first"
+          }
+        ]
+      },
+      {
+        "tag": "button",
+        "type": "default",
+        "width": "fill",
+        "text": {
+          "tag": "plain_text",
+          "content": "两轮都能确认"
+        },
+        "behaviors": [
+          {
+            "type": "open_url",
+            "default_url": "https://octer-ai.github.io/skydive_worker/card/zh.html#both"
+          }
+        ]
+      },
+      {
+        "tag": "button",
+        "type": "default",
+        "width": "fill",
+        "text": {
+          "tag": "plain_text",
+          "content": "两轮都无法确认"
+        },
+        "behaviors": [
+          {
+            "type": "open_url",
+            "default_url": "https://octer-ai.github.io/skydive_worker/card/zh.html#neither"
+          }
+        ]
+      },
+      {
+        "tag": "markdown",
+        "content": "Octer · skydive_worker 模拟演练。选项会打开网页，不会发消息。"
+      }
+    ]
+  }
+}
