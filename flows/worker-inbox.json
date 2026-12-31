@@ -1,0 +1,276 @@
+[
+  {
+    "id": "ef52795c00000001",
+    "type": "tab",
+    "label": "Inbox delivery lab",
+    "disabled": false,
+    "info": "# Is an empty queue proof of delivery?\n\nOpen Debug. Click one Inject node at a time. Compare the last pending counts for the group A and private chat B with the group reply evidence. Each click starts over. No real messages, credentials, files or web requests.\n\nEdit the last Inject string to try your own order (1–16 letters).\n\n- a / b = confirm the group / private reply if pending\n- f = try replying to A, timeout, outcome unknown\n- r = recall A's request\n- d = see A's message ID again\n- x / t = block a reply to the wrong chat / an unmentioned group note\n\nThe switch is for group A only. Even after a retry succeeds, a previous timeout needs investigation. This is an illustration, not a delivery or retry service.\n\nBased on the Octer skydive_worker offline exercise. MIT. AI-assisted. https://github.com/octer-ai/skydive_worker/tree/gh-pages/flows"
+  },
+  {
+    "id": "ef52795c00000002",
+    "type": "inject",
+    "z": "ef52795c00000001",
+    "name": "Receipt, then recall",
+    "x": 147,
+    "y": 110,
+    "wires": [
+      [
+        "ef52795c00000007"
+      ]
+    ],
+    "props": [
+      {
+        "p": "payload"
+      }
+    ],
+    "repeat": "",
+    "crontab": "",
+    "once": false,
+    "onceDelay": 0.1,
+    "topic": "",
+    "payload": "arb",
+    "payloadType": "str"
+  },
+  {
+    "id": "ef52795c00000003",
+    "type": "inject",
+    "z": "ef52795c00000001",
+    "name": "Recall, then reply",
+    "x": 147,
+    "y": 165,
+    "wires": [
+      [
+        "ef52795c00000007"
+      ]
+    ],
+    "props": [
+      {
+        "p": "payload"
+      }
+    ],
+    "repeat": "",
+    "crontab": "",
+    "once": false,
+    "onceDelay": 0.1,
+    "topic": "",
+    "payload": "rab",
+    "payloadType": "str"
+  },
+  {
+    "id": "ef52795c00000004",
+    "type": "inject",
+    "z": "ef52795c00000001",
+    "name": "Timeout, then recall",
+    "x": 147,
+    "y": 220,
+    "wires": [
+      [
+        "ef52795c00000007"
+      ]
+    ],
+    "props": [
+      {
+        "p": "payload"
+      }
+    ],
+    "repeat": "",
+    "crontab": "",
+    "once": false,
+    "onceDelay": 0.1,
+    "topic": "",
+    "payload": "frb",
+    "payloadType": "str"
+  },
+  {
+    "id": "ef52795c00000005",
+    "type": "inject",
+    "z": "ef52795c00000001",
+    "name": "Timeout, then retry",
+    "x": 147,
+    "y": 275,
+    "wires": [
+      [
+        "ef52795c00000007"
+      ]
+    ],
+    "props": [
+      {
+        "p": "payload"
+      }
+    ],
+    "repeat": "",
+    "crontab": "",
+    "once": false,
+    "onceDelay": 0.1,
+    "topic": "",
+    "payload": "fab",
+    "payloadType": "str"
+  },
+  {
+    "id": "ef52795c00000006",
+    "type": "inject",
+    "z": "ef52795c00000001",
+    "name": "Try an order",
+    "x": 147,
+    "y": 330,
+    "wires": [
+      [
+        "ef52795c00000007"
+      ]
+    ],
+    "props": [
+      {
+        "p": "payload"
+      }
+    ],
+    "repeat": "",
+    "crontab": "",
+    "once": false,
+    "onceDelay": 0.1,
+    "topic": "",
+    "payload": "xdftarb",
+    "payloadType": "str"
+  },
+  {
+    "id": "ef52795c00000007",
+    "type": "function",
+    "z": "ef52795c00000001",
+    "name": "Replay inbox",
+    "x": 387,
+    "y": 220,
+    "wires": [
+      [
+        "ef52795c00000008"
+      ]
+    ],
+    "func": "// One synthetic run per input. No flow context, network or real sends.\nconst events = msg.payload;\nif (typeof events !== \"string\" || !/^[abxdfrt]{1,16}$/.test(events)) {\n    node.status({fill:\"red\", shape:\"ring\", text:\"Use 1–16 codes: abxdfrt\"});\n    return null;\n}\nlet a = \"pending\";\nlet b = \"pending\";\nlet receipts = 0;\nlet unknown = 0;\nconst trace = [];\nfunction record(action, outcome) {\n    const queue = [Number(a === \"pending\"), Number(b === \"pending\")];\n    trace.push({action, outcome, a, b, queue});\n}\nrecord(\"\", \"start\");\nfor (const event of events) {\n    let outcome;\n    if (event === \"x\" || event === \"t\") {\n        outcome = \"blocked\"; // wrong chat or unmentioned group context\n    } else if (event === \"d\") {\n        outcome = \"duplicate\"; // same message ID\n    } else if (event === \"r\") {\n        outcome = a === \"recalled\" ? \"unchanged\" : \"removed\";\n        a = \"recalled\"; // recalling a request cannot retract a previous reply\n    } else if ((event === \"b\" ? b : a) !== \"pending\") {\n        outcome = \"skip\"; // guard in the simulated user interface\n    } else if (event === \"f\") {\n        unknown++;\n        outcome = \"timeout\";\n    } else {\n        if (event === \"a\") {\n            receipts++;\n            a = \"answered\";\n        } else {\n            b = \"answered\";\n        }\n        outcome = \"sent\";\n    }\n    record(event, outcome);\n}\n// A later receipt cannot resolve a previous attempt without a shared key.\nconst route = unknown ? \"verify\" : receipts ? \"confirmed\" : \"none\";\nconst pending = trace[trace.length - 1].queue;\nnode.status({fill:unknown ? \"yellow\" : \"blue\",shape:\"dot\",\n    text:events + \"  A/B \" + pending.join(\"/\") + \"  \" + route});\nmsg.payload = {events, route, pending, groupReceipts:receipts,\n    groupTimeouts:unknown, trace};\nreturn msg;\n",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": []
+  },
+  {
+    "id": "ef52795c00000008",
+    "type": "switch",
+    "z": "ef52795c00000001",
+    "name": "Group evidence",
+    "x": 595,
+    "y": 220,
+    "wires": [
+      [
+        "ef52795c00000009"
+      ],
+      [
+        "ef52795c0000000a"
+      ],
+      [
+        "ef52795c0000000b"
+      ]
+    ],
+    "property": "payload.route",
+    "propertyType": "msg",
+    "rules": [
+      {
+        "t": "eq",
+        "v": "confirmed",
+        "vt": "str"
+      },
+      {
+        "t": "eq",
+        "v": "none",
+        "vt": "str"
+      },
+      {
+        "t": "eq",
+        "v": "verify",
+        "vt": "str"
+      }
+    ],
+    "checkall": "false",
+    "repair": false,
+    "outputs": 3
+  },
+  {
+    "id": "ef52795c00000009",
+    "type": "debug",
+    "z": "ef52795c00000001",
+    "name": "Confirmed",
+    "x": 825,
+    "y": 143,
+    "wires": [],
+    "active": true,
+    "tosidebar": true,
+    "console": false,
+    "tostatus": false,
+    "complete": "payload",
+    "targetType": "msg",
+    "statusVal": "",
+    "statusType": "auto"
+  },
+  {
+    "id": "ef52795c0000000a",
+    "type": "debug",
+    "z": "ef52795c00000001",
+    "name": "No send attempt",
+    "x": 825,
+    "y": 220,
+    "wires": [],
+    "active": true,
+    "tosidebar": true,
+    "console": false,
+    "tostatus": false,
+    "complete": "payload",
+    "targetType": "msg",
+    "statusVal": "",
+    "statusType": "auto"
+  },
+  {
+    "id": "ef52795c0000000b",
+    "type": "debug",
+    "z": "ef52795c00000001",
+    "name": "Verify timeout",
+    "x": 825,
+    "y": 297,
+    "wires": [],
+    "active": true,
+    "tosidebar": true,
+    "console": false,
+    "tostatus": false,
+    "complete": "payload",
+    "targetType": "msg",
+    "statusVal": "",
+    "statusType": "auto"
+  },
+  {
+    "id": "ef52795c0000000c",
+    "type": "comment",
+    "z": "ef52795c00000001",
+    "name": "1 · Click an input",
+    "x": 135,
+    "y": 44,
+    "wires": [],
+    "info": "# Is an empty queue proof of delivery?\n\nOpen Debug. Click one Inject node at a time. Compare the last pending counts for the group A and private chat B with the group reply evidence. Each click starts over. No real messages, credentials, files or web requests.\n\nEdit the last Inject string to try your own order (1–16 letters).\n\n- a / b = confirm the group / private reply if pending\n- f = try replying to A, timeout, outcome unknown\n- r = recall A's request\n- d = see A's message ID again\n- x / t = block a reply to the wrong chat / an unmentioned group note\n\nThe switch is for group A only. Even after a retry succeeds, a previous timeout needs investigation. This is an illustration, not a delivery or retry service.\n\nBased on the Octer skydive_worker offline exercise. MIT. AI-assisted. https://github.com/octer-ai/skydive_worker/tree/gh-pages/flows"
+  },
+  {
+    "id": "ef52795c0000000d",
+    "type": "comment",
+    "z": "ef52795c00000001",
+    "name": "2 · Trace two chats",
+    "x": 409,
+    "y": 44,
+    "wires": [],
+    "info": "All inputs start with A and B pending."
+  },
+  {
+    "id": "ef52795c0000000e",
+    "type": "comment",
+    "z": "ef52795c00000001",
+    "name": "3 · Check Debug → payload.trace",
+    "x": 775,
+    "y": 44,
+    "wires": [],
+    "info": "Compare arb, rab, frb and fab. They end at [0,0]."
+  }
+]

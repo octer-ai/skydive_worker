@@ -44,6 +44,12 @@ input{width:100%;padding:8px}footer{border-top:1px solid #d2dcd4;padding-top:14p
 #pair p{margin:10px 0}#pair small{display:block;margin-top:12px}
 #pairStatus{color:#006c54;margin-left:14px;font-size:14px}
 #pairLink:not([hidden]){display:inline-block;background:#006855;color:white;padding:9px 14px;border-radius:8px;text-decoration:none}
+#buckets{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+#buckets a{display:block;background:#e5f2eb;color:#184936;padding:12px;border-radius:10px;font-size:15px}
+#buckets a:last-child{background:#fff0d7;color:#6b4504}
+#buckets b{display:block;font-size:23px}
+#helpOrder{font-size:15px}
+@media(max-width:490px){#buckets{grid-template-columns:1fr}}
 </style>
 <main>
 <header><a href="https://github.com/octer-ai/skydive_worker"><img src="../media/mark.svg" alt="">Octer / skydive_worker</a><nav><a id="demo" href="../"></a><a href="https://github.com/octer-ai/skydive_worker/tree/gh-pages/lab">GitHub ↗</a><a id="lang"></a></nav></header>
@@ -68,7 +74,12 @@ input{width:100%;padding:8px}footer{border-top:1px solid #d2dcd4;padding-top:14p
 <details id="orders"><summary id="question"></summary><p id="setup"></p>
 <label for="predicted" id="guess"></label><select id="predicted"><option value="">—</option></select>
 <button id="sweep" class="primary" disabled></button>
-<p id="report" role="status"></p><p hidden id="compare"><a id="first" target="_blank" rel="noopener"></a><a id="second" target="_blank" rel="noopener"></a></p>
+<p id="report" role="status"></p><section id="breakdown" hidden>
+<strong id="evidence"></strong>
+<div id="buckets"></div><p id="helpOrder"></p>
+</section>
+<p><a id="flowLink" href="../flows/worker-inbox.json" download>Node-RED JSON</a> · <a id="guideLink" href="https://github.com/octer-ai/skydive_worker/tree/gh-pages/flows">Instructions</a></p>
+<p hidden id="compare"><a id="first" target="_blank" rel="noopener"></a><a id="second" target="_blank" rel="noopener"></a></p>
 <p><small id="scope"></small></p>
 <a id="dataset" href="orders.db" download></a><a id="explore" target="_blank" rel="noopener"></a><a id="method" href="https://github.com/octer-ai/skydive_worker/tree/gh-pages/lab#120-orders"></a></details>
 <details id="agent"><summary id="ask"></summary><p id="askinfo"></p><code id="prompt"></code><p id="fallback"></p></details>
@@ -77,6 +88,6 @@ input{width:100%;padding:8px}footer{border-top:1px solid #d2dcd4;padding-top:14p
 </main>
 <script src="ui.js?v=6"></script>
 <script src="pair.js"></script>
-<script src="orders.js"></script>
+<script src="orders.js?v=2"></script>
 <script src="agent.js"></script>
 </html>

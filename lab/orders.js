@@ -20,6 +20,14 @@
  for (const n of [0,40,60,120]) choices.add(new Option(n,n))
  button.disabled=true
  choices.onchange=()=>button.disabled=choices.value===''
+ text('flowLink','Download Node-RED flow ↓','下载 Node-RED 流程 ↓')
+ text('guideLink','Import instructions','导入步骤')
+ text('evidence','What happened to the group reply? Pick a case to replay.','群里究竟发生了什么？选一组再复跑。')
+ text('helpOrder','A later receipt confirms one attempt. Without a shared key it cannot settle an earlier timeout. Each link opens one example. Select Replay to run it.','后一次成功的回执只能确认那次发送。没有共用的幂等键，第一次超时是否送达仍要核对。点任意组打开一个例子，再点复现。')
+ const labels=[
+  tr('No group send','没有尝试群回复'),tr('Receipt only','只有回执'),
+  tr('Timeout only','只有超时'),tr('Timeout then receipt','超时后又收到回执')
+ ]
  let engine, limit
  function stop(){
   clearTimeout(limit)
@@ -35,9 +43,11 @@
  }
  button.onclick=()=>{
   if(engine||!choices.value)return
+  const sets=labels.map(()=>[])
   let i=0,empty=0,both=0,timeout=0
   button.disabled=choices.disabled=true
   $('compare').hidden=true
+  $('breakdown').hidden=true
   text('report','Starting a separate Python engine…','正在启动独立 Python 运行环境…')
   try { engine=new Worker('engine.js') }catch{fail();return}
   const active=engine
@@ -54,7 +64,9 @@
    if(last.queue.every(n=>n===0))empty++
    const sent=new Set(rows.filter(r=>r.outcome==='sent').map(r=>r.action))
    if(sent.has('a')&&sent.has('b'))both++
-   if(rows.some(r=>r.outcome==='timeout'))timeout++
+   const unresolved=rows.some(r=>r.outcome==='timeout')
+   if(unresolved)timeout++
+   sets[Number(sent.has('a'))+2*Number(unresolved)].push(cases[i])
    i++
    if(i<cases.length){status.textContent=i+' / '+cases.length;next();return}
    stop()
@@ -63,6 +75,17 @@
    status.textContent=feedback+tr(
     empty+' runs ended empty. Both chats got a simulated reply in '+both+'. A group reply sent before recall still counts. Recall first and the simulator skips that reply. The timeout actually ran in '+timeout+' orders.',
     empty+' 种顺序最后都没有待回复，两个会话都发过模拟回复的有 '+both+' 种。先发再撤，发送记录还在。先撤再发，模拟器会跳过发送。真正执行了超时模拟的有 '+timeout+' 种。')
+   $('buckets').replaceChildren(...sets.map((group,k)=>{
+    const link=document.createElement('a')
+    link.href='?lang='+tr('en','zh')+'#'+group[0]
+    link.target='_blank'
+    link.rel='noopener'
+    const count=document.createElement('b')
+    count.textContent=group.length+' / 120'
+    link.append(count,labels[k]+' ↗')
+    return link
+   }))
+   $('breakdown').hidden=false
    $('compare').hidden=false
   }
   next()
