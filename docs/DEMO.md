@@ -14,6 +14,10 @@ https://github.com/user-attachments/assets/1747b48d-72d7-4c16-9e68-9cac5db12da8
 
 ### Run a team exercise · 团队练习
 
+**[Lead a three-minute team round](https://octer-ai.github.io/skydive_worker/team/)** · Project the questions at 00:38, 00:55, 01:47 and 02:08. Choose privately, then show your phone cards together. The page collects no votes. [Download the meeting kit](https://octer-ai.github.io/skydive_worker/team/Worker-Team.zip) for offline facilitation or remote QuizParty import.
+
+**[三分钟团队亮牌](https://octer-ai.github.io/skydive_worker/team/zh.html)** · 在实录的 00:38、00:55、01:47 和 02:08 暂停并投屏出题。同事先独立选择，再同时举起手机，页面不收集投票。[会议包](https://octer-ai.github.io/skydive_worker/team/Worker-Team.zip)可离线投屏，也可把题目导入 QuizParty。
+
 **[Take over at 00:55 on your phone](https://octer-ai.github.io/skydive_worker/pocket/#changed.Mia.en)**. Mia just changed the date. Deliver her revised cut, then choose **Pass this shift** so someone else can finish Ben’s quote. The link carries the simulation step, active fictional chat and language. Your teammate gets a separate copy.
 
 **[在手机上接手 00:55 的任务](https://octer-ai.github.io/skydive_worker/pocket/#changed.Mia.zh)**。Mia 刚改了日期。交付新版后点「交给同事」，让另一个人完成 Ben 的比价。链接只带演练步骤、当前模拟会话和语言，对方可以独立练习。
