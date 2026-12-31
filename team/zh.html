@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="zh"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>两段对话，谁还在等回复？ · Octer skydive_worker</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f7f7f1;color:#173b35;font:17px/1.5 system-ui,sans-serif}main{max-width:1160px;margin:auto;padding:0 4vw 32px}
+nav,footer,.actions{display:flex;align-items:center;gap:12px 20px;flex-wrap:wrap}nav{justify-content:space-between;border-bottom:1px solid #b5c6bc;padding:18px 0}
+a{color:#07594d;text-underline-offset:4px}nav a:first-child{font-weight:730;text-decoration:none}
+header{display:grid;grid-template-columns:minmax(0,1fr) 26%;gap:5%;align-items:center;padding:5vh 0}
+h1,h2,p{margin:0 0 15px}h1{font-size:clamp(36px,5vw,66px);line-height:1.11;letter-spacing:-.04em;text-wrap:balance}h2{font-size:clamp(24px,3.3vw,43px);line-height:1.25;text-wrap:balance}
+p{max-width:61ch}small{display:block;font-size:14px;color:#526c64}img{width:100%;display:block;border-radius:14px}aside{text-align:center;font-weight:700}aside a{display:block;margin-top:8px;font-size:15px}
+button,.cta{font:inherit;font-weight:680;padding:12px 18px;border-radius:10px;background:#00594d;color:white;border:0;cursor:pointer;text-decoration:none;display:inline-block}button:disabled{opacity:.5}button:focus-visible,a:focus-visible{outline:4px solid #d69030;outline-offset:4px}
+.actions{margin:17px 0}.over{color:#256950;font:700 15px/1.5 ui-monospace,monospace;margin:16px 0;letter-spacing:.025em}
+h3{margin:0;font-size:21px}details,footer{border-top:1px solid #b5c6bc;padding:16px 0}summary{cursor:pointer;font-weight:680}details p{margin-top:15px}
+#choices{display:grid;gap:10px;margin:21px 0}.line{border:2px solid transparent;background:white;border-radius:12px;display:flex;align-items:center;padding:12px;gap:14px;font-size:clamp(18px,2vw,27px);font-weight:540}
+.mark{border-radius:9px;display:inline-grid;place-content:center;min-width:2.15em;height:2.15em;color:#fff;font-weight:760;font-size:1em}
+.a{background:#2540a3}.b{background:#b23817}.c{background:#006553}
+.right{border-color:#126349;background:#daf4df}#why{padding:12px 16px;border-left:5px solid #0b6d55;background:#e8f1e0;font-size:1.12em}
+#options{display:flex;gap:12px}#options button{font-size:clamp(30px,8vw,64px);flex:1;min-height:20vh}#options [aria-pressed=true]{outline:4px solid #173b35;outline-offset:3px}
+#phone{max-width:560px;margin:7vh auto}#show{width:100%;margin:22px auto 18px}#face{position:fixed;inset:0;border-radius:0;font-size:min(66vw,72dvh);line-height:1.05;display:grid;place-items:center;width:100%;height:100dvh}#face span{position:absolute;bottom:5%;font-size:17px}#end{padding:6vh 0}.sub{color:#165248;background:#dae6df}
+[hidden]{display:none!important}@media(max-width:720px){header{display:block;padding:18px 0}aside{max-width:180px;margin:18px auto}#round:not([hidden])~aside img{display:none}h2{font-size:25px}nav{font-size:15px}.line{padding:8px;gap:10px}footer{font-size:15px}}
+</style>
+<main>
+<nav><a href="https://github.com/octer-ai/skydive_worker">Octer / skydive_worker</a><a id="language" href="index.html">English</a></nav>
+<div id="host">
+<header id="stage"><div id="welcome">
+<div class="over">4 轮 · 3 分钟</div><h1>两段对话，谁还在等回复？</h1>
+<p>主持人投屏，其他人扫码进入答题卡，先各自选 A、B 或 C。喊完三二一，一起举起手机，再揭晓 Peter 的做法。</p>
+<div class="actions"><button id="start">开始第 1 轮 →</button><a href="https://octer-ai.github.io/skydive_worker/watch/zh/" target="_blank" rel="noopener">看 30 秒短片 ↗</a></div>
+<small>本页不收集姓名、不上传选择，也不自动统计。离线时用手势 1、2、3 代替手机。演示使用虚构会话。</small>
+</div>
+<section id="round" hidden>
+<div class="over" id="where"></div>
+<h2 id="question" tabindex="-1"></h2><div id="choices"></div>
+<div id="why" role="status" hidden></div>
+<div class="actions"><button id="go"></button><button class="sub" id="back"></button></div>
+</section>
+<aside><img alt="扫码领取答题卡" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAXEAAAFxAQAAAACt/KUJAAADjklEQVR4nO1bQY6cMBCs9hCBlAPc9sj8hPlJngK8LPCE/ACOuY1voB22o24zu9JEAkZJWEe4DrseXFpZeN2uru4hxjOozVN0IPCXYVbmHxH4yzAr848I/GWYlflHBP4yzMr8IwJ/w/ux5HC2yTQPKGIiuvQ0PyFKPvhPwAT+P3g/MQsaYIzkY9EB04lRNkgHkE5e/+Tvb4d5gntg/kREFZAyvwFl02fxjYmrmSQnbt/1bIY5NN8SnRhoC7bxG2TQJ5+5nnWYQ/NTvgFMl/ljXXafu551mGPyT8wu+p0m0vsrHo0ERjfLzJ3f6z8Yf1QFeIFNphMT12ebgJiqVq4tEYpE2Z7r2Q5zMH4kP9K7KWXH+A0MdHaMCIy2z2K50PZbjwn8DflXMhGhJspZwiDmY4W65CsmA9SSiH3wn4AJ/L//flJRgySX1Bixu78ExE2fD7JxaIuQf3nx/wnNhed8Ob+K8EApA5Dmy4glI1MFIpQqnJdlmD34qSUDqopWTxPTpc9iVqHo4uF74hzimxf7ZVPdHQl6qg+5S60mzgBEgaj1Mey3nidgDqkPB1HvKFqKb19EH8Imp1fSDYsHlif9Tusxgb/JPzROFjq9Abm/BO05HcT4rS/3J+F9+qM3uEv5NrvxsQwq5CxhUAeKoDf80BuR/GqLnuKJqGopc8YU+kyEokr9HdfzBMwxz9eN7udLnjRSWOG7ryH3WDGfwXC+/PAPo/v5isQ21MKK+r2SkU2EsqY86EOf/EMmlFWbwcnC7l6e7DNV+Ci6czL4GB/MEflWypRctQVLPJz9Q3EQSwmDE3GoL/tW/5qIqBT/EJIduzBIXFPuEmcxOvZcz2aYI/JTHvV8nW2q50vrlbpNnU3mjQv1L6/0BhNK8edFZgB9PpzE5hV/YzQSGLvgR/mjN+wLAwTkP3B6NUD77Tp+fTUq6DVCooANesMn/xDONnTZVttnP+V5/b25vgxuK9njeH64fBkOs0lYNuI+3ePhTQphzo0K+bJv/b0xv+ltZRN1gIsOkIusDv2ifvb3WtcvKm6GBsaztk5Jx2/o3/AwflpV71JN1kapCu8nLuRfXt53sah3cePnftHc9UfdNYl/9685dH9vap3fm1+d0VG0miYTN7Chn83H/l5IdbJ13/ZiuuQsO+gKzTuuZzvMwfgUvm/+X+2XCfxFmOXp3xD4yzAr848I/GWYlflHBD4W8Qv+w8mOGoFp+wAAAABJRU5ErkJggg==">扫码领取答题卡<a id="phoneLink" href="#phone" target="_blank" rel="noopener">打开手机答题卡 ↗</a></aside>
+</header>
+<section id="end" hidden><div class="over">04 / 04</div><h2 id="finished" tabindex="-1"></h2><p id="reflect"></p>
+<div class="actions"><a class="cta" href="https://octer-ai.github.io/skydive_worker/native/#zh">在 Mac 上试用 →</a><button id="again" class="sub"></button></div>
+<a href="https://github.com/octer-ai/skydive_worker/blob/main/docs/DEMO.md">查看 Mac 实录时间线 ↗</a></section>
+<details><summary>远程团队怎么参加？</summary><p>在 QuizParty 选择 Host，再点 Import 导入文件，选中题目开局。仅向同组同事分享房间码，并使用化名。第三方网站通过 WebRTC 和公共信令服务建立连接。若连不上，改用共享屏幕和手机亮牌。</p><div class="actions"><a href="worker-zh.quizparty.json" download>下载这 4 道题 ↓</a><a href="https://arvindfroi.github.io/quizparty/" target="_blank" rel="noopener">QuizParty ↗</a></div></details>
+<footer><a href="https://octer-ai.github.io/skydive_worker/desk/?tour=1&amp;lang=zh">用浏览器体验工作台 →</a><a href="https://octer-ai.github.io/skydive_worker/team/Worker-Team.zip" download>下载会议包 ↓</a></footer>
+</div>
+<section id="phone" hidden><h1>选一张答题卡</h1><p>选择只留在手机上，等主持人倒数。</p>
+<div id="options"><button class="a" aria-pressed="false">A</button><button class="b" aria-pressed="false">B</button><button class="c" aria-pressed="false">C</button></div>
+<button id="show" disabled></button><small>每轮重新选择。</small>
+<button id="face" hidden><strong id="letter"></strong><span id="next"></span></button>
+<div class="actions"><a href="#">主持人视图</a></div></section>
+</main>
+<script>
+const rounds=[["00:38", "Peter 正在给 Mia 剪片，Ben 突然来问午餐报价。工作台上该留下什么？", ["用比价任务覆盖剪片任务", "保留两项待办，各自记清原会话", "让 Ben 明天再来问"], 1, "00:46，Peter 先回应 Ben，单独记下待办，再回去剪片。换成你的团队，哪件事最容易漏掉？"], ["00:55", "Mia 把活动从 9 月 12 日改到 19 日，只要新版 MP4。接下来该改什么？", ["两项任务的日期都改", "把两个版本都发给 Mia 对比", "换片尾，导出后核对成片"], 2, "01:16，绿色片尾换掉了紫色片尾。Ben 的比价仍然保留。交片前，你还会再核对什么？"], ["01:47", "为了下次剪片，哪句话值得写进自进化记忆？", ["交付前按最新要求核对导出文件的最后一帧", "以后片尾日期都用 9 月 19 日", "保存两段私聊全文"], 0, "留下可复用的检查方法和适用场景。日期只属于这次任务。你的团队明天能复用哪条经验？"], ["02:08", "Mia 已收到新版视频。比价结果是选 Pine 能省 39.20 美元，还剩什么事？", ["把两件事都勾选完成", "回到 Ben 的会话反馈，核对送达", "把报价发给 Mia，请她转告"], 1, "02:30，Peter 向 Ben 反馈了差价。02:33，两项任务才都勾选完成。你的团队会怎样确认交付？"]]
+const $=id=>document.getElementById(id), tr=(a,b)=>document.documentElement.lang==='zh'?b:a
+const letters='ABC'
+let n=0,revealed=false,pick=null
+function draw(){
+ $('welcome').hidden=n!==0;$('stage').hidden=n>4;$('round').hidden=n===0||n>4;$('end').hidden=n<=4
+ if(n===0){$('start').focus({preventScroll:true});return}
+ if(n>4){$('finished').focus();return}
+ const [time,q,opts,key,reason]=rounds[n-1]
+ $('where').textContent='0'+n+' / 04   ·   '+time
+ $('question').textContent=q
+ $('choices').replaceChildren(...opts.map((s,i)=>{
+  const row=document.createElement('div'),mark=document.createElement('span')
+  const match=revealed&&key===i
+  row.className=match?'line right':'line'
+  mark.className='mark '+letters[i].toLowerCase();mark.textContent=letters[i]
+  row.append(mark,document.createTextNode(s+(match?' ✓':'')));return row
+ }))
+ $('why').hidden=!revealed;$('why').textContent=revealed?reason:''
+ $('go').textContent=revealed?(n===4?tr('Wrap up','完成复盘'):tr('Next round','下一轮')):tr('Reveal the answer','揭晓答案')
+ $('back').textContent=tr('Back','返回')
+ $('question').focus({preventScroll:true});window.scrollTo(0,0)
+}
+$('start').onclick=()=>{n=1;revealed=false;draw()}
+$('go').onclick=()=>{if(revealed)n++;revealed=!revealed;draw()}
+$('back').onclick=()=>{if(!revealed)n--;revealed=false;draw()}
+$('again').onclick=()=>{n=0;draw()}
+$('again').textContent=tr('Start over','回到开头')
+$('finished').textContent=tr('Two replies. One reusable check.','两份交付，一条能复用的经验。')
+$('reflect').textContent=tr('Mia got the new cut. Ben got the numbers. Peter saved a check for the next video. Which step split your team’s vote? Try that handoff on the Mac.','Mia 收到新版视频，Ben 收到比价结果。Peter 留下了下次验片的方法。哪一轮分歧最大？试着在 Mac 上交接一次。')
+const cards=[...$('options').children]
+function choose(i){pick=i;cards.forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)));$('show').disabled=i===null}
+cards.forEach((b,i)=>b.onclick=()=>choose(i))
+$('show').textContent=tr('Show my card','亮牌')
+$('next').textContent=tr('Tap for next round','轻点开始下一轮')
+$('show').onclick=()=>{if(pick===null)return;$('letter').textContent=letters[pick];$('face').className=letters[pick].toLowerCase();$('face').hidden=false;$('face').focus()}
+$('face').onclick=()=>{choose(null);$('face').hidden=true;cards[0].focus()}
+function route(){
+ const phone=location.hash==='#phone'
+ $('host').hidden=phone;$('phone').hidden=!phone
+ $('language').hash=phone?'phone':''
+ choose(null);$('face').hidden=true
+}
+window.addEventListener('hashchange',route);route()
+</script></html>

@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Two chats. Who’s still waiting? · Octer skydive_worker</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f7f7f1;color:#173b35;font:17px/1.5 system-ui,sans-serif}main{max-width:1160px;margin:auto;padding:0 4vw 32px}
+nav,footer,.actions{display:flex;align-items:center;gap:12px 20px;flex-wrap:wrap}nav{justify-content:space-between;border-bottom:1px solid #b5c6bc;padding:18px 0}
+a{color:#07594d;text-underline-offset:4px}nav a:first-child{font-weight:730;text-decoration:none}
+header{display:grid;grid-template-columns:minmax(0,1fr) 26%;gap:5%;align-items:center;padding:5vh 0}
+h1,h2,p{margin:0 0 15px}h1{font-size:clamp(36px,5vw,66px);line-height:1.11;letter-spacing:-.04em;text-wrap:balance}h2{font-size:clamp(24px,3.3vw,43px);line-height:1.25;text-wrap:balance}
+p{max-width:61ch}small{display:block;font-size:14px;color:#526c64}img{width:100%;display:block;border-radius:14px}aside{text-align:center;font-weight:700}aside a{display:block;margin-top:8px;font-size:15px}
+button,.cta{font:inherit;font-weight:680;padding:12px 18px;border-radius:10px;background:#00594d;color:white;border:0;cursor:pointer;text-decoration:none;display:inline-block}button:disabled{opacity:.5}button:focus-visible,a:focus-visible{outline:4px solid #d69030;outline-offset:4px}
+.actions{margin:17px 0}.over{color:#256950;font:700 15px/1.5 ui-monospace,monospace;margin:16px 0;letter-spacing:.025em}
+h3{margin:0;font-size:21px}details,footer{border-top:1px solid #b5c6bc;padding:16px 0}summary{cursor:pointer;font-weight:680}details p{margin-top:15px}
+#choices{display:grid;gap:10px;margin:21px 0}.line{border:2px solid transparent;background:white;border-radius:12px;display:flex;align-items:center;padding:12px;gap:14px;font-size:clamp(18px,2vw,27px);font-weight:540}
+.mark{border-radius:9px;display:inline-grid;place-content:center;min-width:2.15em;height:2.15em;color:#fff;font-weight:760;font-size:1em}
+.a{background:#2540a3}.b{background:#b23817}.c{background:#006553}
+.right{border-color:#126349;background:#daf4df}#why{padding:12px 16px;border-left:5px solid #0b6d55;background:#e8f1e0;font-size:1.12em}
+#options{display:flex;gap:12px}#options button{font-size:clamp(30px,8vw,64px);flex:1;min-height:20vh}#options [aria-pressed=true]{outline:4px solid #173b35;outline-offset:3px}
+#phone{max-width:560px;margin:7vh auto}#show{width:100%;margin:22px auto 18px}#face{position:fixed;inset:0;border-radius:0;font-size:min(66vw,72dvh);line-height:1.05;display:grid;place-items:center;width:100%;height:100dvh}#face span{position:absolute;bottom:5%;font-size:17px}#end{padding:6vh 0}.sub{color:#165248;background:#dae6df}
+[hidden]{display:none!important}@media(max-width:720px){header{display:block;padding:18px 0}aside{max-width:180px;margin:18px auto}#round:not([hidden])~aside img{display:none}h2{font-size:25px}nav{font-size:15px}.line{padding:8px;gap:10px}footer{font-size:15px}}
+</style>
+<main>
+<nav><a href="https://github.com/octer-ai/skydive_worker">Octer / skydive_worker</a><a id="language" href="zh.html">中文</a></nav>
+<div id="host">
+<header id="stage"><div id="welcome">
+<div class="over">4 rounds · 3 minutes</div><h1>Two chats. Who’s still waiting?</h1>
+<p>Project this page. Everyone else scans the code and picks A, B or C in private. Count down together, show your phones, then reveal what Peter did.</p>
+<div class="actions"><button id="start">Start round 1 →</button><a href="https://octer-ai.github.io/skydive_worker/watch/" target="_blank" rel="noopener">Watch the 30s clip ↗</a></div>
+<small>No names or votes are sent. There is no automatic count. Use fingers 1, 2, 3 if you’re offline. The demo uses fictional chats.</small>
+</div>
+<section id="round" hidden>
+<div class="over" id="where"></div>
+<h2 id="question" tabindex="-1"></h2><div id="choices"></div>
+<div id="why" role="status" hidden></div>
+<div class="actions"><button id="go"></button><button class="sub" id="back"></button></div>
+</section>
+<aside><img alt="Scan to get a card" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAXEAAAFxAQAAAACt/KUJAAADTElEQVR4nO1bQY7bMAwcKls4QA/aW4/OT5x9mZ2Xrf2E/iD5gX0okAB2WJCSk90UsBMUzaow5xLBJBaCaYrDoZYYj2DnHnIHzH8absZ+C/Ofhpux38L8p+Fm7Lcw/2m4GfstzP+O99NRwEYfUdVsujWYiLYHWg/RuL76PwBn/v/g/WQsqGXJBBTNK0DMFfJWF8zc/s3fvx/uAd8F+w9EVAHdenDgqin4qI8bepWfS+olu//l+hMDxV4jiLKW/Pra/czALdx/dcalWlFVNPnxa/czB7cw/5fws5K2uQFOBMQOmoEdhfySJ91z9uPM/473c9Kc2gJZTxz44eBAXCMSRQqFzN7nV39v4I9oMz6Duc51ASD/ZGau7PufhnuGfxebrI3vyEESzXcvEkph+NH0zP08ALfI/DquJJsKWZ7BVRG7rZL3nntAGzHt0Sy/kohvdtK2axQxpO1aMTNRof0ycX2IRDG1780tMb/aUK2KvQodmmhHbcSQXxaWX4nxDWh0JK2kbAWFirmVjkxC6Y1vJBSvHjEofdA3/KcnXI0ao9WvFPrl7scvYRdvRYvVQLx7R0egMwH5gQASH98meZ67RdYvSJEqea96lCDmF6R+BX5o/Vc68fXH1UBAU7RCFAUdSeKVom+IoqjS/fP28wDcEv07H8uWCIlh7JWF+tXkrFQfB9OjUuqXQeO8UqeTexUSofMUOSHLGsYPk6pfEFljVDMK6chCokXpQyqa8cPU8itvQ1pFhs9BqgodtPXLKeXXKsiGgQ3KeRiOQd57DeU145Ksv4vzz04ysGyIAvGIMhTTNswrqYLph+nFt5BEk/HJFp1XYt+MY8rG5ilJ6b196LYCn+c60AzWg1Fh+mGi8+X+g6yBi2IvxN7qV3r3e33kGw2thRaWOl9WF6tfac2/BPG2oSyv1w6zcdSiMH6Y1P1e6OByJxelxgieiMYb2k/cz91wy7x/eMHwApRb8p0MUcq3Q3783oOEH66PKe7fLTtep+zsCMV+4/tvZ6DJf/oTgXfvdaL7d4uuXzxOk6NaWISqZfUrQb0XcqlG+i9Z+XiRI1eGL42Y6b1JxIvs/83/q/PQmf8k3LT5D5j/NNyM/RbmPw03Y7+F+WMSvwHrpWC3nPLHkAAAAABJRU5ErkJggg==">Scan to get a card<a id="phoneLink" href="#phone" target="_blank" rel="noopener">Open a phone card ↗</a></aside>
+</header>
+<section id="end" hidden><div class="over">04 / 04</div><h2 id="finished" tabindex="-1"></h2><p id="reflect"></p>
+<div class="actions"><a class="cta" href="https://octer-ai.github.io/skydive_worker/native/#en">Try the Mac desk →</a><button id="again" class="sub"></button></div>
+<a href="https://github.com/octer-ai/skydive_worker/blob/main/docs/DEMO.md">Compare with the full Mac recording ↗</a></section>
+<details><summary>Playing remotely?</summary><p>In QuizParty, choose Host, then Import. Open this file and host the quiz. Share the PIN only with your group and use aliases. QuizParty is a separate site using WebRTC and a public signaling service. If it cannot connect, share this screen and use the cards instead.</p><div class="actions"><a href="worker-en.quizparty.json" download>Download the four questions ↓</a><a href="https://arvindfroi.github.io/quizparty/" target="_blank" rel="noopener">QuizParty ↗</a></div></details>
+<footer><a href="https://octer-ai.github.io/skydive_worker/desk/?tour=1&amp;lang=en">Try the workbench in a browser →</a><a href="https://octer-ai.github.io/skydive_worker/team/Worker-Team.zip" download>Download for a meeting ↓</a></footer>
+</div>
+<section id="phone" hidden><h1>Choose a card</h1><p>Your pick stays on this phone. Wait for the countdown.</p>
+<div id="options"><button class="a" aria-pressed="false">A</button><button class="b" aria-pressed="false">B</button><button class="c" aria-pressed="false">C</button></div>
+<button id="show" disabled></button><small>Each round starts with a new pick.</small>
+<button id="face" hidden><strong id="letter"></strong><span id="next"></span></button>
+<div class="actions"><a href="#">Presenter view</a></div></section>
+</main>
+<script>
+const rounds=[["00:38", "Peter is editing Mia’s video. Ben asks for a lunch quote. What goes on the desk?", ["Replace the video task", "Keep two tasks, each with its own chat", "Ask Ben to try again tomorrow"], 1, "At 00:46 Peter acknowledges Ben, logs a separate to-do and returns to the edit. Which task could your team lose here?"], ["00:55", "Mia moves the event from Sep 12 to Sep 19. Only the revised MP4 is wanted. What changes?", ["Move both deadlines", "Send both versions for comparison", "Replace the end card and check the export"], 2, "At 01:16 the green end card replaces the purple one. Ben’s quote stays open. What would you recheck before sending?"], ["01:47", "Which lesson belongs in Self-Evolving Memory for the next video?", ["Check the exported last frame against the latest brief", "Use Sep 19 on future end cards", "Keep copies of both private chats"], 0, "Keep a repeatable check with its use case. A date belongs to this job. What check could your team reuse tomorrow?"], ["02:08", "Mia has her revised video. The quote says Pine saves $39.20. What is left?", ["Mark both jobs done", "Reply in Ben’s chat and verify delivery", "Send the quote to Mia for forwarding"], 1, "At 02:30 Peter reports the savings to Ben. Both tasks are checked off at 02:33. What counts as delivery on your team?"]]
+const $=id=>document.getElementById(id), tr=(a,b)=>document.documentElement.lang==='zh'?b:a
+const letters='ABC'
+let n=0,revealed=false,pick=null
+function draw(){
+ $('welcome').hidden=n!==0;$('stage').hidden=n>4;$('round').hidden=n===0||n>4;$('end').hidden=n<=4
+ if(n===0){$('start').focus({preventScroll:true});return}
+ if(n>4){$('finished').focus();return}
+ const [time,q,opts,key,reason]=rounds[n-1]
+ $('where').textContent='0'+n+' / 04   ·   '+time
+ $('question').textContent=q
+ $('choices').replaceChildren(...opts.map((s,i)=>{
+  const row=document.createElement('div'),mark=document.createElement('span')
+  const match=revealed&&key===i
+  row.className=match?'line right':'line'
+  mark.className='mark '+letters[i].toLowerCase();mark.textContent=letters[i]
+  row.append(mark,document.createTextNode(s+(match?' ✓':'')));return row
+ }))
+ $('why').hidden=!revealed;$('why').textContent=revealed?reason:''
+ $('go').textContent=revealed?(n===4?tr('Wrap up','完成复盘'):tr('Next round','下一轮')):tr('Reveal the answer','揭晓答案')
+ $('back').textContent=tr('Back','返回')
+ $('question').focus({preventScroll:true});window.scrollTo(0,0)
+}
+$('start').onclick=()=>{n=1;revealed=false;draw()}
+$('go').onclick=()=>{if(revealed)n++;revealed=!revealed;draw()}
+$('back').onclick=()=>{if(!revealed)n--;revealed=false;draw()}
+$('again').onclick=()=>{n=0;draw()}
+$('again').textContent=tr('Start over','回到开头')
+$('finished').textContent=tr('Two replies. One reusable check.','两份交付，一条能复用的经验。')
+$('reflect').textContent=tr('Mia got the new cut. Ben got the numbers. Peter saved a check for the next video. Which step split your team’s vote? Try that handoff on the Mac.','Mia 收到新版视频，Ben 收到比价结果。Peter 留下了下次验片的方法。哪一轮分歧最大？试着在 Mac 上交接一次。')
+const cards=[...$('options').children]
+function choose(i){pick=i;cards.forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)));$('show').disabled=i===null}
+cards.forEach((b,i)=>b.onclick=()=>choose(i))
+$('show').textContent=tr('Show my card','亮牌')
+$('next').textContent=tr('Tap for next round','轻点开始下一轮')
+$('show').onclick=()=>{if(pick===null)return;$('letter').textContent=letters[pick];$('face').className=letters[pick].toLowerCase();$('face').hidden=false;$('face').focus()}
+$('face').onclick=()=>{choose(null);$('face').hidden=true;cards[0].focus()}
+function route(){
+ const phone=location.hash==='#phone'
+ $('host').hidden=phone;$('phone').hidden=!phone
+ $('language').hash=phone?'phone':''
+ choose(null);$('face').hidden=true
+}
+window.addEventListener('hashchange',route);route()
+</script></html>

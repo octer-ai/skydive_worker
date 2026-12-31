@@ -1,0 +1,81 @@
+{
+  "title": "skydive_worker · Two chats. Who’s still waiting?",
+  "questions": [
+    {
+      "text": "Peter is editing Mia’s video. Ben asks for a lunch quote. What goes on the desk?",
+      "answers": [
+        {
+          "text": "Replace the video task",
+          "correct": false
+        },
+        {
+          "text": "Keep two tasks, each with its own chat",
+          "correct": true
+        },
+        {
+          "text": "Ask Ben to try again tomorrow",
+          "correct": false
+        }
+      ],
+      "time": 30,
+      "points": "standard"
+    },
+    {
+      "text": "Mia moves the event from Sep 12 to Sep 19. Only the revised MP4 is wanted. What changes?",
+      "answers": [
+        {
+          "text": "Move both deadlines",
+          "correct": false
+        },
+        {
+          "text": "Send both versions for comparison",
+          "correct": false
+        },
+        {
+          "text": "Replace the end card and check the export",
+          "correct": true
+        }
+      ],
+      "time": 30,
+      "points": "standard"
+    },
+    {
+      "text": "Which lesson belongs in Self-Evolving Memory for the next video?",
+      "answers": [
+        {
+          "text": "Check the exported last frame against the latest brief",
+          "correct": true
+        },
+        {
+          "text": "Use Sep 19 on future end cards",
+          "correct": false
+        },
+        {
+          "text": "Keep copies of both private chats",
+          "correct": false
+        }
+      ],
+      "time": 30,
+      "points": "standard"
+    },
+    {
+      "text": "Mia has her revised video. The quote says Pine saves $39.20. What is left?",
+      "answers": [
+        {
+          "text": "Mark both jobs done",
+          "correct": false
+        },
+        {
+          "text": "Reply in Ben’s chat and verify delivery",
+          "correct": true
+        },
+        {
+          "text": "Send the quote to Mia for forwarding",
+          "correct": false
+        }
+      ],
+      "time": 30,
+      "points": "standard"
+    }
+  ]
+}
