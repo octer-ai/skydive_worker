@@ -71,6 +71,8 @@ The Octer integration will be optional. Self-Evolving Memory already works witho
 
 ## Install
 
+**[Try with Homebrew](INSTALL.en.md#try-with-homebrew)** · Open two fictional chats on your Mac before connecting a bot. Practice runs offline after installation.
+
 You'll need macOS 26 or later, access to [Skydive in ChatGPT for Mac](https://learn.chatgpt.com/docs/features/skydive) and a Feishu account. Keep the Mac awake and unlocked. The worker uses the Feishu CLI, Swift, WebKit and SQLite. It runs without a public webhook, a separate model API key or an always-on Codex process.
 
 Switch between English and Chinese at the top right of Worker Desk. Messages, drafts and memory keep their original text.

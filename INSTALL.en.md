@@ -16,6 +16,22 @@ If GitHub cloning times out and you already have npx, install the check from the
 npx skills@1.12.2 add https://octer-ai.github.io/skydive_worker/ --agent codex --skill skydive-worker-check --copy
 ```
 
+## Try with Homebrew
+
+On macOS 26+ with current Command Line Tools and Homebrew, try the Mac window with two fictional conversations. No Feishu, Skydive, or account permissions are needed for practice. Octer maintains this [third-party formula](Formula/skydive-worker.rb). Review it before installing. The fully qualified install trusts this formula. The tap clones the project history including media. For a smaller download, use the [59 KB practice kit](https://octer-ai.github.io/skydive_worker/native/#en).
+
+```bash
+brew tap octer-ai/worker https://github.com/octer-ai/skydive_worker.git
+brew install octer-ai/worker/skydive-worker
+skydive-worker try --lang en
+```
+
+Click **Move Mia’s deadline** before replying. Confirm Friday for Mia and Thursday for Ben. Try saving a lesson. Quit to discard the session. The trial builds locally on launch and simulates all deliveries. For a terminal-only check use `skydive-worker try --check`.
+
+Installing the launcher leaves your live desk alone. To deploy, read the guided setup notes below and the work rules in the directory printed by `skydive-worker source`. Then run `skydive-worker setup` instead of downloading setup.sh. This invokes the bundled setup, which can install ChatGPT, the CLI, the app and a login service. Verify delivery using the steps below. The packaged source is a pinned snapshot. Upgrading the formula alone does not upgrade a running desk.
+
+For teams, follow the commands at the top of [Worker.Brewfile](docs/Worker.Brewfile). With Homebrew 7, Bundle requires prior trust for this specific formula. To remove the trial launcher, run `brew uninstall octer-ai/worker/skydive-worker` then `brew untap octer-ai/worker`. This leaves a separately deployed live app, service and data intact.
+
 ## Guided install
 
 Paste this into Codex on the target Mac. In a fresh checkout, run `bash setup.sh` directly.

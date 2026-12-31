@@ -16,6 +16,22 @@ $skill-installer 请从 https://github.com/octer-ai/skydive_worker/tree/main/ski
 npx skills@1.12.2 add https://octer-ai.github.io/skydive_worker/ --agent codex --skill skydive-worker-check --copy
 ```
 
+## 用 Homebrew 试用
+
+已有 Homebrew 和新版 Xcode 命令行工具的 macOS 26+ 用户，可以用两个虚构会话体验原生窗口。试用无需登录飞书、开启 Skydive 或授予电脑控制权限。请先检查 Octer 维护的[第三方配方](Formula/skydive-worker.rb)。按完整名称安装会信任这一份配方。首次添加仓库会下载包含媒体文件的 Git 历史，带宽有限可改用 [59 KB 试用包](https://octer-ai.github.io/skydive_worker/native/#zh)。
+
+```bash
+brew tap octer-ai/worker https://github.com/octer-ai/skydive_worker.git
+brew install octer-ai/worker/skydive-worker
+skydive-worker try --lang zh
+```
+
+回复前点「让 Mia 改期」，给 Mia 确认周五，给 Ben 确认周四，再试着保存一条经验。试用启动时在本机编译，所有发送均为模拟，正常退出会丢弃本次数据。只想在终端检查可运行 `skydive-worker try --check --lang zh`。
+
+安装启动器不会改动已有工作台。若要正式部署，请先阅读下方安装说明和 `skydive-worker source` 所示目录中的工作指令。然后直接运行 `skydive-worker setup`，无需再下载 setup.sh。此命令会调用包内的安装脚本，可能安装 ChatGPT、飞书 CLI、应用和登录服务。收发验收见下文。配方使用固定版本源码，升级配方不会自动升级运行中的工作台。
+
+团队批量部署启动器可参考 [Worker.Brewfile](docs/Worker.Brewfile) 开头的命令。Homebrew 7 的 Bundle 模式需要先单独信任这个配方。卸载试用启动器请依次执行 `brew uninstall octer-ai/worker/skydive-worker` 和 `brew untap octer-ai/worker`。这会保留另行部署的正式应用、服务和数据。
+
 ## 一次安装
 
 在目标 Mac 上把下面这段发给 Codex。已有最新源码时直接执行 `bash setup.sh`。

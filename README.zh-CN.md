@@ -67,6 +67,8 @@ https://github.com/user-attachments/assets/99911fd9-806b-4920-b8e8-e39759c4a5da
 
 ## 安装
 
+**[用 Homebrew 试用](INSTALL.md#用-homebrew-试用)** · 在 Mac 上先接手两段虚构会话，安装后可离线体验，无需绑定机器人。
+
 工作台支持简体中文和 English。点右上角的语言按钮即可切换，原有消息、草稿和记忆保持原文。
 
 > [!WARNING]
