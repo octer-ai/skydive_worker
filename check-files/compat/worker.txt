@@ -1,0 +1,18 @@
+clip.avi send stream/file
+clip.avi reply stream/file
+v2.final.MkV send stream/file
+v2.final.MkV reply stream/file
+cut.WEBM send stream/file
+cut.WEBM reply stream/file
+file.oGg send stream/file
+file.oGg reply stream/file
+note.OpUs send stream/file
+note.OpUs reply stream/file
+验片 03.MOV send stream/file
+验片 03.MOV reply stream/file
+a.mp4 send stream/file
+a.mp4 reply stream/file
+data.CSV send delegated --file
+data.CSV reply delegated --file
+show.mov.zip send delegated --file
+show.mov.zip reply delegated --file

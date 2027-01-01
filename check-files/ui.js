@@ -44,7 +44,16 @@ function render(files, sample=false) {
     if (matches(row)) cell(name, 'small', tr('Matching name. Rename to distinguish versions.', '暂存后重名，建议改名以区分版本。'), 'warning')
     for (const [label,valid] of [[tr('Image','图片'),row.image],[tr('Attachment','附件'),row.attachment]])
       cell(block, 'span', label + (valid ? ' ✓' : ' ×'), valid ? 'yes' : 'no')
-    cell(block, 'p', tips[row.advice])
+    const hint = cell(block, 'p', tips[row.advice])
+    if (row.attachment && row.stream && row.advice === 'stream') {
+      const details = cell(hint, 'details', '')
+      cell(details, 'summary', tr('How is it sent?', '查看发送方式'))
+      const video = /\.(mov|mp4|avi|mkv|webm)$/i.test(row.clean)
+      cell(details, 'small', tr(
+        'Worker requests stream/file. CLI v1.0.102 uses ' + (video ? 'mp4/file. PR #3009 changes this to stream/file.' : 'opus/file. PR #3009 keeps this behavior.'),
+        '工作台指定 stream/file。CLI v1.0.102 使用' + (video ? ' mp4/file。候选补丁 #3009 改为 stream/file。' : ' opus/file。候选补丁 #3009 保持原样。')))
+      cell(details, 'a', tr('See the mock tests', '查看模拟测试')).href = '#compare'
+    }
   }
 }
 picker.onchange = () => { render(picker.files); picker.value='' }

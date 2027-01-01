@@ -7,7 +7,7 @@
 <meta name="description" content="在本机检查哪些截图、录屏和文档符合工作台发送到飞书的限制，文件不上传。">
 <link rel="canonical" href="https://octer-ai.github.io/skydive_worker/check-files/zh.html">
 <link rel="alternate" hreflang="en" href="https://octer-ai.github.io/skydive_worker/check-files/"><link rel="alternate" hreflang="zh-CN" href="https://octer-ai.github.io/skydive_worker/check-files/zh.html">
-<link rel="stylesheet" href="style.css?v=2"><script defer src="rules.js"></script><script defer src="ui.js?v=2"></script>
+<link rel="stylesheet" href="style.css?v=3"><script defer src="rules.js?v=3"></script><script defer src="ui.js?v=3"></script>
 </head><body><main>
 <nav><strong><a href="https://github.com/octer-ai/skydive_worker">Octer / skydive_worker</a></strong><a href="./">English</a></nav>
 <div class="eyebrow">飞书 · 发送前检查</div>
@@ -22,6 +22,10 @@
 <header><h2 id="summary" role="status"></h2><div id="results" hidden><button id="clear">清空</button></div></header>
 <ul id="list"></ul>
 <small>图片模式支持 PNG、JPEG、GIF 和 WebP。勾号只表示通过工作台的大小和类型检查，实际送达需在飞书核实。1 MiB = 1,048,576 字节。</small>
+<section id="compare">
+<strong>发一份录屏原件，飞书 CLI 和工作台怎么处理？</strong>
+<p><a href="https://go.dev/play/p/LKXiqPpCPna" rel="noreferrer">用虚构文件名跑一次 Go 示例</a> · <a href="https://github.com/octer-ai/skydive_worker/tree/gh-pages/check-files/compat">复跑 54 项模拟测试</a></p>
+<small>示例只演示类型选择。代码会提交给 Go Playground，请只用虚构文件名。测试没有发送真实消息。</small></section>
 <section id="dropzone">
 <strong>在 Mac 上用 Dropzone 5 拖放检查</strong>
 <p><a href="dropzone/worker-attachment-check.zip" download>下载检查动作 · ZIP</a> · <a href="https://github.com/octer-ai/skydive_worker/tree/gh-pages/check-files/dropzone">安装说明与源码</a></p>

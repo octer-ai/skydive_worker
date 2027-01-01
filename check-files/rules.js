@@ -11,5 +11,5 @@ function checkAttachment({name, type, size}) {
   const image = pic && size > 0 && size <= 10 * MiB
   const advice = !size ? 'empty' : !attachment ? 'over' : image ? 'either' :
     pic ? 'bigImage' : stream ? 'stream' : 'file'
-  return {original, clean, size, image, attachment, advice}
+  return {original, clean, size, image, attachment, advice, stream}
 }

@@ -1,0 +1,24 @@
+--- a/shortcuts/im/im_messages_file_video_test.go
++++ b/shortcuts/im/im_messages_file_video_test.go
+@@ -86,6 +86,21 @@
+ 		wantMsgType  string
+ 		wantContent  string
+ 	}{
++		{name: "local clip.avi", flag: "--file", value: "clip.avi", wantFileType: "stream", wantMsgType: "file", wantContent: fileContent},
++		{name: "remote clip.avi", flag: "--file", value: urlPrefix + "clip.avi", wantFileType: "stream", wantMsgType: "file", wantContent: fileContent},
++		{name: "local v2.final.MkV", flag: "--file", value: "v2.final.MkV", wantFileType: "stream", wantMsgType: "file", wantContent: fileContent},
++		{name: "remote v2.final.MkV", flag: "--file", value: urlPrefix + "v2.final.MkV", wantFileType: "stream", wantMsgType: "file", wantContent: fileContent},
++		{name: "local cut.WEBM", flag: "--file", value: "cut.WEBM", wantFileType: "stream", wantMsgType: "file", wantContent: fileContent},
++		{name: "remote cut.WEBM", flag: "--file", value: urlPrefix + "cut.WEBM", wantFileType: "stream", wantMsgType: "file", wantContent: fileContent},
++		{name: "local file.oGg", flag: "--file", value: "file.oGg", wantFileType: "opus", wantMsgType: "file", wantContent: fileContent},
++		{name: "remote file.oGg", flag: "--file", value: urlPrefix + "file.oGg", wantFileType: "opus", wantMsgType: "file", wantContent: fileContent},
++		{name: "local note.OpUs", flag: "--file", value: "note.OpUs", wantFileType: "opus", wantMsgType: "file", wantContent: fileContent},
++		{name: "remote note.OpUs", flag: "--file", value: urlPrefix + "note.OpUs", wantFileType: "opus", wantMsgType: "file", wantContent: fileContent},
++		{name: "local data.CSV", flag: "--file", value: "data.CSV", wantFileType: "xls", wantMsgType: "file", wantContent: fileContent},
++		{name: "remote data.CSV", flag: "--file", value: urlPrefix + "data.CSV", wantFileType: "xls", wantMsgType: "file", wantContent: fileContent},
++		{name: "local show.mov.zip", flag: "--file", value: "show.mov.zip", wantFileType: "stream", wantMsgType: "file", wantContent: fileContent},
++		{name: "remote show.mov.zip", flag: "--file", value: urlPrefix + "show.mov.zip", wantFileType: "stream", wantMsgType: "file", wantContent: fileContent},
++		{name: "local CJK", flag: "--file", value: "验片 03.MOV", wantFileType: "stream", wantMsgType: "file", wantContent: fileContent},
+ 		{name: "file mov", flag: "--file", value: "clip.mov", wantFileType: "stream", wantMsgType: "file", wantContent: fileContent},
+ 		{name: "file mp4", flag: "--file", value: "clip.mp4", wantFileType: "stream", wantMsgType: "file", wantContent: fileContent},
+ 		{name: "file uppercase MOV", flag: "--file", value: "clip.MOV", wantFileType: "stream", wantMsgType: "file", wantContent: fileContent},

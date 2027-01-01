@@ -7,6 +7,13 @@
     <language>en</language>
     <atom:link href="https://octer-ai.github.io/skydive_worker/feed.en.xml" rel="self" type="application/rss+xml" />
     <item>
+      <title>How does Worker send an original recording?</title>
+      <link>https://octer-ai.github.io/skydive_worker/check-files/#drop</link>
+      <guid isPermaLink="false">octer-media-upload-en-1</guid>
+      <description>Try four examples and expand the MOV row. Compare how a proposed CLI change treats video and audio attachments.</description>
+      <pubDate>Fri, 01 Jan 2027 19:16:09 +0800</pubDate>
+    </item>
+    <item>
       <title>Will your two cuts have the same filename?</title>
       <link>https://octer-ai.github.io/skydive_worker/check-files/#drop</link>
       <guid isPermaLink="false">octer-attachment-names-en-1</guid>

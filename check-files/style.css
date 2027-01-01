@@ -32,3 +32,4 @@ footer{margin-top:18px}
 :is(#finder,#dropzone){border-top:1px solid #ccd9d2;padding-top:18px;margin-top:24px}
 :is(#finder,#dropzone) p{margin:6px 0}:is(#finder,#dropzone) a{color:#146046;font-weight:600}
 .name .warning{color:#783d29;background:#f8e1d4;padding:3px 7px;border-radius:6px;margin-top:4px;font-weight:600}
+details{margin-top:5px;overflow-wrap:anywhere}summary{cursor:pointer;color:#146046;font-weight:650}details small{margin:5px 0}#compare{padding-top:16px;border-top:1px solid #ccd9d2;margin-top:22px}#compare a{color:#146046;font-weight:600}

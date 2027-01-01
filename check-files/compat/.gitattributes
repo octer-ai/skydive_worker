@@ -1,0 +1,2 @@
+# A unified diff prefixes context lines with one space before Go indentation.
+matrix.patch whitespace=-space-before-tab

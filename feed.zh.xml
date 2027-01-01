@@ -7,6 +7,13 @@
     <language>zh-cn</language>
     <atom:link href="https://octer-ai.github.io/skydive_worker/feed.zh.xml" rel="self" type="application/rss+xml" />
     <item>
+      <title>发一份录屏原件，飞书 CLI 和工作台怎么处理？</title>
+      <link>https://octer-ai.github.io/skydive_worker/check-files/zh.html#drop</link>
+      <guid isPermaLink="false">octer-media-upload-zh-1</guid>
+      <description>先点「试试四个示例」，在 MOV 行查看发送方式。再试试候选补丁对视频和音频有何不同。</description>
+      <pubDate>Fri, 01 Jan 2027 19:16:09 +0800</pubDate>
+    </item>
+    <item>
       <title>两版剪辑发出去，文件名怎么一样了？</title>
       <link>https://octer-ai.github.io/skydive_worker/check-files/zh.html#drop</link>
       <guid isPermaLink="false">octer-attachment-names-zh-1</guid>
