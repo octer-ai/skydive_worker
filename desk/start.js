@@ -19,10 +19,16 @@ set('notice','Use fictional text only. Replies and Self-Evolving Memory stay in 
 set('source','Source ↗','查看源码 ↗')
 set('mac','Mac version','Mac 试用版')
 el('mac').href+=tr('#en','#zh')
-const rewind=new URLSearchParams(location.search).get('rewind')==='1'
-const tour=!rewind&&new URLSearchParams(location.search).get('tour')==='1'
+const query=new URLSearchParams(location.search)
+const timed=query.get('dispatch')==='1'
+const round=timed?(/^[1-9][0-9]{0,3}$/.test(query.get('round'))?Number(query.get('round')):1):0
+const roundURL=(n,cn)=>'?dispatch=1&round='+n+(cn?'&lang=zh':'')
+el('orders').href=roundURL(1,zh)
+set('orders','Try two live print deadlines →','挑战两单限时印刷任务 →')
+const rewind=!timed&&new URLSearchParams(location.search).get('rewind')==='1'
+const tour=!timed&&!rewind&&new URLSearchParams(location.search).get('tour')==='1'
 let guided=tour, started=false
-const challenge=tour||rewind||new URLSearchParams(location.search).get('check')==='1'
+const challenge=tour||rewind||!timed&&new URLSearchParams(location.search).get('check')==='1'
 const goal=tr(
   'Select “Move Mia’s deadline” before sending. Reply once per chat with just the latest weekday in full. Check off both tasks. Save this exact rule in Trial memory: Check each chat for the latest date.',
   '先点「让 Mia 改期」。每个会话只回一次，只写最新的星期几（格式如「周一」）。勾选两项待办，在试用记忆里原样保存这句规则「逐个会话核对最新日期。」'
@@ -78,6 +84,27 @@ if(tour){
   el('quick').hidden=false
   el('quick').href='../?start=handoff&lang='+tr('en','zh')
   set('quick','Small screen? Open the mobile version →','屏幕小？打开手机版 →')
+}
+if(timed){
+  document.title=tr('Two print deadlines','两单限时印刷任务')+' · skydive_worker'
+  el('lang').href=roundURL(round,!zh)
+  set('mode','Timed simulation','限时模拟')
+  set('kicker','PRINT DESK   /   ROUND '+round,'印刷工作台   /   第 '+round+' 局')
+  document.querySelector('h1').textContent=tr('Two orders. One late change.','两张印单，一次临时改量。')
+  set('brief','Two leads need badges. One headcount will change. Wait for FINAL in each chat, then select Quote & reply on that message. Send just the minimum number of whole packs, once per chat. For 17 badges in packs of 8, reply 3.',
+    '两位同事要印胸牌，其中一人会改数量。分别等到「定稿」后，点那条消息的「引用回复」，只发最少需要几包。比如 17 枚、每包 8 枚，就回 3。每个会话只能发一次。')
+  set('tech','The desk clock starts after loading and keeps running in the background. Reply before 42s and 87s respectively. Only fictional messages in this tab. No AI or real orders.',
+    '工作台加载后开始计时，切换窗口继续走表。两单分别在第 42 秒和第 87 秒截止，务必提前回复。无需登录，不调用 AI，不会发送真实消息或下单。')
+  set('start','Start the clock →','开始计时 →')
+  set('testLink','Practice without a timer','先试不限时版')
+  el('testLink').href=tr('?check=1','?check=1&lang=zh')
+  set('orders','Download the offline Mac challenge (ZIP)','下载离线 Mac 挑战（ZIP）')
+  el('orders').href='print-desk.zip'
+  set('mac','Offline ZIP','离线包')
+  el('mac').href='print-desk.zip'
+  el('tourLink').hidden=true
+  el('retryTour').href=roundURL(round%9999+1,zh)
+  set('retryTour','Next round →','下一局 →')
 }
 function report({flags,failed}){
   const score=el('score')
@@ -154,7 +181,7 @@ el('start').onclick=async()=>{
   set('status','Loading Python, SQLite and two fictional requests…','正在载入 Python、SQLite 和两条虚构请求…')
   loading=setTimeout(fail,90000)
   try{
-    engine=new Worker('engine.js?v=3')
+    engine=new Worker('engine.js?v=4')
     const [html,labels]=await Promise.all([get('desk.html'),get('desk.en.json')])
     const boot='<script>window.workerEnglish='+!zh+';window.workerTranslations='+
       JSON.stringify(JSON.parse(labels)).replaceAll('<','\\u003c')+';</script>'
@@ -177,6 +204,7 @@ el('start').onclick=async()=>{
         generation++
         const post=';(request=>parent.dispatchDesk(request,'+generation+'))'
         let content=html.replace('<script>',()=>boot+'<script>').replaceAll('window.webkit.messageHandlers.desk.postMessage',post)
+        if(timed)content=content.replace('<button id="revise">','<button id="revise" hidden disabled style="display:none">')
         if(rewind){
           content=content.replace("let chat='',count=50","let chat='oc_Mia',count=50")
           content=content.replace('<button id="revise">','<button id="revise" hidden disabled>')
@@ -194,7 +222,18 @@ el('start').onclick=async()=>{
       if(data.value?.rooms?.length){
         clearTimeout(loading)
         if(data.value.messages?.some(m=>m.mid==='om_change'))revised=true
-        if(!challenge)hint(data.value.rooms)
+        if(timed){
+          const result=data.value.dispatch
+          const board=el('score')
+          board.hidden=false
+          board.textContent=result.label
+          board.dataset.state=result.passed?'pass':result.ended?'retry':'running'
+          if(result.ended){
+            el('retryTour').hidden=false
+            el('goLive').hidden=!result.passed
+            set('tip','Round over. Reload to repeat, or choose Next round for new numbers.','本局结束。刷新可重试原题，点「下一局」换题。')
+          }else set('tip','Wait for FINAL in each chat → Quote & reply → whole packs, digits only. Watch the clock above.','分别等待「定稿」→ 引用回复 → 只发整包数。注意上方计时。')
+        }else if(!challenge)hint(data.value.rooms)
         intro.hidden=true
         el('stage').hidden=el('tip').hidden=false
       }
@@ -204,6 +243,6 @@ el('start').onclick=async()=>{
         guideDesk(frame.contentWindow,fail)
       }
     }
-    engine.postMessage({lang:tr('en','zh'),challenge,rewind})
+    engine.postMessage({lang:tr('en','zh'),challenge,rewind,round})
   }catch(e){fail()}
 }

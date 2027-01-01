@@ -1,7 +1,7 @@
 // The Mac practice adapters provide synthetic events and an in-memory message transport.
 const kit = '../native/kit/'
 const cdn = 'https://cdn.jsdelivr.net/pyodide/v0.29.3/full/'
-async function boot(lang, challenge=false, rewind=false) {
+async function boot(lang, challenge=false, rewind=false, round=0) {
   importScripts(cdn+'pyodide.js')
   const py = await loadPyodide({indexURL:cdn})
   const modules = ['workbench', 'schedules', 'transport', 'sky', 'try']
@@ -11,6 +11,12 @@ async function boot(lang, challenge=false, rewind=false) {
     if (!response.ok) throw Error('Missing module '+name)
     py.FS.writeFile('/tmp/desk/'+name+'.py',await response.text())
   })])
+  if(round){
+    const response=await fetch('dispatch.py')
+    if(!response.ok)throw Error('Missing print orders')
+    py.FS.writeFile('/tmp/desk/dispatch.py',await response.text())
+  }
+  py.globals.set('round_id',round)
   if(challenge){
     const response=await fetch('eval/checks.py')
     if(!response.ok)throw Error('Missing checks')
@@ -31,6 +37,9 @@ root = Path('/tmp/desk')
 sys.path.insert(0,str(root))
 trial = importlib.import_module('try')
 session = trial.Session(root,lang)
+if round_id:
+    from dispatch import Dispatch
+    session = Dispatch(session, round_id)
 if challenge:
     from checks import measure
 if rewind_mode:
@@ -57,7 +66,7 @@ let run
 onmessage = async ({data})=>{
   try {
     if (!run) {
-      run = await boot(data.lang, data.challenge, data.rewind)
+      run = await boot(data.lang, data.challenge, data.rewind, data.round)
       postMessage({ready:true})
     } else postMessage(JSON.parse(run(JSON.stringify(data))))
   } catch (err) {

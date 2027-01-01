@@ -47,3 +47,12 @@ Try giving both people their original Thursday deadline after Mia changes hers. 
 [Download the Python reproduction kit](https://octer-ai.github.io/skydive_worker/desk/eval/desk-checks.zip) · [Compare Python with Pyodide / 中英文复现方法](eval/REPRODUCE.md) · [20 synthetic test results / 20 组测试结果](eval/results.csv)
 
 SHA-256   `e3e0e7ed137283268d9e012f011b6bdb2c5747ee5d7c92e4c8a06491213deff1`
+
+
+## Two print deadlines · 两单限时印刷任务
+
+[Play round 1](https://octer-ai.github.io/skydive_worker/desk/?dispatch=1) · [中文挑战](https://octer-ai.github.io/skydive_worker/desk/?dispatch=1&lang=zh) · [Offline Mac kit and scoring](print-desk.md)
+
+The first order closes while the second lead is still checking the numbers. Play the same round twice to see whether an early draft survives a change in headcount. The browser and Mac kit run [the same clock and checks](dispatch.py). The practice desk sends fictional replies only. To verify both languages and the cutoff boundaries, run `python3 -B test_dispatch.py` from this directory.
+
+第一单截止时，另一位同事还没给出最终人数。用同一题号重试，看你能否及时发现草稿里的数量过时了。Mac 离线包和浏览器使用相同的计时与检查逻辑。所有消息均为模拟。
