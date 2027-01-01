@@ -46,6 +46,12 @@ Either reply can arrive first. A total of ¥336 in A means the old guest count s
 
 </details>
 
+### What if the first answer can’t wait?
+
+[Try two print deadlines in the practice desk](https://octer-ai.github.io/skydive_worker/desk/?dispatch=1). Two colleagues start with estimates. One changes the badge count. The first print run closes before the other colleague confirms. Wait for each FINAL message separately, quote it and send only the number of whole packs. The timer and score stay in your tab.
+
+For a team exercise, send a teammate [round 2](https://octer-ai.github.io/skydive_worker/desk/?dispatch=1&round=2). Play independently, then compare the first message each of you considered ready for a reply. [Offline Mac version and scoring rules](https://github.com/octer-ai/skydive_worker/blob/gh-pages/desk/print-desk.md).
+
 ### What went wrong?
 
 If skydive_worker missed a check, choose the first symptom. Each link opens an editable GitHub issue draft. Use only the fictional numbers above. Leave out names, chat IDs, logs and screenshots.
@@ -106,6 +112,12 @@ Check the draft before submitting. It becomes public when you submit. One run ca
 先回复谁都可以。A 收到 336 元，说明沿用了旧人数。B 收到 480 元，可能把 A 的改动套到了 B 上。如果第三条到达前 B 已完成，这轮只能验证会话隔离，无法验证执行中被打断的表现。
 
 </details>
+
+### 如果第一单等不及呢？
+
+[在工作台试试两单限时印刷任务](https://octer-ai.github.io/skydive_worker/desk/?dispatch=1&lang=zh)。两位同事先报胸牌预估数量，其中一位临时改量。第二个人还没定稿，第一单就要截止了。分别等到各自的定稿消息，引用该条，只回复最少需要几包。计时和成绩仅保留在当前标签页。
+
+想和同事一起试，可以把[第 2 局](https://octer-ai.github.io/skydive_worker/desk/?dispatch=1&round=2&lang=zh)发给对方。各自独立操作，再对照两人最先认定可以回复的是哪条消息。[Mac 离线版与判分规则](https://github.com/octer-ai/skydive_worker/blob/gh-pages/desk/print-desk.md)。
 
 ### 哪一步出了问题？
 
