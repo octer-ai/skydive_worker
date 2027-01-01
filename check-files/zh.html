@@ -7,7 +7,7 @@
 <meta name="description" content="在本机检查哪些截图、录屏和文档符合工作台发送到飞书的限制，文件不上传。">
 <link rel="canonical" href="https://octer-ai.github.io/skydive_worker/check-files/zh.html">
 <link rel="alternate" hreflang="en" href="https://octer-ai.github.io/skydive_worker/check-files/"><link rel="alternate" hreflang="zh-CN" href="https://octer-ai.github.io/skydive_worker/check-files/zh.html">
-<link rel="stylesheet" href="style.css"><script defer src="rules.js"></script><script defer src="ui.js"></script>
+<link rel="stylesheet" href="style.css?v=2"><script defer src="rules.js"></script><script defer src="ui.js?v=2"></script>
 </head><body><main>
 <nav><strong><a href="https://github.com/octer-ai/skydive_worker">Octer / skydive_worker</a></strong><a href="./">English</a></nav>
 <div class="eyebrow">飞书 · 发送前检查</div>
@@ -16,12 +16,16 @@
 <div id="drop">
 <strong>把截图、录屏或文档拖到这里</strong>
 <input type="file" id="picker" multiple hidden>
-<button type="button" id="choose">选择文件</button><button type="button" id="sample">试试四个示例</button>
+<button type="button" id="choose">选择文件</button><button type="button" id="sample">试试四个示例</button><button type="button" id="collision">试试重名示例</button>
 <small>只在本机检查文件名、大小和浏览器报告的类型。不读文件内容，不上传。</small></div>
 <noscript>本机检查需要启用 JavaScript。</noscript>
 <header><h2 id="summary" role="status"></h2><div id="results" hidden><button id="clear">清空</button></div></header>
 <ul id="list"></ul>
 <small>图片模式支持 PNG、JPEG、GIF 和 WebP。勾号只表示通过工作台的大小和类型检查，实际送达需在飞书核实。1 MiB = 1,048,576 字节。</small>
+<section id="dropzone">
+<strong>在 Mac 上用 Dropzone 5 拖放检查</strong>
+<p><a href="dropzone/worker-attachment-check.zip" download>下载检查动作 · ZIP</a> · <a href="https://github.com/octer-ai/skydive_worker/tree/gh-pages/check-files/dropzone">安装说明与源码</a></p>
+<small>解压后把 .dzbundle 拖到 Add to Grid。动作界面为英文，图片按扩展名初判。已验证模拟回调，尚未在 Dropzone 界面实测。</small></section>
 <section id="finder">
 <strong>想让 Finder 自动列出最近七天的大文件？</strong>
 <p><a href="finder/05-Worker-Finder.zip" download>下载两个智能文件夹 · 6 KB</a> · <a href="https://github.com/octer-ai/skydive_worker/tree/gh-pages/check-files/finder">用法与源码</a></p>

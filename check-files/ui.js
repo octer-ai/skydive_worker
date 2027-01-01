@@ -21,10 +21,19 @@ function cell(parent, tag, text, cls) {
 function render(files, sample=false) {
   list.replaceChildren()
   const rows = Array.from(files, checkAttachment)
+  const grouped = new Map()
+  for (const row of rows) {
+    if (!row.attachment) continue
+    const key = row.clean.normalize('NFC')
+    grouped.set(key, (grouped.get(key) || 0) + 1)
+  }
+  const matches = row => row.attachment && grouped.get(row.clean.normalize('NFC')) > 1
+  const total = rows.filter(matches).length
   const counts = rows.reduce((acc, row) => acc + Number(row.attachment), 0)
   byId('results').hidden = !rows.length
   byId('summary').textContent = rows.length ? (sample ? tr('Example · ', '示例 · ') : '') +
     tr(counts+' of '+rows.length+' fit as attachments', rows.length+' 个文件中，'+counts+' 个可选「附件」') : ''
+  if (total) byId('summary').textContent += tr(' · '+total+' files share staged names', ' · '+total+' 个文件暂存后重名')
   for (const row of rows) {
     const block = cell(list, 'li', '')
     const name = cell(block, 'div', '', 'name')
@@ -32,6 +41,7 @@ function render(files, sample=false) {
     cell(name, 'bdi', safe)
     cell(name, 'small', row.size.toLocaleString(zh?'zh-CN':'en-US') + tr(' bytes',' 字节'))
     if (row.clean !== row.original) cell(name, 'small', tr('Staged as ', '暂存名 ')+ row.clean,'rename')
+    if (matches(row)) cell(name, 'small', tr('Matching name. Rename to distinguish versions.', '暂存后重名，建议改名以区分版本。'), 'warning')
     for (const [label,valid] of [[tr('Image','图片'),row.image],[tr('Attachment','附件'),row.attachment]])
       cell(block, 'span', label + (valid ? ' ✓' : ' ×'), valid ? 'yes' : 'no')
     cell(block, 'p', tips[row.advice])
@@ -51,6 +61,11 @@ byId('sample').onclick = () => render([
   {name:'cut, final.MOV',size:10668687,type:'video/quicktime'},
   {name:'thumbnail.jpg',size:85712,type:'image/jpeg'},
   {name:'footage.zip',size:31457281,type:'application/zip'}
+],true)
+const collision = byId('collision')
+if (collision) collision.onclick = () => render([
+  {name:'cut, final.mov',size:1123480,type:'video/quicktime'},
+  {name:'cut_ final.mov',size:1123501,type:'video/quicktime'}
 ],true)
 byId('clear').onclick=()=>{render([]);byId('choose').focus()}
 window.addEventListener('pagehide',()=>render([]))

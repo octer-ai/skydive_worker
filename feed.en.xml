@@ -7,6 +7,13 @@
     <language>en</language>
     <atom:link href="https://octer-ai.github.io/skydive_worker/feed.en.xml" rel="self" type="application/rss+xml" />
     <item>
+      <title>Will your two cuts have the same filename?</title>
+      <link>https://octer-ai.github.io/skydive_worker/check-files/#drop</link>
+      <guid isPermaLink="false">octer-attachment-names-en-1</guid>
+      <description>Try matching names to see how replacing a comma makes two cuts look alike. Mac users with Dropzone 5 can also download a local drag-and-drop checker.</description>
+      <pubDate>Fri, 01 Jan 2027 15:15:24 +0800</pubDate>
+    </item>
+    <item>
       <title>Preview the next six monthly reports in your calendar</title>
       <link>https://octer-ai.github.io/skydive_worker/month/#2027-01-30/6</link>
       <guid isPermaLink="false">octer-calendar-export-en-1</guid>
