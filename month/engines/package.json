@@ -1,0 +1,8 @@
+{
+  "name": "worker-month-check",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Compare two monthly calendar readers against real skydive_worker dates.",
+  "scripts": { "start": "node check.cjs", "test": "node check.cjs --all" },
+  "dependencies": { "ical.js": "2.2.1", "rrule": "2.8.1" }
+}

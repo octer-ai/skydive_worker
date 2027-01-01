@@ -6,6 +6,8 @@ function render(text) {
   const rows=compare(text,preview);
   get('runs').replaceChildren();
   get('result').hidden=!rows;
+  get('export').hidden=get('export-note').hidden=!rows;
+  get('export').onclick=rows ? () => downloadPreview(rows.map(row=>row[0])) : null;
   if(!rows){
     get('insight').textContent=zh?'这组数据暂不支持。请查看下方规则，或选择示例。':'Unsupported input. Check the limits below or use a sample.';
     return;
@@ -33,12 +35,13 @@ document.querySelectorAll('[data-start]').forEach(b=>b.addEventListener('click',
 }));
 get('go').onclick=read;
 get('rule').oninput=()=>{
-  revision++; get('file').value=''; get('result').hidden=true;
+  revision++; get('file').value=''; get('result').hidden=true; get('export').onclick=null;
   get('runs').replaceChildren(); get('insight').textContent=zh?'点击对照日期查看结果。':'Choose Compare dates to see results.';
 };
 get('file').onchange=async()=>{
   const id=++revision, file=get('file').files[0];
   if(!file)return;
+  get('result').hidden=true; get('export').onclick=null;
   get('file').value='';get('rule').value='';
   let raw='';
   try{if(file.size<=131072)raw=await file.text();}catch{}
@@ -46,6 +49,6 @@ get('file').onchange=async()=>{
 };
 get('clear').onclick=()=>{
   revision++;get('rule').value='';get('file').value='';
-  get('runs').replaceChildren();get('result').hidden=true;get('insight').textContent=zh?'已清空。':'Cleared.';
+  get('runs').replaceChildren();get('result').hidden=true; get('export').onclick=null;get('insight').textContent=zh?'已清空。':'Cleared.';
 };
 read();

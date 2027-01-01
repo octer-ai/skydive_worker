@@ -8,6 +8,7 @@
 <link rel="canonical" href="https://octer-ai.github.io/skydive_worker/month/">
 <link rel="stylesheet" href="theme.css">
 <script defer src="calendar.js"></script>
+<script defer src="export.js"></script>
 <script defer src="ui.js"></script>
 <nav><a href="https://github.com/octer-ai/skydive_worker">Octer / skydive_worker</a><a id="lang" href="zh.html">中文</a></nav>
 <main><h1>Monthly vs. every 30 days</h1>
@@ -26,6 +27,8 @@
 <small>* A shorter month uses its last day. The original day returns when available. Positive numbers mean the monthly run is later.</small>
 <div class="line"><a id="share" hidden href="#">Permalink to these dates</a>
 <a class="download" download href="07-Worker-Monthly.xlsx">Offline calculator (.xlsx) ↓</a></div>
+<div class="line"><button id="export" hidden>Download Worker dates (.ics)</button></div>
+<small id="export-note" hidden>Up to 12 separate all-day events marked free, using the Monthly column. Generic titles only, no source event details or alarms. Import once into a blank test calendar to avoid duplicates. Your calendar may apply default alerts.</small>
 </section>
 <p><a href="compare.html">Does your .ics file skip February? Check locally →</a></p>
 <p>To try this in skydive_worker, choose a monthly schedule, set the first date and time on your Mac, then set an end date. The 30-day column is for comparison only. This page previews dates locally and creates no tasks.</p>

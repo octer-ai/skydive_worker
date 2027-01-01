@@ -15,6 +15,8 @@ function render() {
   const suffix = rows.length ? '#' + date + '/' + count : '';
   $('lang').hash = suffix;
   $('share').hidden = !suffix;
+  $('export').hidden = $('export-note').hidden = !rows.length;
+  $('export').onclick = rows.length ? () => downloadPreview(rows.map(r => r.date)) : null;
   $('share').hash = suffix;
   $('runs').replaceChildren();
   if (!rows.length) {

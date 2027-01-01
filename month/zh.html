@@ -8,6 +8,7 @@
 <link rel="canonical" href="https://octer-ai.github.io/skydive_worker/month/zh.html">
 <link rel="stylesheet" href="theme.css">
 <script defer src="calendar.js"></script>
+<script defer src="export.js"></script>
 <script defer src="ui.js"></script>
 <nav><a href="https://github.com/octer-ai/skydive_worker">Octer / skydive_worker</a><a id="lang" href="index.html">English</a></nav>
 <main><h1>每月和每隔 30 天，差几天？</h1>
@@ -26,6 +27,8 @@
 <small>* 当月没有对应日期时取月底，之后仍按最初指定的日期执行。正数表示按月执行更晚。</small>
 <div class="line"><a id="share" hidden href="#">这组日期的固定链接</a>
 <a class="download" download href="07-Worker-Monthly.xlsx">下载离线表格 (.xlsx) ↓</a></div>
+<div class="line"><button id="export" hidden>下载工作台日期预览 (.ics)</button></div>
+<small id="export-note" hidden>按上表的按月执行日期生成最多 12 个独立的全天事件，标为空闲。只含示例标题和日期，不含原日程内容或提醒。建议导入空白测试日历，重复导入可能产生重复项。日历应用可能自行添加默认提醒。</small>
 </section>
 <p><a href="compare-zh.html">日历文件会跳过二月吗？本地对照 .ics →</a></p>
 <p>在 skydive_worker 的日程中选择每月重复，按 Mac 本地时间设置首次执行时间和截止日期。每隔 30 天一列仅供比较。网页只在本地计算日期，不会创建任务。</p>

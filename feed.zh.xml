@@ -7,6 +7,13 @@
     <language>zh-cn</language>
     <atom:link href="https://octer-ai.github.io/skydive_worker/feed.zh.xml" rel="self" type="application/rss+xml" />
     <item>
+      <title>把工作台的月报日期带进日历</title>
+      <link>https://octer-ai.github.io/skydive_worker/month/zh.html#2027-01-30/6</link>
+      <guid isPermaLink="false">octer-calendar-export-zh-1</guid>
+      <description>1 月 30 日开始，二月取月底，三月恢复 30 日。把这六次日期导出到空白测试日历，看看是否一致。</description>
+      <pubDate>Fri, 01 Jan 2027 11:09:19 +0800</pubDate>
+    </item>
+    <item>
       <title>听三句话，接手两件事</title>
       <link>https://octer-ai.github.io/skydive_worker/listen/zh.html</link>
       <guid isPermaLink="false">octer-listen-zh-1</guid>

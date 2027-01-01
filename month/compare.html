@@ -10,6 +10,7 @@
 <link rel="stylesheet" href="theme.css">
 <link rel="stylesheet" href="compare.css">
 <script defer src="calendar.js"></script>
+<script defer src="export.js"></script>
 <script defer src="compare.js"></script>
 <script defer src="local.js"></script>
 <nav><a href="https://github.com/octer-ai/skydive_worker">Octer / skydive_worker</a><a href="compare-zh.html">中文</a></nav>
@@ -26,12 +27,14 @@ RRULE:FREQ=MONTHLY;COUNT=6</textarea></label>
 <button id="clear">Clear</button></div>
 <hr>
 <label>Or open one .ics event locally<input type="file" accept=".ics,text/calendar" id="file"></label>
-<small>No upload, no storage and no calendar changes. One event up to 128 KiB. <a href="sample.ics" download>Download a sample .ics</a></small>
+<small>No upload, storage or automatic calendar changes. One event up to 128 KiB. <a href="sample.ics" download>Download a sample .ics</a></small>
 <noscript>JavaScript is required.</noscript>
 <p aria-live="polite" id="insight"></p>
 <div id="result" hidden>
 <table><thead><tr><th>#</th><th>Worker</th><th>iCalendar</th></tr></thead><tbody id="runs"></tbody></table>
 <small>Each row compares the same occurrence number, including the first date. At most 12 runs. Assume the Worker end date covers the preview.</small>
+<div class="line"><button id="export" hidden>Download Worker dates (.ics)</button></div>
+<small id="export-note" hidden>Up to 12 separate all-day events marked free, using Worker dates. Generic titles only, no source event details or alarms. Import once into a blank test calendar to avoid duplicates. Your calendar may apply default alerts.</small>
 </div>
 <details><summary>Which rules are supported?</summary>
 <p>Use one all-day or floating local event starting in 2000–2099, with zero seconds. Use FREQ=MONTHLY, optionally INTERVAL=1, COUNT or BYMONTHDAY matching the start day. No time zones, alarms, exceptions, end dates or weekday filters. For complex exports, try two example lines instead.</p>
@@ -40,4 +43,4 @@ RRULE:FREQ=MONTHLY;COUNT=6</textarea></label>
 <p>Try the same schedule on a Mac. Choose Monthly and set the first and final dates. To avoid skipped months in both systems, try the 28th.</p>
 <div class="line"><a href="index.html">Compare with every 30 days</a><a href="../desk/?tour=1&amp;lang=en">Try the simulated workbench →</a></div>
 </main>
-<footer><a href="https://www.rfc-editor.org/rfc/rfc5545.html#section-3.3.10">RFC 5545 §3.3.10</a> · <a href="https://github.com/octer-ai/skydive_worker/blob/041dd10/schedules.py#L68-L95">Worker rule</a> · <a href="https://github.com/octer-ai/skydive_worker/tree/gh-pages/month">Source</a></footer></html>
+<footer><a href="https://github.com/octer-ai/skydive_worker/tree/gh-pages/month/engines">Compare four recurrence engines</a> · <a href="https://www.rfc-editor.org/rfc/rfc5545.html#section-3.3.10">RFC 5545 §3.3.10</a> · <a href="https://github.com/octer-ai/skydive_worker/blob/041dd10/schedules.py#L68-L95">Worker rule</a> · <a href="https://github.com/octer-ai/skydive_worker/tree/gh-pages/month">Source</a></footer></html>

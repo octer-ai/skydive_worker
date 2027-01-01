@@ -10,6 +10,7 @@
 <link rel="stylesheet" href="theme.css">
 <link rel="stylesheet" href="compare.css">
 <script defer src="calendar.js"></script>
+<script defer src="export.js"></script>
 <script defer src="compare.js"></script>
 <script defer src="local.js"></script>
 <nav><a href="https://github.com/octer-ai/skydive_worker">Octer / skydive_worker</a><a href="compare.html">English</a></nav>
@@ -26,12 +27,14 @@ RRULE:FREQ=MONTHLY;COUNT=6</textarea></label>
 <button id="clear">清空</button></div>
 <hr>
 <label>也可在本地打开单个日程文件<input type="file" accept=".ics,text/calendar" id="file"></label>
-<small>文件不上传，不存储，不修改日历。仅限一个事件，最大 128 KiB。 <a href="sample.ics" download>下载示例 .ics</a></small>
+<small>文件不上传，不存储，不会自动修改日历。仅限一个事件，最大 128 KiB。 <a href="sample.ics" download>下载示例 .ics</a></small>
 <noscript>需要启用 JavaScript。</noscript>
 <p aria-live="polite" id="insight"></p>
 <div id="result" hidden>
 <table><thead><tr><th>#</th><th>Worker</th><th>iCalendar</th></tr></thead><tbody id="runs"></tbody></table>
 <small>按执行次数逐行对照，包含起始日，最多显示 12 次。假定工作台截止日覆盖预览范围。</small>
+<div class="line"><button id="export" hidden>下载工作台日期预览 (.ics)</button></div>
+<small id="export-note" hidden>按上表的工作台日期生成最多 12 个独立的全天事件，标为空闲。只含示例标题和日期，不含原日程内容或提醒。建议导入空白测试日历，重复导入可能产生重复项。日历应用可能自行添加默认提醒。</small>
 </div>
 <details><summary>支持哪些规则？</summary>
 <p>仅支持 2000 至 2099 年开始的全天或无时区本地事件，秒数须为零。使用 FREQ=MONTHLY，可加 INTERVAL=1、COUNT 或与首日一致的 BYMONTHDAY。不支持时区、闹钟、例外、截止日期或按星期筛选。复杂日历可用上方两行示例体验。</p>
@@ -40,4 +43,4 @@ RRULE:FREQ=MONTHLY;COUNT=6</textarea></label>
 <p>在 Mac 工作台选择每月重复并设置起止时间。如果两边都不能跳月，可以试试每月 28 日。</p>
 <div class="line"><a href="zh.html">与每隔 30 天对照</a><a href="../desk/?tour=1&amp;lang=zh">接手模拟工作台 →</a></div>
 </main>
-<footer><a href="https://www.rfc-editor.org/rfc/rfc5545.html#section-3.3.10">RFC 5545 §3.3.10</a> · <a href="https://github.com/octer-ai/skydive_worker/blob/041dd10/schedules.py#L68-L95">工作台规则</a> · <a href="https://github.com/octer-ai/skydive_worker/tree/gh-pages/month">源码</a></footer></html>
+<footer><a href="https://github.com/octer-ai/skydive_worker/tree/gh-pages/month/engines">对照四种日历引擎</a> · <a href="https://www.rfc-editor.org/rfc/rfc5545.html#section-3.3.10">RFC 5545 §3.3.10</a> · <a href="https://github.com/octer-ai/skydive_worker/blob/041dd10/schedules.py#L68-L95">工作台规则</a> · <a href="https://github.com/octer-ai/skydive_worker/tree/gh-pages/month">源码</a></footer></html>

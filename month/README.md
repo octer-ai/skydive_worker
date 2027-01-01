@@ -16,3 +16,9 @@ The optional file reader accepts one simple monthly event. For a local test, cho
 ## Mac checklist
 
 [Download](monthly-mac.zip) · [Usage / 使用说明](launcher.txt) · [Bash source](preview-monthly-dates.sh) · [Terminal capture](terminal.svg) recorded with termtosvg.
+
+## Try the dates in a calendar
+
+Use the .ics button on the preview or comparison page. A download contains only generic, free all-day events for the displayed Worker dates. Import once into an empty test calendar to avoid duplicates. Your app may apply its own alert settings. This is a static snapshot with no subscription. The one-event comparison tool does not read multi-event snapshots.
+
+[Compare recurrence engines and inspect the fixtures](engines/README.md) · [下载工作台日期](https://octer-ai.github.io/skydive_worker/month/zh.html#2027-01-30/6)
