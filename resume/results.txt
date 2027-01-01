@@ -1,0 +1,7 @@
+before            AB done  CDEF open  B=verified C=missing   created CDEF
+saved             AB done  CDEF open  B=verified C=verified  created DEF
+wrong             AB done  CDEF open  B=verified C=review    manual review, no writes
+blank             AB done  CDEF open  B=verified C=review    manual review, no writes
+duplicate         AB done  CDEF open  B=verified C=review    manual review, no writes
+changed-earlier   AB done  CDEF open  B=review   C=verified  manual review, no writes
+PASS: same task IDs, bodies, versions and done flags across all six interruptions.

@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; connect-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<title>第三份文件，究竟存好了没？ · skydive_worker</title>
+<link rel="stylesheet" href="style.css"><script defer src="app.js"></script>
+</head><body><main>
+<nav><a href="https://github.com/octer-ai/skydive_worker"><b>Octer / skydive_worker</b></a><a href="./">English</a></nav>
+<header><small>六个文件夹 · 一次中断</small><h1>第三份文件，究竟存好了没？</h1>
+<p>同事要六份不同的笔记。写入程序停了，日志还显示「正在保存 C」。先检查文件，再决定从哪一份接着做。</p></header>
+<section>
+<div class="bar"><label for="mode">中断情境</label><select id="mode"><option value="saved">已保存，没收到回执</option><option value="before">保存前停止</option><option value="wrong">写成了另一份内容</option><option value="blank">留下空文件</option><option value="duplicate">多了一份副本</option><option value="changed">已完成的文件被改过</option></select><button id="run">模拟中断</button></div>
+<div id="board" hidden><ol id="folders"></ol><p>虚线上方是中断时的日志，下方是刚刚检查到的文件状态。</p></div>
+<p role="status" id="result"></p>
+<div class="bar"><button id="inspect" hidden>检查六个文件夹</button><button id="resume" hidden></button><button id="clear">清理测试文件</button></div>
+</section>
+<aside>仅在浏览器的私有存储中写入少量虚构笔记。切换情境会重新演练。离开前可清理测试文件。练习不会访问你的个人文件夹或聊天。</aside>
+<details><summary>这和 Skydive Worker 有什么关系？</summary>
+<p>网页版使用独立的浏览器线程和简化日志。Python 练习包在临时目录里使用工作台真实的 SQLite 日志复现同一情境。六次中断留下相同的待办，但需要补写的文件并不相同。</p>
+<p>文件核对是本练习的功能，不会重启 Skydive 任务或发送回复。文件存在也不能证明已送达。</p></details>
+<footer><a href="worker-resume.zip" download>下载 Python 练习包</a><a href="../retry/zh.html">再看两份附件的回执</a><a href="https://github.com/octer-ai/skydive_worker/tree/gh-pages/resume">源码和结果</a></footer>
+</main></body></html>

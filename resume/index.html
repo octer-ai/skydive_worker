@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; connect-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Did the third file save? · skydive_worker</title>
+<link rel="stylesheet" href="style.css"><script defer src="app.js"></script>
+</head><body><main>
+<nav><a href="https://github.com/octer-ai/skydive_worker"><b>Octer / skydive_worker</b></a><a href="zh.html">简体中文</a></nav>
+<header><small>SIX FOLDERS · ONE INTERRUPTION</small><h1>Did the third file save?</h1>
+<p>A teammate asks for six different notes. The writer stops while the log still says “Saving C”. Inspect the files before deciding what to repeat.</p></header>
+<section>
+<div class="bar"><label for="mode">Scenario</label><select id="mode"><option value="saved">Saved, no receipt</option><option value="before">Stopped before save</option><option value="wrong">Content from another folder</option><option value="blank">Empty file</option><option value="duplicate">Extra copy</option><option value="changed">Earlier note edited</option></select><button id="run">Run interruption</button></div>
+<div id="board" hidden><ol id="folders"></ol><p>Each card shows the original log above the line and the current file check below it.</p></div>
+<p role="status" id="result"></p>
+<div class="bar"><button id="inspect" hidden>Inspect six folders</button><button id="resume" hidden></button><button id="clear">Clear test files</button></div>
+</section>
+<aside>This exercise writes tiny fictional notes only to private browser storage. Changing scenarios starts a fresh trial. Clear the test files before leaving. No access to your own folders or chats.</aside>
+<details><summary>What does this show about Skydive Worker?</summary>
+<p>The browser uses a separate Web Worker and a simplified log. The Python kit repeats the experiment with the actual skydive_worker SQLite journal in a temporary directory. In every case the same tasks are open. The evidence on disk changes what can safely be resumed.</p>
+<p>The checker belongs to the exercise. It does not restart work in Skydive or send a reply. A file on disk cannot prove delivery.</p></details>
+<footer><a href="worker-resume.zip" download>Download Python exercise</a><a href="../retry/">Check two attachment receipts</a><a href="https://github.com/octer-ai/skydive_worker/tree/gh-pages/resume">Source and results</a></footer>
+</main></body></html>
