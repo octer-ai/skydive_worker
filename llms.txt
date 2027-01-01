@@ -4,6 +4,10 @@
 
 A live run requires macOS 26+, access to Skydive and a configured Feishu bot. The browser demo uses fictional messages. WeChat, Slack and Octer RSI integration are planned. Memory is shared across conversations. Keep private details and credentials out.
 
+## Check two test screenshots
+
+- [Two quotes](https://octer-ai.github.io/skydive_worker/proof/) · [中文](https://octer-ai.github.io/skydive_worker/proof/zh.html) · [Node.js reproduction](https://github.com/octer-ai/skydive_worker/tree/gh-pages/proof). Read two synthetic TOTAL / LEFT screenshots locally and catch a change applied to the wrong quote.
+
 ## Compare two assistant responses
 
 - [Three-chat relay / 三会话答题](https://octer-ai.github.io/skydive_worker/relay/): Copy a fictional shift to one or two assistants. Compare six decisions locally. [Text skill](https://octer-ai.github.io/skydive_worker/relay/skydive-worker-relay/SKILL.md).

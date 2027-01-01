@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self' 'wasm-unsafe-eval'; img-src 'self' blob:; connect-src 'self' blob:; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>两份报价都对得上，谁收错了？ · skydive_worker</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="vendor/tesseract.min.js"></script><script defer src="check.js"></script><script defer src="app.js"></script>
+</head><body><main>
+<nav><a href="https://github.com/octer-ai/skydive_worker"><b>Octer / skydive_worker</b></a><a href="./">English</a></nav>
+<div class="eyebrow">两段会话 · 一次改动</div>
+<h1>两份报价都对得上，谁收错了？</h1>
+<p>两位同事各有 500 元午餐预算。只有甲临时改了人数。扫描两张截图，看看数字员工有没有改错报价。</p>
+<div class="controls"><button data-case="crossed" aria-pressed="true">两边都改了</button><button data-case="stale" aria-pressed="false">忘记改人数</button><button data-case="review" aria-pressed="false">少了一行</button><button data-case="match" aria-pressed="false">两份都正确</button></div>
+<div class="cards"><section><div class="head"><strong>甲 · Alice</strong><label>选择 PNG<input id="file-a" type="file" accept="image/png" aria-label="甲 · Alice PNG"></label></div>
+<div>12 人改为 15 人，每人 28 元</div><img id="img-a" src="fixtures/alice.png" alt="甲 · Alice · 报价截图"><output id="read-a">等待识别</output></section><section><div class="head"><strong>乙 · Ben</strong><label>选择 PNG<input id="file-b" type="file" accept="image/png" aria-label="乙 · Ben PNG"></label></div>
+<div>仍是 12 人，每人 32 元</div><img id="img-b" src="fixtures/crossed.png" alt="乙 · Ben · 报价截图"><output id="read-b">等待识别</output></section></div>
+<div class="run"><button id="scan">扫描两张截图</button><button id="clear">重置</button></div>
+<p id="status" role="status"></p>
+<small>Tesseract.js 在浏览器本地识别。首次扫描需加载约 7 MB。截图不上传，请只用虚构数据。</small>
+<details><summary>换成自己智能体的回复试试</summary>
+<p>按下方三条消息练习派活，要求最终回复只写两行，第一行用 TOTAL 加总额，第二行用 LEFT 加剩余预算，只填整数。</p>
+<pre>TOTAL 420
+LEFT 80</pre>
+<p>把每份测试回复裁成浅底的两行文字，为甲和乙分别选择对应的 PNG，每张最多 5 MiB、500 万像素。识别可能出错，请核对数字。这里只检查所选图片的金额，无法确认送达、先后顺序或实际收件人。</p></details>
+<footer><a href="https://github.com/octer-ai/skydive_worker/blob/main/docs/three-messages.md">查看三条消息练习</a>
+<a href="../watch/zh/">看 Mac 工作台演示</a>
+<a href="worker-proof.zip" download>下载 Node.js 测试包</a>
+<a href="https://github.com/octer-ai/skydive_worker/tree/gh-pages/proof">源码与许可</a></footer>
+</main></body></html>

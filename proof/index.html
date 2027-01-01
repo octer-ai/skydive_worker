@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self' 'wasm-unsafe-eval'; img-src 'self' blob:; connect-src 'self' blob:; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Both quotes add up. Who got the wrong one? · skydive_worker</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="vendor/tesseract.min.js"></script><script defer src="check.js"></script><script defer src="app.js"></script>
+</head><body><main>
+<nav><a href="https://github.com/octer-ai/skydive_worker"><b>Octer / skydive_worker</b></a><a href="zh.html">简体中文</a></nav>
+<div class="eyebrow">TWO CHATS · ONE CHANGE</div>
+<h1>Both quotes add up. Who got the wrong one?</h1>
+<p>Two teammates each have ¥500 for lunch. Only Alice changes her guest count. Scan both screenshots to check what the agent quoted.</p>
+<div class="controls"><button data-case="crossed" aria-pressed="true">Changed both</button><button data-case="stale" aria-pressed="false">Kept the old count</button><button data-case="review" aria-pressed="false">Missing line</button><button data-case="match" aria-pressed="false">Correct pair</button></div>
+<div class="cards"><section><div class="head"><strong>A · Alice</strong><label>Use PNG<input id="file-a" type="file" accept="image/png" aria-label="A · Alice PNG"></label></div>
+<div>12 → 15 guests × ¥28</div><img id="img-a" src="fixtures/alice.png" alt="A · Alice · quote crop"><output id="read-a">Ready to scan</output></section><section><div class="head"><strong>B · Ben</strong><label>Use PNG<input id="file-b" type="file" accept="image/png" aria-label="B · Ben PNG"></label></div>
+<div>12 guests × ¥32 · unchanged</div><img id="img-b" src="fixtures/crossed.png" alt="B · Ben · quote crop"><output id="read-b">Ready to scan</output></section></div>
+<div class="run"><button id="scan">Scan both images</button><button id="clear">Reset</button></div>
+<p id="status" role="status"></p>
+<small>Local OCR with Tesseract.js. The first scan loads about 7 MB. Images stay in this tab. Use fictional data only.</small>
+<details><summary>Try your agent’s replies</summary>
+<p>Run the three-message exercise below. Ask for two plain lines in each final reply, TOTAL followed by the amount and LEFT followed by the remaining budget. Use whole numbers only.</p>
+<pre>TOTAL 420
+LEFT 80</pre>
+<p>Crop each test reply to those two lines on a light background. Choose the matching PNG for A and B, each up to 5 MiB and 5 megapixels. Double-check the digits. OCR can misread them. This exercise checks the numbers you provide. It cannot establish delivery, timing or the real recipient.</p></details>
+<footer><a href="https://github.com/octer-ai/skydive_worker/blob/main/docs/three-messages.md">Try the three messages</a>
+<a href="../watch/">Watch Worker on Mac</a>
+<a href="worker-proof.zip" download>Node.js test kit</a>
+<a href="https://github.com/octer-ai/skydive_worker/tree/gh-pages/proof">Source and licenses</a></footer>
+</main></body></html>
