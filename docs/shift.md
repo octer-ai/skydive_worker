@@ -73,6 +73,19 @@ The purple ending says September 12. The replacement is green. An older export i
 
 </details>
 
+### Optional handoff drill · The export window disappeared
+
+Try this with a teammate. One person reads only the log. The other checks the files. The log says two files are done and the third is saving. How many of the six files should you still create?
+
+[Run the six-folder exercise](https://octer-ai.github.io/skydive_worker/resume/). Compare **Saved, no receipt** with **Stopped before save**. Before revealing the files, ask your teammate to predict whether to repeat the third save.
+
+<details>
+<summary>Compare your decisions</summary>
+
+Create three files if the third already matches, four if it is missing and no save is still running. Stop if an earlier file changed. For Mia’s export, also check the ending in the actual MP4 and the original chat for a delivery receipt before sending again.
+
+</details>
+
 [Check routing offline](routing.md) · [Set up on Mac](../INSTALL.en.md) · [See the workspace](../README.md)
 
 Self-Evolving Memory works locally. Integration with [Octer RSI](https://octer.ai/rsi-lab) is planned.
