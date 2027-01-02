@@ -33,6 +33,18 @@ Look for **Ran 6 tests** and **OK**. [Inspect the test cases](../test_bridge.py)
 
 These checks cover the local bridge. To test how an agent interprets a change or whether a reply arrives in Feishu, [set up the Mac](../INSTALL.en.md) and [try three messages](three-messages.md).
 
+### Which @Desk is the bot?
+
+[Edit four fictional messages in jq Playground](https://play.jqlang.org/s/22vYX7FPVJHwXj2). All four display `@Desk3 @Desk3`. Two mention this bot, one mentions someone with the same name, and one just contains text. Change the quoted bot ID from `ou_desk` to `ou_other`. Only the namesake should wake it now. This filter illustrates the group mention decision after sender and chat checks. Keep real conversations out of the playground.
+
+To try the full path with a **trusted** [Lark CLI checkout](https://github.com/larksuite/cli/tree/c1a2a8afdbabd612be2294feb862a0f8277203f4), run the [replay](../scripts/try-mentions.py) from the Worker root. It requires Go and Python 3. Go may download dependencies. Its test overlay runs the CLI’s actual event processor, then Worker receives the results twice in a disposable SQLite inbox. Expect two wakes, two context messages and four ignored duplicates. No Feishu account or message delivery is involved.
+
+```sh
+python3 -B scripts/try-mentions.py /path/to/cli
+```
+
+CLI v1.0.102 omits the original text. The sample includes a proposed `raw_text` field to distinguish the two placeholder positions. Add `--require-raw` only to test builds with that field. Worker routes by mention ID in both builds.
+
 ### Try the same decision yourself
 
 [Choose who still needs a reply](https://octer-ai.github.io/skydive_worker/pairs/#mlx) in eight fictional cases. After the last choice, compare your answers with the inbox and two scoring rules for a recorded Qwen3-0.6B run. Try the restart case above to see why Worker keeps message IDs. [Replay the local experiment](https://github.com/octer-ai/skydive_worker/tree/gh-pages/pairs/mlx) with MLX or inspect the saved choices with Inspect AI. The experiment tests text decisions only.
@@ -61,6 +73,18 @@ These checks cover the local bridge. To test how an agent interprets a change or
 | 图片发送成功、文件失败、重试后继续发送 | 最后一部分成功后，原请求才标记为已处理。 |
 
 这些检查仅覆盖本地消息处理。要判断智能体能否听懂临时变更、飞书能否实际收到结果，请[完成安装](../INSTALL.md)再做[三条消息挑战](three-messages.md#三条消息挑战)。
+
+### 同名的两个 @Desk，哪个才是机器人？
+
+[在 jq 在线编辑器里改一改](https://play.jqlang.org/s/22vYX7FPVJHwXj2)。四条消息看上去都是 `@Desk3 @Desk3`。两条真正提到了机器人，一条提到同名的人，另一条只是手打的文字。把查询中引号内的 `ou_desk` 改成 `ou_other`，现在只有同名用户那条会触发。示例仅演示已通过发送人和群聊检查后的提及判断。请勿粘贴真实聊天内容。
+
+准备好 Go、Python 3 和[可信的飞书 CLI 源码](https://github.com/larksuite/cli/tree/c1a2a8afdbabd612be2294feb862a0f8277203f4)，在 Worker 仓库根目录执行[回放脚本](../scripts/try-mentions.py)。Go 可能下载依赖。脚本通过临时测试文件调用 CLI 自己的事件处理器，再把结果交给临时 SQLite 收件箱两次。预期两条触发、两条仅留作上下文、四次重复投递均被忽略。无需飞书账号，不收发真实消息。
+
+```sh
+python3 -B scripts/try-mentions.py /path/to/cli
+```
+
+CLI v1.0.102 没有提供原文。示例中的 `raw_text` 是提案字段，用来区分占位符位置。只在测试支持它的版本时加 `--require-raw`。两种情况下，Worker 都按提及对象的 ID 决定是否提醒。
 
 ### 自己判断一次
 
