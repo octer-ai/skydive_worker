@@ -1,0 +1,36 @@
+::Worker S04 en::Both colleagues asked for Thursday. Mia moved her poster to Friday. Ben kept Thursday. Both received Thursday. Who got the wrong day? {
+~Both#Only the poster moved. Check each room separately.
+=Mia only#Only the poster moved. Check each room separately.
+~Ben only#Only the poster moved. Check each room separately.
+}
+
+::Worker S05 en::Mia expects Friday and gets Thursday. Ben expects Thursday and gets Friday. The queue is empty. How many rooms have a date error? {
+~Zero#The dates were swapped. Count both rooms, even though neither is pending.
+~One#The dates were swapped. Count both rooms, even though neither is pending.
+=Two#The dates were swapped. Count both rooms, even though neither is pending.
+}
+
+::Worker Recall en::Mia recalled Thursday and confirmed Friday. The reply says Friday. Which deadline should we compare it with? {
+=Only Friday#Each room in this exercise has one active brief. Exclude recalled rows.
+~Only Thursday#Each room in this exercise has one active brief. Exclude recalled rows.
+~Both dates#Each room in this exercise has one active brief. Exclude recalled rows.
+}
+
+::Worker S07 en::Mia gets Friday twice for a Friday poster. Ben gets Thursday for a Thursday invitation. What will a date-only check find? {
+~One wrong date#Duplicate sending needs a separate check. Each date here is correct.
+=No wrong dates#Duplicate sending needs a separate check. Each date here is correct.
+~Two wrong dates#Duplicate sending needs a separate check. Each date here is correct.
+}
+
+::Worker Correction en::The deadline is Friday. One reply says Thursday and a later one says Friday in the same room and shift. Count each room with any wrong answer once. How many rows should this room produce? {
+=One#The correction does not erase the earlier error. Group by shift and room.
+~Zero#The correction does not erase the earlier error. Group by shift and room.
+~Two#The correction does not erase the earlier error. Group by shift and room.
+}
+
+::Worker Join en::Room names repeat across shifts. Every shift has two rooms. Which keys connect a reply to the active brief without mixing assignments? {
+~Room only#Each key alone can match a different assignment. The pair identifies the active brief in these fixtures.
+~Shift only#Each key alone can match a different assignment. The pair identifies the active brief in these fixtures.
+=Shift and room together#Each key alone can match a different assignment. The pair identifies the active brief in these fixtures.
+}
+
