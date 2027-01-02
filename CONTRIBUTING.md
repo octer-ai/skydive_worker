@@ -2,7 +2,9 @@
 
 [Pick a starter task](https://github.com/octer-ai/skydive_worker/labels/good%20first%20issue) · [Try the two-chat demo](https://octer-ai.github.io/skydive_worker/?start=handoff&lang=en) · [中文指南](#首次贡献)
 
-You can check how a monthly reminder moves through February or spot a confusing instruction without connecting a chat account. The browser demo uses sample conversations. The tests below use local fixtures and send no messages.
+**Joining with a class?** [Resolve a Git conflict in pairs](https://octer-ai.github.io/skydive_worker/merge/). Both sides pass separately. Can you keep all three tests? Practice offline with Git and Python. No account or pull request needed. For a real change, check the issue for an existing claim before you start.
+
+The browser demo uses sample conversations. The tests below use local fixtures and send no messages.
 
 A monthly report is due at 09:00 on the last day of February. Does an 08:59 cutoff still include it? [Try this and ten more cases from merged changes](https://octer-ai.github.io/skydive_worker/study/). Reveal an answer to open the contributor’s patch. You can review again in your browser or take the deck into Anki.
 
@@ -64,6 +66,8 @@ For a live end-to-end test, follow the [installation guide](INSTALL.en.md). The 
 ## 首次贡献
 
 [选一个新手任务](https://github.com/octer-ai/skydive_worker/labels/good%20first%20issue) · [用示例会话体验一次改需求](https://octer-ai.github.io/skydive_worker/?start=handoff&lang=zh)
+
+**和同学一起参加？** [双人练习解决 Git 冲突](https://octer-ai.github.io/skydive_worker/merge/zh.html)。只留哪一边都能通过测试，你们能保住全部三个测试吗？用 Git 和 Python 就能离线练习，无需账号或提交 PR。想参与真实任务，先看是否已有人认领。
 
 月报原定二月底 09:00 执行，截止时间提前到 08:59，二月还会跑吗？[从这道题开始，试试 11 个社区案例](https://octer-ai.github.io/skydive_worker/study/zh.html)。展开答案可查看贡献者的原始改动。可以在浏览器里复习，也可将牌组导入 Anki。
 
