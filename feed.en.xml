@@ -7,6 +7,13 @@
     <language>en</language>
     <atom:link href="https://octer-ai.github.io/skydive_worker/feed.en.xml" rel="self" type="application/rss+xml" />
     <item>
+      <title>Inbox zero. Who got the wrong date?</title>
+      <link>https://octer-ai.github.io/skydive_worker/audit/</link>
+      <guid isPermaLink="false">octer-sql-audit-en-1</guid>
+      <description>Mia moved her poster to Friday. Ben still needs his invitation on Thursday. In ten simulated shifts, find the wrong replies even when the queue looks clear.</description>
+      <pubDate>Sat, 02 Jan 2027 19:14:40 +0800</pubDate>
+    </item>
+    <item>
       <title>All tests pass. Whose work disappeared?</title>
       <link>https://octer-ai.github.io/skydive_worker/merge/</link>
       <guid isPermaLink="false">octer-merge-en-1</guid>

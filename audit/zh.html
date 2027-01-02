@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="zh"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>待处理清零了，谁收到的日期还不对？ · Octer skydive_worker</title>
+<meta name="description" content="海报从周四改到周五，邀请函还在周四。翻查十次模拟交接，找出待处理清零后仍然回错的日期。"><link rel="stylesheet" href="style.css">
+<nav><a href="https://github.com/octer-ai/skydive_worker">Octer / skydive_worker</a><a href="./">English</a></nav>
+<small>SQL 实战  /  10 次模拟交接</small>
+<h1>待处理清零了，谁收到的日期还不对？</h1>
+<p>海报从周四改到周五，邀请函还在周四。翻查十次模拟交接，找出待处理清零后仍然回错的日期。</p>
+<p>返回 <b>shift, room</b> 两列，每组只出现一次。只看 <code>pending = 0</code> 的班次。只要有一条回复与同班次、同会话唯一有效需求的日期不同就计入，即使后来已纠正。排除已撤回的需求，结果顺序不限。</p>
+<section>
+<pre>shifts  (id, pending)
+briefs  (shift, room, seq, due, recalled)
+replies (shift, room, seq, said)</pre>
+<textarea id="sql" aria-label="SQL" rows="5" spellcheck="false" maxlength="4096">SELECT r.shift, r.room, r.said
+FROM replies AS r
+JOIN shifts AS s ON s.id = r.shift
+WHERE s.pending = 0
+ORDER BY r.shift, r.seq</textarea>
+<div class="bar"><button id="run">运行并校验</button><a id="explore" target="_blank" rel="noopener">在 Datasette 里查需求 ↗</a></div>
+<p id="result" role="status">输入一条 SELECT 或 WITH 查询。本地校验原样本和两组变化。</p><div style="overflow:auto"><table id="table"></table></div><a id="retry" hidden href="../desk/?rewind=1&amp;lang=zh">去模拟工作台修正那条过期回复 →</a>
+</section>
+<details><summary>提示 · 比较哪两个日期</summary>
+<p>用 shift 和 room 两列同时关联。取 recalled = 0，比较 replies.said 和 briefs.due。两人可能同一天交付，同一人可能收到多条回复。</p></details>
+<details><summary>查看一种解法</summary><pre id="sample">SELECT DISTINCT r.shift, r.room
+FROM replies AS r
+JOIN shifts AS s ON s.id = r.shift
+JOIN briefs AS b ON b.shift = r.shift AND b.room = r.room
+WHERE s.pending = 0 AND b.recalled = 0 AND b.due &lt;&gt; r.said
+ORDER BY 1, 2</pre>
+<div class="bar"><button id="use">验证参考答案</button><a id="solve" target="_blank" rel="noopener">在 Datasette Lite 运行 ↗</a></div></details>
+<details><summary>数据从哪里来</summary>
+<p>在工作台的隔离副本里跑了十个虚构场景，只导出本题字段。撤回前的日期取自演练脚本。额外两组数据会改变人名、日期和回复数。本题只检查日期内容，不能据此推断实际错误率。</p>
+<a href="https://github.com/octer-ai/skydive_worker/tree/gh-pages/audit">生成与校验源码</a> · <a href="inbox.db">下载 SQLite 数据库</a> · <a href="vendor/LICENSE">sql.js 1.17.0</a></details>
+<footer><a href="../desk/?check=1&amp;lang=zh">亲自接一次班 →</a>
+<a href="https://github.com/octer-ai/skydive_worker">在 GitHub 查看 Worker</a></footer>
+<script src="main.js"></script></html>

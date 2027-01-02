@@ -55,6 +55,12 @@ if(rewind){
   set('brief','Ben got the right answer. Mia moved her deadline, but the reply still says Thursday. Rewind to just before that reply, fix it and save one lesson.','Ben 的回复正确。Mia 临时改了日期，回复里却仍写着周四。退回到发送前，改正那一条，留下一个下次能用的检查方法。')
   set('tech','Try the Mac practice interface in this tab. All chats are fictional. Rewind resets trial changes and drafts to a saved point. It cannot recall live messages.','在浏览器操作 Mac 试用界面。会话全为虚构。回退会将试用内容与草稿重置到练习存档，无法撤销真实消息。')
   set('start','Inspect the two replies →','查看两条回复 →')
+  const audit=document.createElement('a')
+  audit.textContent=tr('Audit 10 practice shifts in SQL ↗','用 SQL 查 10 次模拟交接 ↗')
+  audit.href='../audit/'+tr('','zh.html')
+  audit.target='_blank'
+  audit.rel='noopener'
+  el('testLink').after(' · ',audit)
   set('testLink','Try from the beginning','从头挑战')
   el('testLink').href=tr('?check=1','?check=1&lang=zh')
   set('quick','Small screen or slow connection? Try the instant version →','手机或网络慢？打开轻量演练 →')

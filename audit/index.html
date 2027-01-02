@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Inbox zero. Who got the wrong date? · Octer skydive_worker</title>
+<meta name="description" content="Mia moved her poster to Friday. Ben still needs his invitation on Thursday. In ten simulated shifts, find the wrong replies even when the queue looks clear."><link rel="stylesheet" href="style.css">
+<nav><a href="https://github.com/octer-ai/skydive_worker">Octer / skydive_worker</a><a href="zh.html">中文</a></nav>
+<small>SQL PRACTICE  /  10 SIMULATED SHIFTS</small>
+<h1>Inbox zero. Who got the wrong date?</h1>
+<p>Mia moved her poster to Friday. Ben still needs his invitation on Thursday. In ten simulated shifts, find the wrong replies even when the queue looks clear.</p>
+<p>Return two columns, <b>shift, room</b>, once per affected pair. Only include shifts with <code>pending = 0</code>. A pair counts if any reply differs from the one active brief in that room and shift, even if a later reply fixes it. Ignore recalled briefs. Row order is up to you.</p>
+<section>
+<pre>shifts  (id, pending)
+briefs  (shift, room, seq, due, recalled)
+replies (shift, room, seq, said)</pre>
+<textarea id="sql" aria-label="SQL" rows="5" spellcheck="false" maxlength="4096">SELECT r.shift, r.room, r.said
+FROM replies AS r
+JOIN shifts AS s ON s.id = r.shift
+WHERE s.pending = 0
+ORDER BY r.shift, r.seq</textarea>
+<div class="bar"><button id="run">Run &amp; check</button><a id="explore" target="_blank" rel="noopener">Inspect briefs in Datasette ↗</a></div>
+<p id="result" role="status">One SELECT or WITH query. Checks run locally on the sample and two variations.</p><div style="overflow:auto"><table id="table"></table></div><a id="retry" hidden href="../desk/?rewind=1&amp;lang=en">Rehearse the stale reply in a practice desk →</a>
+</section>
+<details><summary>Hint · compare the right two dates</summary>
+<p>Join on both shift and room. Compare replies.said to briefs.due when recalled = 0. Two people can share a deadline and a person can get two replies.</p></details>
+<details><summary>See one solution</summary><pre id="sample">SELECT DISTINCT r.shift, r.room
+FROM replies AS r
+JOIN shifts AS s ON s.id = r.shift
+JOIN briefs AS b ON b.shift = r.shift AND b.room = r.room
+WHERE s.pending = 0 AND b.recalled = 0 AND b.due &lt;&gt; r.said
+ORDER BY 1, 2</pre>
+<div class="bar"><button id="use">Test this query</button><a id="solve" target="_blank" rel="noopener">Run in Datasette Lite ↗</a></div></details>
+<details><summary>How the data was made</summary>
+<p>We ran ten fictional sessions on a disposable copy of the Worker desk. The three tables retain only the exercise fields. The original deadline of a recalled request comes from the script. Two extra test sets change names, dates and reply counts. This exercise checks date content only. It does not measure live error rates.</p>
+<a href="https://github.com/octer-ai/skydive_worker/tree/gh-pages/audit">Build and grading code</a> · <a href="inbox.db">SQLite database</a> · <a href="vendor/LICENSE">sql.js 1.17.0</a></details>
+<footer><a href="../desk/?check=1&amp;lang=en">Try the shift yourself →</a>
+<a href="https://github.com/octer-ai/skydive_worker">Explore Worker on GitHub</a></footer>
+<script src="main.js"></script></html>
