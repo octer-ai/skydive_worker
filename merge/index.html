@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>All tests pass. Whose work disappeared? · skydive_worker</title><meta name="description" content="Two people add tests to the same file. Resolve a real Git conflict offline and find out why keeping either side looks right.">
+<style>
+*{box-sizing:border-box}body{color:#172e2b;background:#fbfaf5;font:17px/1.65 system-ui,sans-serif;max-width:750px;margin:auto;padding:24px 22px 64px}a{color:#006655;text-underline-offset:4px}nav,footer{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}nav{border-bottom:1px solid #b5c7bf;padding-bottom:16px;margin-bottom:44px;font-weight:700}small{color:#036655;letter-spacing:1px;font-weight:700}h1{font-size:clamp(36px,6vw,59px);line-height:1.12;letter-spacing:-.035em;margin:15px 0 22px}h2{margin:40px 0 10px;font-size:24px}pre{font-size:14px;overflow:auto;background:#143530;color:#ddffdf;padding:18px;border-radius:8px}.get{display:inline-block;background:#075c4f;color:white;padding:12px 19px;border-radius:7px;text-decoration:none;font-weight:700;margin:5px 0 12px}footer{margin-top:34px;border-top:1px solid #b5c7bf;padding-top:20px;font-size:15px}
+</style>
+<nav><a href="https://github.com/octer-ai/skydive_worker">Octer / skydive_worker</a><a href="zh.html">中文</a></nav>
+<small>GIT × PYTHON &nbsp; / &nbsp; 10 MIN · SOLO OR PAIRS</small>
+<h1>All tests pass. Whose work disappeared?</h1>
+<p>In skydive_worker, a monthly report starts on the 31st. One contributor checks March after a short February. Another checks the final minute. Both edit the same line in this simulated Git history. You have 10 minutes to preserve both changes. The conflict is fictional. The calendar functions come from the project.</p>
+<a class="get" href="worker-merge.zip" download>↓ Download the offline lab · ZIP</a> &nbsp; <a href="https://github.com/octer-ai/skydive_worker/tree/gh-pages/merge">Inspect source</a>
+<h2>1 · Start offline</h2><p>Unzip into a fresh folder. Open a terminal there with Git and Python 3.9+ (on Windows use py -3 instead of python3). No GitHub, Mac, bot, network, or package install needed.</p><pre>git clone -b main lesson.bundle practice
+cd practice
+git -c user.name=Workshop -c user.email=lab@example.invalid merge --no-commit origin/cutoff
+git status</pre><p>Expect a conflict in test_month.py. Stay inside practice. No global settings change.</p><h2>2 · Review in pairs</h2><p>A reads the top half. What should happen on March 31? B reads the bottom half. Which cutoff still permits the February report? Save only one side first, removing the conflict markers. Run both checks below. Why do they disagree?</p><pre>git add test_month.py
+python3 -B -m unittest -v test_month
+python3 -X utf8 -B ../check.py</pre><h2>3 · Recover both changes</h2><p>Read each branch again. Copy the missing test methods into the same class. Keep one copy of the helper. Repeat step 2 until you see 3/3. No commit, push or PR is needed.</p><pre>git show origin/main:test_month.py
+git show origin/cutoff:test_month.py</pre><h2>Instructor check</h2><p>Explain why a single branch can pass, stage all three original tests once each, then demonstrate three passing checks. The grader compares the staged methods with both branches and runs the staged tests with the original calendar code. Only run code you trust.</p>
+<footer><a href="https://github.com/octer-ai/skydive_worker/pull/4">#4  dantebo3010</a><a href="https://github.com/octer-ai/skydive_worker/pull/25">#25  Alexander683</a><a href="https://github.com/octer-ai/skydive_worker/labels/good%20first%20issue">Find an open task →</a></footer>
+</html>

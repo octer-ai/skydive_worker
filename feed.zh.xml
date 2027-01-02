@@ -7,6 +7,13 @@
     <language>zh-cn</language>
     <atom:link href="https://octer-ai.github.io/skydive_worker/feed.zh.xml" rel="self" type="application/rss+xml" />
     <item>
+      <title>测试全绿，谁的贡献丢了？</title>
+      <link>https://octer-ai.github.io/skydive_worker/merge/zh.html</link>
+      <guid isPermaLink="false">octer-merge-zh-1</guid>
+      <description>两位贡献者在同一个文件里加了测试。离线解决一次 Git 冲突，发现为什么只保留一边也能通过。</description>
+      <pubDate>Sat, 02 Jan 2027 15:19:07 +0800</pubDate>
+    </item>
+    <item>
       <title>第二个人还没定稿，第一单要截止了</title>
       <link>https://octer-ai.github.io/skydive_worker/desk/?dispatch=1&amp;lang=zh</link>
       <guid isPermaLink="false">octer-print-desk-zh-1</guid>

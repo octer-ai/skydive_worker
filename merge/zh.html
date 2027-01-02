@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="zh"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>测试全绿，谁的贡献丢了？ · skydive_worker</title><meta name="description" content="两位贡献者在同一个文件里加了测试。离线解决一次 Git 冲突，发现为什么只保留一边也能通过。">
+<style>
+*{box-sizing:border-box}body{color:#172e2b;background:#fbfaf5;font:17px/1.65 system-ui,sans-serif;max-width:750px;margin:auto;padding:24px 22px 64px}a{color:#006655;text-underline-offset:4px}nav,footer{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}nav{border-bottom:1px solid #b5c7bf;padding-bottom:16px;margin-bottom:44px;font-weight:700}small{color:#036655;letter-spacing:1px;font-weight:700}h1{font-size:clamp(36px,6vw,59px);line-height:1.12;letter-spacing:-.035em;margin:15px 0 22px}h2{margin:40px 0 10px;font-size:24px}pre{font-size:14px;overflow:auto;background:#143530;color:#ddffdf;padding:18px;border-radius:8px}.get{display:inline-block;background:#075c4f;color:white;padding:12px 19px;border-radius:7px;text-decoration:none;font-weight:700;margin:5px 0 12px}footer{margin-top:34px;border-top:1px solid #b5c7bf;padding-top:20px;font-size:15px}
+</style>
+<nav><a href="https://github.com/octer-ai/skydive_worker">Octer / skydive_worker</a><a href="./">English</a></nav>
+<small>GIT × PYTHON &nbsp; / &nbsp; 10 分钟 · 单人或双人</small>
+<h1>测试全绿，谁的贡献丢了？</h1>
+<p>月报设在每月 31 日。一位同学检查短月后能否回到 31 日，另一位检查最后一分钟还发不发。两人在同一行追加测试。用十分钟合并两份贡献。冲突是为练习搭建的，日程计算来自项目源码。</p>
+<a class="get" href="worker-merge.zip" download>↓ 下载离线练习包 · ZIP</a> &nbsp; <a href="https://github.com/octer-ai/skydive_worker/tree/gh-pages/merge">查看源码</a>
+<h2>1 · 离线开始</h2><p>解压到新目录，在这里打开终端。需要 Git 和 Python 3.9+，Windows 可将 python3 换成 py -3。无需联网、配置机器人或登录。</p><pre>git clone -b main lesson.bundle practice
+cd practice
+git -c user.name=Workshop -c user.email=lab@example.invalid merge --no-commit origin/cutoff
+git status</pre><p>此处应出现 test_month.py 冲突。后续都在 practice 目录操作，无需修改全局设置。</p><h2>2 · 两人互审</h2><p>甲读上半段，解释三月的执行日。乙读下半段，说出二月底哪一分钟还会执行。先只保留一边，去掉冲突标记。运行下面三行，解释两个检查结果为何不同。</p><pre>git add test_month.py
+python3 -B -m unittest -v test_month
+python3 -X utf8 -B ../check.py</pre><h2>3 · 找回另一边</h2><p>重新查看两条分支，把丢失的测试方法放回同一个类，辅助方法只留一份。重跑第 2 步的三行，看到 3/3 即完成。无需提交或推送。</p><pre>git show origin/main:test_month.py
+git show origin/cutoff:test_month.py</pre><h2>验收标准</h2><p>能解释为什么只留一边也能全绿，暂存原有三个测试各一份，演示三个测试全部通过。评分脚本会对比两条分支，用原日程代码运行已暂存的测试。仅运行你信任的代码。</p>
+<footer><a href="https://github.com/octer-ai/skydive_worker/pull/4">#4  dantebo3010</a><a href="https://github.com/octer-ai/skydive_worker/pull/25">#25  Alexander683</a><a href="https://github.com/octer-ai/skydive_worker/labels/good%20first%20issue">找一个真实任务 →</a></footer>
+</html>
